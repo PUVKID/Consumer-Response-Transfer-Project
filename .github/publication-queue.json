@@ -8,6 +8,13 @@
       "not_before": "2026-12-05T09:00:00+09:00",
       "payload_commit": "aa1b5485aeca6707e1fa02b8faf7f2c42f9b781b",
       "payload_sha256": "b4b444657d1e596dab9916308b6de96dd607aad05bee50ada9828ddb11e8589c"
+    },
+    {
+      "id": "consumer16-17-closeout",
+      "date": "2026-12-09",
+      "not_before": "2026-12-09T09:00:00+09:00",
+      "payload_commit": "8aada1fe289444230463d94c77434eb7c9e58f23",
+      "payload_sha256": "1b1c01c6f24d8445fbd492f51128e3c575f9387f46747a65b4a8c510fd7253f2"
     }
   ]
 }
