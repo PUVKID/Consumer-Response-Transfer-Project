@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.joblib
+*.rds
+*.RDS
+*.xlsx
+*.zip
+*.pdf
+*.docx
+*.hwp
+**/*_OOF.csv
+**/raw/**
+**/공식원본/**
+**/운영/**
+.codex/
+.env
