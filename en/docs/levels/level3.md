@@ -1,5 +1,11 @@
 # LEVEL 3 - Practitioner
 
+| Revision | Same-level details |
+|---|---|
+| 16차 | [LEVEL 3](../round16.md#reading-level-3) |
+| 17차 | [LEVEL 3](../round17.md#reading-level-3) |
+
+
 [LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
 [Project home](../../README.md) · [Profile LEVEL 3](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md) · [Korean project home](../../../README.md)

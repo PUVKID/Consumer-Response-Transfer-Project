@@ -1,5 +1,11 @@
 # LEVEL 5 - Expert
 
+| Revision | Same-level details |
+|---|---|
+| 16차 | [LEVEL 5](../round16.md#reading-level-5) |
+| 17차 | [LEVEL 5](../round17.md#reading-level-5) |
+
+
 [LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md)
 
 [Project home](../../README.md) · [Profile LEVEL 5](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md) · [Korean project home](../../../README.md)

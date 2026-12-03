@@ -1,0 +1,904 @@
+diff --git "a/16\354\260\250/README.md" "b/16\354\260\250/README.md"
+new file mode 100644
+index 0000000..ea81e67
+--- /dev/null
++++ "b/16\354\260\250/README.md"
+@@ -0,0 +1,13 @@
++# 16차 · 공식 문서 접근·학습 적격성 검토
++
++[English](../en/docs/round16.md)
++
++| 읽기 수준 | 설명 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/차수설명.md#reading-level-1) | 문제·결과 |
++| [LEVEL 2 - Explorer](docs/차수설명.md#reading-level-2) | 자료·순서 |
++| [LEVEL 3 - Practitioner](docs/차수설명.md#reading-level-3) | 구현·실행 조건 |
++| [LEVEL 4 - Advanced](docs/차수설명.md#reading-level-4) | 실패·경계 |
++| [LEVEL 5 - Expert](docs/차수설명.md#reading-level-5) | 설계·해석 한계 |
++
++[코드 구조](docs/code-map.md) · [직전 비교](docs/차수비교.md)
+diff --git "a/16\354\260\250/docs/code-map.md" "b/16\354\260\250/docs/code-map.md"
+new file mode 100644
+index 0000000..09b2dff
+--- /dev/null
++++ "b/16\354\260\250/docs/code-map.md"
+@@ -0,0 +1,5 @@
++# 코드·자료 범위
++
++| 차수 | 공개 | 비공개 |
++|---|---|---|
++| 16 | 검증 도구·범위/제외 설명·집계 판정 | 미게재 원고·원문 PDF/HTML·개별 식별자·운영 기록 |
+diff --git "a/16\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md" "b/16\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+new file mode 100644
+index 0000000..a931471
+--- /dev/null
++++ "b/16\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+@@ -0,0 +1,7 @@
++# 15차 → 16차
++
++| 비교 | 이전 | 현재 |
++|---|---|---|
++| 연구 단계 | 프레이밍 예측 탐색 | 문서 접근·학습 적격성 검토 |
++| 새 모델 학습 | 이전 차수의 보고 범위를 보존 | 0회 |
++| 한계 | 이전 실험의 표본·평가 경계 유지 | 공통 라벨·대상시장·권리 확인 미완료;원고 비공개 |
+diff --git "a/16\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/16\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..a8b0b90
+--- /dev/null
++++ "b/16\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+@@ -0,0 +1,65 @@
++# 16차 · 공식 문서 접근·학습 적격성 검토
++
++[English](../../en/docs/round16.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++| 무엇을 했나 | 확인한 내용 | 의미 |
++|---|---|---|
++| 참조 문서 | 한국·중국·일본 각1개 | 3건의 참조를 균형 학습 코퍼스로 보지 않음 |
++| 일본 목록 | 공식 공지 URL50개: 조치26·과징금14·확약8·기타2 | 사건·광고·참가자 수와 다름 |
++| 복수 사업자 | 제목에 복수 사업자 표시5개 공지 | 독립 사건 수로 환산하지 않음 |
++| 학습 | 확정 적격 표본0·새 fit0 | 새 소비자·새 모델 성능 없음 |
++| 한국·중국 | 추가 수집 중지/보류 | 접근 성공·robots404를 이용 허가로 확장하지 않음 |
++
++이 차수는 새로운 예측 모델 성능을 보고하는 실험이 아닙니다.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++| 단계 | 처리 |
++|---|---|
++| 1 | 공식 발행기관·문서 유형을 분리 |
++| 2 | 접근·이용조건과 원문 지문을 확인 |
++| 3 | 광고 대상시장·공통 라벨·중복 단위 확인 |
++| 4 | 적격성이 부족하면 학습을 보류 |
++
++16차 참조 PDF3개와 일본 URL50개는 서로 다른 단위입니다. 접근 관측은 당시 저장 자료의 판정이며 현재 사이트의 새 이용 허가를 뜻하지 않습니다.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++| 파일 | 역할 |
++|---|---|
++| source/verify_sources.py | NFKC·공백 정규화, 공식 문서 식별자·날짜 대조 |
++| source/audit_expansion.py | 목록 원문 지문·50URL·유형별 수·수집/학습 게이트 대조 |
++
++16차 코드 실행에는 별도로 적법하게 확보한 공식 원문·HTML 입력과 lxml/PyMuPDF가 필요합니다. 해당 입력 원문은 이 공개 묶음에 포함하지 않습니다. 17차는 새 학습 코드 없이 범위·제외·종료 판정을 정리합니다.
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++| 경계 | 판정 |
++|---|---|
++| 수집 가능성 | robots와 서버 응답은 자료 이용권·학습 적격성 전체를 증명하지 않음 |
++| 한국 | 16차 결정문 사이트의 추가 자동 수집 중지;17차 별도 기관 후보도 개별 조건 미확정이면 제외 |
++| 중국 | 해당 서버403·다른 기관404를 중국 전체 데이터 부재나 포괄 허가로 해석하지 않음 |
++| 일본 | 공식 목록과 개별 문서/제3자 권리를 별도로 구분 |
++
++국가·문서 언어·통화만으로 광고의 대상시장을 확정하지 않습니다. 외부 연구자·법률가 검토 완료를 주장하지 않습니다.
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++| 재현·해석 | 범위 |
++|---|---|
++| 16차 수치 | 기존 생산자가 저장한 집계와 코드·설명 대조; 중앙에서 새 다운로드·fit 미수행 |
++| 17차 원고 | 작성은 완료하였으나 아직 게재 예정에 있습니다. 원고·PDF는 비공개 보존 |
++| 이전 결과 | 1~15차의 학습·측정 결과를 새 차수 성과로 재계산·합산하지 않음 |
++| 연구 종료 | 17차 마감 후 추가 탐색·18차·새 fit를 시작하지 않음 |
+diff --git "a/16\354\260\250/notes/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/16\354\260\250/notes/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..02f9483
+--- /dev/null
++++ "b/16\354\260\250/notes/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+@@ -0,0 +1,24 @@
++# 16차: 한중일 국내 광고 판단 문서의 공개 수집 가능성
++
++세 나라의 참조 PDF를 각1개 확인한 뒤, 확대 수집 경로의 접근 정책과 학습 적격성을 다시 점검했다. 실제 새 모델 학습은0개이며 충분한 공통 학습 코퍼스를 확보한 것으로 처리하지 않는다.
++
++| 항목 | 관측 결과 | 해석 |
++|---|---|---|
++| 한국 | 기존 목록10행, 참조 PDF1개; robots `Disallow: /` | 추가 자동 수집 중지. 기존 접근 성공·KOGL AI 표기를 수집 허가로 확대하지 않음 |
++| 중국 | 참조 PDF1개; 해당 서버 robots HTTP403 | 수집 정책 확인 불가, 추가 수집 보류. 중국 전체의 데이터 부재를 뜻하지 않음 |
++| 일본 | 참조 PDF1개; 회계연도2024·2025 공지 주소50개 | 별도 파서·원문 해시로50개 주소 대조. 사건·광고·소비자 수가 아님 |
++| 일본 공지 유형 | 조치명령26, 과징금명령14, 확약계획8, 기타2 | 한 공지의 여러 사업자와 후속 조치 중복을 별도 통제해야 함 |
++| 복수 사업자 제목 | 5개 공지 | 공지 수를 독립 사건 수로 바꾸지 않음 |
++| 현재 확정 학습 표본 | 0 | 세 나라 공통 라벨·수집 조건·권리 검토가 아직 갖춰지지 않음 |
++
++`학습적격성_현재판정.json`이 과거의 다운로드 성공 기록보다 현재 학습 판정에서 우선한다. 기존 자료는 보존하며 권리 불명확한 광고 인용·이미지·개인식별정보를 자동으로 학습에 넣지 않는다.
++
++RegNLI(EACL2026)가 미국 FDA 문서에서 주장과 규정을 연결하는 접근을 이미 제시했다. 후속 연구는 공식 설명문의 주장–근거 관계 추출, 국가·광고주·시점 외부평가와 판단 문구 누수 통제를 검토한다. 기관의 요약을 광고 자체로 해석하거나 소비자 반응을 추론하지 않는다. 신규성과 SCI/SSCI 투고 가능성은 확정하지 않았다.
++
++검토 원고는 `한중일_광고판단_AI_16차_수집가능성_검토.docx`와 동일 원고 PDF(2쪽)다. 최종 미리보기는 `원고검토_최종본/1.png`, `2.png`이며 두 쪽 모두 시각 점검했다. 잘못된 초기 미리보기의 출처와 제외 상태는 `미리보기_구분.json`에 남겼다.
++
++대시보드는16차의 수집·학습 보류 상태를 첫 화면에 표시하고 이전15차 이하 계산을 보존한다. 390px 모바일·다크/라이트·검색/초기화·상세 펼치기·이전 모형 선택을 확인했다. Browser 도구가 제공되지 않아 번들 Playwright를 사용했다. 오류0, 문서 가로 넘침 없음, 검색 배경과 제목·메뉴 겹침 수정 확인.
++
++외부 연구자·법률가의 독립 검토는 미완료다. 별도 HTML 파서·CSV·파일 해시 대조를 인간의 독립 검토로 부르지 않는다. 이메일·GitHub 업로드·예약은 실행하지 않았다.
++
++다음17차는 다른 기관의 독립적인 공식 배포 경로를 검토한다. 기존 차단 경로의 우회·대량 반복 요청은 하지 않는다.
+diff --git "a/16\354\260\250/results/\355\225\231\354\212\265\354\240\201\352\262\251\354\204\261_\355\230\204\354\236\254\355\214\220\354\240\225.json" "b/16\354\260\250/results/\355\225\231\354\212\265\354\240\201\352\262\251\354\204\261_\355\230\204\354\236\254\355\214\220\354\240\225.json"
+new file mode 100644
+index 0000000..4038e78
+--- /dev/null
++++ "b/16\354\260\250/results/\355\225\231\354\212\265\354\240\201\352\262\251\354\204\261_\355\230\204\354\236\254\355\214\220\354\240\225.json"
+@@ -0,0 +1,40 @@
++{
++  "checked_at": "2026-12-04T00:51:15.685937+09:00",
++  "supersedes_prior_access_success_for_training_eligibility": true,
++  "training_allowed": false,
++  "domestic_market_scope_verified": false,
++  "reason": "한국 결정문 사이트 자동수집 금지·중국 해당 서버 접근제약·광고 대상시장 근거·원문 권리·공통 라벨 미확정. 접근 성공과 AI 학습 적격성을 분리한다.",
++  "routes": [
++    {
++      "country": "한국",
++      "reference_pdfs": 1,
++      "metadata_rows": 10,
++      "collection": "추가 자동수집 중지",
++      "basis": "robots.txt: User-agent * / Disallow /; API sample user verification failed",
++      "source_url": "https://case.ftc.go.kr/robots.txt",
++      "license": "목록행 KOGL1·AI 표기와 공공데이터포털 제한없음 확인; 자동수집 허용으로 확대해석하지 않음",
++      "training_examples": 0
++    },
++    {
++      "country": "중국",
++      "reference_pdfs": 1,
++      "metadata_rows": 1,
++      "collection": "해당 서버 추가 수집 보류",
++      "basis": "robots.txt HTTP403; 크롤링 가능 여부 확인 불가. 접근 제한 우회 안 함.",
++      "source_url": "https://fw.scjgj.sh.gov.cn/robots.txt",
++      "license": "공식 행정결정 텍스트의 법정 제외 근거 확인; 제3자 광고 이미지·개인정보 포함 문서 전체의 포괄적 이용 허가 아님",
++      "training_examples": 0
++    },
++    {
++      "country": "일본",
++      "reference_pdfs": 1,
++      "metadata_rows": 50,
++      "collection": "공식 목록 수집 가능",
++      "basis": "CAA robots checked allow; fiscal2024/2025 notice URLs separately verified",
++      "source_url": "https://www.caa.go.jp/terms_of_use/",
++      "license": "CAA PDL1.0; 출처·가공 표시, 제3자 콘텐츠·로고·이미지 제외. 공지 URL 수는 사건·광고 수 아님",
++      "training_examples": 0
++    }
++  ],
++  "next_action": "독립된 공식 공개 배포·광고 대상시장 증거·공통 구성개념·사건/광고주 중복·라벨 검증을 확보한 후에만 학습. 공공데이터포털 목록 자체를 PDF 묶음 확보로 세지 않음."
++}
+\ No newline at end of file
+diff --git "a/16\354\260\250/results/\355\231\225\354\236\245\354\210\230\354\247\221_\353\263\204\353\217\204\353\214\200\354\241\260.json" "b/16\354\260\250/results/\355\231\225\354\236\245\354\210\230\354\247\221_\353\263\204\353\217\204\353\214\200\354\241\260.json"
+new file mode 100644
+index 0000000..6c116f0
+--- /dev/null
++++ "b/16\354\260\250/results/\355\231\225\354\236\245\354\210\230\354\247\221_\353\263\204\353\217\204\353\214\200\354\241\260.json"
+@@ -0,0 +1,24 @@
++{
++  "checked_at": "2026-12-04T00:51:15.685937+09:00",
++  "japanese_metadata_rows_source_checked": 50,
++  "unique_notice_urls": 50,
++  "by_kind": {
++    "措置命令": 26,
++    "課徴金納付命令": 14,
++    "確約計画": 8,
++    "other": 2
++  },
++  "multiple_firm_title_notices": 5,
++  "new_pdf_bodies": 0,
++  "reference_pdfs_by_country": {
++    "한국": 1,
++    "중국": 1,
++    "일본": 1
++  },
++  "raw_reference_pdfs": 3,
++  "confirmed_training_examples": 0,
++  "new_model_fits": 0,
++  "independent_case_or_ad_count_confirmed": false,
++  "domestic_market_scope_verified": false,
++  "external_researcher_or_legal_review": false
++}
+\ No newline at end of file
+diff --git "a/16\354\260\250/source/audit_expansion.py" "b/16\354\260\250/source/audit_expansion.py"
+new file mode 100644
+index 0000000..981961c
+--- /dev/null
++++ "b/16\354\260\250/source/audit_expansion.py"
+@@ -0,0 +1,35 @@
++"""Separate source-membership checks and conservative training gate; no model training."""
++from pathlib import Path
++from html.parser import HTMLParser
++from urllib.parse import urljoin
++import csv,json,re,hashlib,datetime,collections
++ROOT=Path(__file__).resolve().parent;EXP=ROOT/'확장수집'
++def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))
++class Anchors(HTMLParser):
++    def __init__(self):super().__init__();self.links=[];self.href=None;self.parts=[]
++    def handle_starttag(self,tag,attrs):
++        if tag=='a':self.href=dict(attrs).get('href');self.parts=[]
++    def handle_data(self,data):
++        if self.href is not None:self.parts.append(data)
++    def handle_endtag(self,tag):
++        if tag=='a'and self.href is not None:
++            self.links.append((self.href,' '.join(''.join(self.parts).split())));self.href=None
++receipt=load(EXP/'일본_목록수집_영수증.json');source={}
++for r in receipt['requests']:
++    p=EXP/r['saved'];assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
++    a=Anchors();a.feed(p.read_text(encoding='utf-8'))
++    for link,title in a.links:
++        if '/notice/entry/'in link and title:source[urljoin(r['url'],link)]=title
++with(EXP/'일본_공식공지_목록메타데이터.csv').open(encoding='utf-8-sig',newline='')as f:rows=list(csv.DictReader(f))
++assert len(rows)==len({x['notice_url']for x in rows})==receipt['unique_notice_urls']
++assert {x['notice_url']:x['title']for x in rows}==source
++counts=dict(collections.Counter(x['document_kind']for x in rows));assert counts==receipt['by_kind']
++robots=load(EXP/'robots_점검.json');assert robots[0]['permission'][0]['can_fetch']is False
++assert robots[1]['permission'][0]['can_fetch']is True and robots[2]['status']==403
++refs=load(ROOT/'세나라_확인문서_메타데이터.json')
++for row in refs:assert hashlib.sha256((ROOT/row['document_file']).read_bytes()).hexdigest()==row['sha256']
++report=dict(checked_at=datetime.datetime.now().astimezone().isoformat(),japanese_metadata_rows_source_checked=len(rows),unique_notice_urls=len(source),by_kind=counts,multiple_firm_title_notices=sum(bool(re.search(r'[0-9０-９]+社',x['title']))for x in rows),new_pdf_bodies=0,reference_pdfs_by_country=dict(collections.Counter(x['country']for x in refs)),raw_reference_pdfs=3,confirmed_training_examples=0,new_model_fits=0,independent_case_or_ad_count_confirmed=False,domestic_market_scope_verified=False,external_researcher_or_legal_review=False)
++(ROOT/'확장수집_별도대조.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
++gate=dict(checked_at=report['checked_at'],supersedes_prior_access_success_for_training_eligibility=True,training_allowed=False,domestic_market_scope_verified=False,reason='한국 결정문 사이트 자동수집 금지·중국 해당 서버 접근제약·광고 대상시장 근거·원문 권리·공통 라벨 미확정. 접근 성공과 AI 학습 적격성을 분리한다.',routes=[dict(country='한국',reference_pdfs=1,metadata_rows=10,collection='추가 자동수집 중지',basis='robots.txt: User-agent * / Disallow /; API sample user verification failed',source_url='https://case.ftc.go.kr/robots.txt',license='목록행 KOGL1·AI 표기와 공공데이터포털 제한없음 확인; 자동수집 허용으로 확대해석하지 않음',training_examples=0),dict(country='중국',reference_pdfs=1,metadata_rows=1,collection='해당 서버 추가 수집 보류',basis='robots.txt HTTP403; 크롤링 가능 여부 확인 불가. 접근 제한 우회 안 함.',source_url='https://fw.scjgj.sh.gov.cn/robots.txt',license='공식 행정결정 텍스트의 법정 제외 근거 확인; 제3자 광고 이미지·개인정보 포함 문서 전체의 포괄적 이용 허가 아님',training_examples=0),dict(country='일본',reference_pdfs=1,metadata_rows=len(rows),collection='공식 목록 수집 가능',basis='CAA robots checked allow; fiscal2024/2025 notice URLs separately verified',source_url='https://www.caa.go.jp/terms_of_use/',license='CAA PDL1.0; 출처·가공 표시, 제3자 콘텐츠·로고·이미지 제외. 공지 URL 수는 사건·광고 수 아님',training_examples=0)],next_action='독립된 공식 공개 배포·광고 대상시장 증거·공통 구성개념·사건/광고주 중복·라벨 검증을 확보한 후에만 학습. 공공데이터포털 목록 자체를 PDF 묶음 확보로 세지 않음.')
++(ROOT/'학습적격성_현재판정.json').write_text(json.dumps(gate,ensure_ascii=False,indent=2),encoding='utf-8')
++print(json.dumps(report,ensure_ascii=False))
+diff --git "a/16\354\260\250/source/verify_sources.py" "b/16\354\260\250/source/verify_sources.py"
+new file mode 100644
+index 0000000..e07a8d2
+--- /dev/null
++++ "b/16\354\260\250/source/verify_sources.py"
+@@ -0,0 +1,54 @@
++import csv,datetime,hashlib,json,re,sys,unicodedata
++from pathlib import Path
++from lxml import html
++import pymupdf
++ROOT=Path(__file__).resolve().parent
++def load(n):return json.loads((ROOT/n).read_text(encoding='utf-8-sig'))
++def tree(n):return html.fromstring((ROOT/n).read_text(encoding='utf-8'))
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def flat(s):return re.sub(r'\s+','',unicodedata.normalize('NFKC',s)).replace('–','-').replace('－','-')
++def pdf(n):
++    data=(ROOT/n).read_bytes();assert data.startswith(b'%PDF-')
++    d=pymupdf.open(stream=data,filetype='pdf');text='\n'.join(p.get_text()for p in d)
++    return d,text
++
++# The API sample returned HTTP200 but rejected user verification. Do not count
++# it as a downloaded case or try other users' credentials.
++api=load('한국_API_접근응답.txt');assert '실패'in api['result']
++krows=[]
++for tr in tree('한국_광고검색_1쪽.html').xpath('//tr'):
++    r={x.get('name'):x.get('value')for x in tr.xpath('.//input[@name]')}
++    if'csno'not in r:continue
++    assert '광고'in r['csname']
++    links=tr.xpath('.//a[contains(@href,"kogl.or.kr")]/@href')
++    assert 'https://www.kogl.or.kr/info/licenseType1.do'in links
++    assert 'https://www.kogl.or.kr/info/licenseTypeAi.do'in links
++    krows.append({'country':'한국','case_id':r['csno'],'decision_id':r['blno'],'decision_date':r['apdate'],'source':'https://case.ftc.go.kr/ocp/co/ltfr.do?caseNm=%EA%B4%91%EA%B3%A0&pageIndex=1','license':'KOGL 1 + AI links on this row','is_complete_case_text_downloaded':False})
++assert len(krows)==10 and len({r['case_id']for r in krows})==10
++kmeta=load('한국_공개다운로드_인자.json');kd,kt=pdf('한국_공개의결서_다운로드응답.bin')
++assert flat(kmeta['decision_id']).replace('의결','')in flat(kt)
++assert flat(kmeta['case_id'])in flat(kt)
++assert flat(kmeta['date']).replace('-','')in re.sub(r'[^0-9]','',kt[:180])
++krows[0]['is_complete_case_text_downloaded']=True
++with (ROOT/'한국_광고_목록메타데이터.csv').open('w',encoding='utf-8-sig',newline='')as f:
++    w=csv.DictWriter(f,fieldnames=krows[0]);w.writeheader();w.writerows(krows)
++
++cnurl='https://fw.scjgj.sh.gov.cn/shaic/punish%21detail.action?uuid=2c984a3097f9254501980483cc36063f'
++ct=' '.join(tree('중국_공식문서_목록행.html').itertext())
++cd,cbody=pdf('중국_공식결정문.pdf')
++assert '行政处罚决定书文号'in flat(ct)and '152025003003'in flat(ct)and'152025003003'in flat(cbody)
++assert '虚假广告'in flat(ct)and '2025-07-03'in ct
++jurl='https://www.caa.go.jp/notice/entry/043542/'
++jt=' '.join(tree('일본_사례공지.html').itertext());jd,jbody=pdf('일본_공식처분_참조.pdf')
++assert '2025年09月12日'in flat(jt)and '措置命令'in jt
++assert '第5条第2号'in flat(jt)and'有利誤認'in jt
++assert '措置命令'in flat(jbody) and '令和7年9月12日'in flat(jbody)
++reference=[
++ dict(krows[0],document_file='한국_공개의결서_다운로드응답.bin',pdf_pages=len(kd),sha256=sha(ROOT/'한국_공개의결서_다운로드응답.bin')),
++ {'country':'중국','case_id':'沪市监浦处〔2025〕152025003003号','decision_id':'沪市监浦处〔2025〕152025003003号','decision_date':'2025-07-03','source':cnurl,'license':'Official administrative decision text: PRC Copyright Law Article5(1); third-party images/private identifiers excluded','is_complete_case_text_downloaded':True,'document_file':'중국_공식결정문.pdf','pdf_pages':len(cd),'sha256':sha(ROOT/'중국_공식결정문.pdf')},
++ {'country':'일본','case_id':'CAA-entry-043542','decision_id':'notice-entry-043542','decision_date':'2025-09-12','source':jurl,'license':'CAA PDL1.0; third-party and excluded content not covered','is_complete_case_text_downloaded':True,'document_file':'일본_공식처분_참조.pdf','pdf_pages':len(jd),'sha256':sha(ROOT/'일본_공식처분_참조.pdf')}
++]
++(ROOT/'세나라_확인문서_메타데이터.json').write_text(json.dumps(reference,ensure_ascii=False,indent=2),encoding='utf-8')
++receipt={'round':16,'checked_at':datetime.datetime.now().astimezone().isoformat(),'public_korean_metadata_rows':10,'korean_api_sample_case_records':0,'korean_ordinary_public_download_worked':True,'downloaded_reference_pdfs_by_country':{'한국':1,'중국':1,'일본':1},'pilot_reference_document_count':3,'is_balanced_training_corpus':False,'new_model_fits':0,'new_consumer_response_participants':0,'supervised_common_gold_labels_available':False,'third_party_images_excluded_from_training':True,'personal_identifiers_not_in_derived_metadata':True,'source_case_numbers_and_dates_checked':True,'external_researcher_or_legal_review':False,'case_status_after_original_notice_not_rechecked':True,'sha256':{n:sha(ROOT/n)for n in ['한국_광고검색_1쪽.html','한국_공개의결서_다운로드응답.bin','중국_공식문서_목록행.html','중국_공식결정문.pdf','일본_사례공지.html','일본_공식처분_참조.pdf','일본_공식집계.pdf','일본_이용조건.html','일본_PDL10.html','중국_저작권법_공식.html','한국_KOGL_AI.html','한국_KOGL_1유형.html']}}
++(ROOT/'출처_접근_별도검증.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf-8')
++print(json.dumps({k:v for k,v in receipt.items()if k!='sha256'},ensure_ascii=False))
+diff --git "a/17\354\260\250/README.md" "b/17\354\260\250/README.md"
+new file mode 100644
+index 0000000..46b88a9
+--- /dev/null
++++ "b/17\354\260\250/README.md"
+@@ -0,0 +1,13 @@
++# 17차 · 광고자료 범위 검토와 연구 마감
++
++[English](../en/docs/round17.md)
++
++| 읽기 수준 | 설명 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/차수설명.md#reading-level-1) | 문제·결과 |
++| [LEVEL 2 - Explorer](docs/차수설명.md#reading-level-2) | 자료·순서 |
++| [LEVEL 3 - Practitioner](docs/차수설명.md#reading-level-3) | 구현·실행 조건 |
++| [LEVEL 4 - Advanced](docs/차수설명.md#reading-level-4) | 실패·경계 |
++| [LEVEL 5 - Expert](docs/차수설명.md#reading-level-5) | 설계·해석 한계 |
++
++[코드 구조](docs/code-map.md) · [직전 비교](docs/차수비교.md)
+diff --git "a/17\354\260\250/docs/code-map.md" "b/17\354\260\250/docs/code-map.md"
+new file mode 100644
+index 0000000..cf912c0
+--- /dev/null
++++ "b/17\354\260\250/docs/code-map.md"
+@@ -0,0 +1,5 @@
++# 코드·자료 범위
++
++| 차수 | 공개 | 비공개 |
++|---|---|---|
++| 17 | 범위·후보 제외·집계 마감 판정 | 미게재 원고·원문 PDF/HTML·개별 식별자·운영 기록 |
+diff --git "a/17\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md" "b/17\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+new file mode 100644
+index 0000000..fc27252
+--- /dev/null
++++ "b/17\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+@@ -0,0 +1,7 @@
++# 16차 → 17차
++
++| 비교 | 이전 | 현재 |
++|---|---|---|
++| 연구 단계 | 공식 결정문 접근·적격성 검토 | 공식 식품·건강 광고 경로 검토 후 마감 |
++| 새 모델 학습 | 이전 차수의 보고 범위를 보존 | 0회 |
++| 한계 | 이전 실험의 표본·평가 경계 유지 | 공통 라벨·대상시장·권리 확인 미완료;원고 비공개 |
+diff --git "a/17\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/17\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..eda634e
+--- /dev/null
++++ "b/17\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+@@ -0,0 +1,65 @@
++# 17차 · 광고자료 범위 검토와 연구 마감
++
++[English](../../en/docs/round17.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++| 무엇을 했나 | 확인한 내용 | 의미 |
++|---|---|---|
++| 마감 | 17차에서 연구를 종료 | 18차·후속 fit·자동 재개 없음 |
++| 새 학습 | 0회 | 공통 적격 표본0 |
++| 원고 | 교수 검토용15편 | 독립 실증논문15편·SCI/SSCI 투고 완성으로 보지 않음 |
++| 자료 경로 | 식품·건강 광고 담당 기관의 공식 배포 가능성 검토 | 문서·사건·광고·소비자 반응을 구분 |
++| 공개 | 설명·후보 제외 근거·집계 마감 상태 | 미게재 원고·PDF·원문 스냅숏·식별자 비공개 |
++
++이 차수는 새로운 예측 모델 성능을 보고하는 실험이 아닙니다.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++| 단계 | 처리 |
++|---|---|
++| 1 | 공식 발행기관·문서 유형을 분리 |
++| 2 | 접근·이용조건과 원문 지문을 확인 |
++| 3 | 광고 대상시장·공통 라벨·중복 단위 확인 |
++| 4 | 적격성이 부족하면 학습을 보류 |
++
++16차 참조 PDF3개와 일본 URL50개는 서로 다른 단위입니다. 접근 관측은 당시 저장 자료의 판정이며 현재 사이트의 새 이용 허가를 뜻하지 않습니다.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++| 파일 | 역할 |
++|---|---|
++| source/verify_sources.py | NFKC·공백 정규화, 공식 문서 식별자·날짜 대조 |
++| source/audit_expansion.py | 목록 원문 지문·50URL·유형별 수·수집/학습 게이트 대조 |
++
++16차 코드 실행에는 별도로 적법하게 확보한 공식 원문·HTML 입력과 lxml/PyMuPDF가 필요합니다. 해당 입력 원문은 이 공개 묶음에 포함하지 않습니다. 17차는 새 학습 코드 없이 범위·제외·종료 판정을 정리합니다.
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++| 경계 | 판정 |
++|---|---|
++| 수집 가능성 | robots와 서버 응답은 자료 이용권·학습 적격성 전체를 증명하지 않음 |
++| 한국 | 16차 결정문 사이트의 추가 자동 수집 중지;17차 별도 기관 후보도 개별 조건 미확정이면 제외 |
++| 중국 | 해당 서버403·다른 기관404를 중국 전체 데이터 부재나 포괄 허가로 해석하지 않음 |
++| 일본 | 공식 목록과 개별 문서/제3자 권리를 별도로 구분 |
++
++국가·문서 언어·통화만으로 광고의 대상시장을 확정하지 않습니다. 외부 연구자·법률가 검토 완료를 주장하지 않습니다.
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++| 재현·해석 | 범위 |
++|---|---|
++| 16차 수치 | 기존 생산자가 저장한 집계와 코드·설명 대조; 중앙에서 새 다운로드·fit 미수행 |
++| 17차 원고 | 작성은 완료하였으나 아직 게재 예정에 있습니다. 원고·PDF는 비공개 보존 |
++| 이전 결과 | 1~15차의 학습·측정 결과를 새 차수 성과로 재계산·합산하지 않음 |
++| 연구 종료 | 17차 마감 후 추가 탐색·18차·새 fit를 시작하지 않음 |
+diff --git "a/17\354\260\250/notes/\354\227\260\352\265\254\353\262\224\354\234\204.md" "b/17\354\260\250/notes/\354\227\260\352\265\254\353\262\224\354\234\204.md"
+new file mode 100644
+index 0000000..ec2bec8
+--- /dev/null
++++ "b/17\354\260\250/notes/\354\227\260\352\265\254\353\262\224\354\234\204.md"
+@@ -0,0 +1,16 @@
++# 17차: 식품·건강 광고 관련 공식 배포 경로 탐색
++
++16차의 접근 제약을 확인한 뒤 다른 기관이 자체 공개한 별도 자료를 찾는 단계다. 한국·중국·일본 국내 광고라는 원래 범위를 유지하며, 공통 분야 후보로 식품·건강 효능 주장을 검토한다. 기관 설명문·실제 광고·처분·공지·사건을 구분하고 소비자 반응이나 시장 대표성을 가정하지 않는다.
++
++2026-12-04 1차 관측:
++
++- 한국 식약처: robots 응답200, 규칙 파싱 성공, 루트 접근 허용. 실제 수집 대상 경로와 개별 이용조건은 아직 확인해야 한다.
++- 중국 선전 시장감독관리국: robots404, 명시 규칙을 확인하지 못함. 사이트 이용조건·개별 문서 유형 확인 전 본문 수집이나 학습을 시작하지 않는다.
++- 중국 광둥 시장감독관리국: robots403, 정책 확인 불가. 해당 경로의 추가 수집은 보류한다.
++- 일본 소비자청:16차의 robots·PDL1.0 근거를 재사용하되 건강 광고 관련 개별 자료의 제3자 권리를 별도 확인해야 한다.
++
++실제 수집 본문0개, 새 모델0개다. `대안발행기관_접근점검.json`과 robots 응답 파일이 이번 관측의 근거다. 접근 가능성이 연구·AI 이용권이나 학습 표본 확보를 뜻하지 않는다. 보도자료의 적발 건수도 원자료의 행 수로 세지 않는다.
++
++추가한 공식 게시물 HTML1개는 이용조건 확인용 스냅숏이며 학습 코퍼스에 포함하지 않는다. 광고의 대상시장은 발행기관의 국가·문서 언어·통화만으로 확정하지 않는다. 개별 문서에서 광고매체·대상 지역·유통 범위의 근거와 해당 쪽을 기록하고, 증거가 부족하면 국내시장 비교 표본에서 제외한다.
++
++다음 단계는 식약처·소비자원 등 후보의 공식 원문·배포 조건과 중국의 형식이 확인된 행정결정문 배포 경로를 점검하는 것이다. 제한된 사이트의 데이터를 다른 경로로 우회 수집하지 않는다. 이메일·가입·유료 구매·GitHub 업로드·예약을 실행하지 않는다.
+diff --git "a/17\354\260\250/notes/\355\233\204\353\263\264\354\240\234\354\231\270_\352\270\260\353\241\235.md" "b/17\354\260\250/notes/\355\233\204\353\263\264\354\240\234\354\231\270_\352\270\260\353\241\235.md"
+new file mode 100644
+index 0000000..1829647
+--- /dev/null
++++ "b/17\354\260\250/notes/\355\233\204\353\263\264\354\240\234\354\231\270_\352\270\260\353\241\235.md"
+@@ -0,0 +1,22 @@
++# 후보별 판단
++
++## 식약처 위생용품 행정처분 합성데이터
++
++공식 목록 식별자: https://www.data.go.kr/data/15167154/fileData.do (이번 웹 열람 도구에서 직접 접근 실패). 기관 설명 확인 경로: https://data.mfds.go.kr/OPCAA01F01?selectedTab=tab1
++
++기관 설명에서 실제 처분 자료를 기반으로 만든 가상의 합성데이터임을 명시한다. 실관측 광고 문서나 실제 소비자의 응답으로 대체할 수 없으며, 위생용품의 여러 처분 유형을 광고 주장 자료로 취급하지 않는다. 한중일 실데이터 비교의 본 분석에서 제외하고 파일은 다운로드하지 않았다. 검색에 노출된 대규모 행 수를 연구의 실관측 표본 수로 기록하지 않는다.
++
++## 식약처 무글루텐 부당광고 보도자료
++
++공식 게시물: https://www.mfds.go.kr/brd/m_99/view.do?seq=50334
++
++정확한 게시물 경로에 대한 robots 허용과 HTTP200을 확인했다. HTML은 이용조건을 검토하는 비공개 스냅숏으로 저장했고 첨부파일은 받지 않았다. 단일 게시물에 대응하는 이용허락 링크·이미지 표기는 이번 HTML 파서로 확인하지 못했다. 부재가 권리 제한의 증명은 아니지만, 현재 학습 허가 확인으로도 취급하지 않는다. 집계 적발20건을 원문 광고20행 확보로 바꾸지 않는다. 관련 정책브리핑의 텍스트 전용 공공누리1유형 표기는 별도 페이지의 적용 범위를 확인해야 한다.
++
++접근 가능한 독립 발행기관의 후보로 유지하되 현재는 학습 보류다. 원본과 연구용 학습 적격성은 별개이며, 기존 차단 서버를 우회한 자료가 아니다.
++
++## 중국 대안 기관
++
++선전 시장감독관리국 robots404는 명시적 이용 허락으로 간주하지 않는다. 광둥 시장감독관리국 robots403은 정책 확인 불가로 해당 경로의 추가 수집을 보류한다. 중국 전체의 데이터 불가나 모든 기관의 동일한 조건을 뜻하지 않는다.
++
++## 17차 마감 추가 판정
++식약처 저작권정책은 공공누리 표시 없는 자료에 등록 부서와의 사전 협의를 안내한다. 현재 게시물의 적용 표시를 확인하지 못했고 이메일을 사용하지 않으므로 현재 학습 대상에서 제외한다. 이는 모든 이용이 불법이라는 확정 판단이 아니다. 17차 마감 후 추가 탐색·학습·18차를 시작하지 않는다.
+diff --git "a/17\354\260\250/results/\353\247\210\352\260\220\355\214\220\354\240\225.json" "b/17\354\260\250/results/\353\247\210\352\260\220\355\214\220\354\240\225.json"
+new file mode 100644
+index 0000000..588655a
+--- /dev/null
++++ "b/17\354\260\250/results/\353\247\210\352\260\220\355\214\220\354\240\225.json"
+@@ -0,0 +1,14 @@
++{
++  "round": 17,
++  "status": "closed_for_professor_review",
++  "open_ended_goal": "paused",
++  "next_round_started": false,
++  "new_ml_fits": 0,
++  "eligible_common_training_examples": 0,
++  "submission_ready": false,
++  "external_review_completed": false,
++  "manuscript_count": 15,
++  "email_sent_in_finalization": false,
++  "github_uploaded_in_finalization": false,
++  "mfds_unmarked_material": "excluded_from_training_pending_required_consultation; no email sent"
++}
+\ No newline at end of file
+diff --git a/README.md b/README.md
+index a0f374d..6d2863e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,60 +1,69 @@
+-# Consumer Response Transfer Project
+-
+-[English](en/README.md)
+-
+-공개 응답 자료로 **지역 간 예측·보정·공유 의향·측정 한계**를 연구합니다. 예측이 나아진 경우와 기준을 통과하지 못한 결과를 함께 기록합니다.
+-
+-| 읽기 수준 | 초점 |
+-|---|---|
+-| [LEVEL 1 - Beginner](docs/읽기안내/레벨1.md) | 질문과 결과 |
+-| [LEVEL 2 - Explorer](docs/읽기안내/레벨2.md) | 자료와 처리 순서 |
+-| [LEVEL 3 - Practitioner](docs/읽기안내/레벨3.md) | 코드와 실행 전제 |
+-| [LEVEL 4 - Advanced](docs/읽기안내/레벨4.md) | 변경과 실패 해석 |
+-| [LEVEL 5 - Expert](docs/읽기안내/레벨5.md) | 정밀 근거와 추론 한계 |
+-
+-| 차수 | 연구 | 확인한 결과 |
+-|---|---|---|
+-| 1 | [**구매의향 예측 파일럿**](1차/README.md) | 평균·Ridge·Random Forest·MLP를 5-fold OOF로 비교했습니다. OOF 60회와 전체 자료 적합 12회를 합해 72회 적합했고, 평가표 12행과 모델 12개를 만들었습니다. |
+-| 2 | [**한중일 공식 조사자료 검토**](2차/README.md) | 새 모델 적합은 0회입니다. 보고서의 집계와 개인 단위 학습 자료의 차이를 구분했습니다. |
+-| 3 | [**브랜드·광고 자료 후보 검토**](3차/README.md) | 새 모델 적합은 0회입니다. 후보의 존재와 실제 사용 가능한 자료의 확보를 구분했습니다. |
+-| 4 | [**구매의향 순열 대조**](4차/README.md) | 57×4×5=1,140회 적합입니다. 집계 비교 9개와 순열 RMSE 차이 171개를 확인했습니다. |
+-| 5 | [**기후 행동의 지역 간 전이**](5차/README.md) | 평균·Ridge·Random Forest·MLP 네 모델을 적합하고 전체·균형 평가표 24행을 생성했습니다. |
+-| 6 | [**소량 보정과 별도 평가**](6차/README.md) | 보정값 12개와 평가표 24행을 비교했습니다. 조건부 차이 구간 12개는 모두 0을 포함했습니다. |
+-| 7 | [**공유 응답의 판본·분모 점검**](7차/README.md) | 새 모델 적합은 0회입니다. 이용자·알려진 응답·전체 응답의 세 분모를 구분했습니다. |
+-| 8 | [**공유 예측과 조건부 적용 한계**](8차/README.md) | 16회 적합, 평가표120행, 차이 구간48개입니다. |
+-| 9 | [**광고 반응 자료의 적합성 검토**](9차/README.md) | 사용 가능한 세 지역 개인 자료를 확보하지 못했고 새 모델 적합은 0회입니다. |
+-| 10 | [**광고 성역할 공개 집계 검증**](10차/README.md) | 모델 적합은 0회입니다. 이 단계의 산출물은 검증된 집계와 산술 점검입니다. |
+-| 11 | [**반발 척도와 응답 단위 점검**](11차/README.md) | 새 모델 적합은 0회입니다. 12차의 최종 예측 가능 표본 K283/C460/J1046과 분모를 구분합니다. |
+-| 12 | [**심리적 반발의 지역 간 예측**](12차/README.md) | 평균·Ridge·Random Forest·MLP 네 모델을 적합하고 평가표24행을 확인했습니다. |
+-| 13 | [**학습 위치 제외 범위 민감도**](13차/README.md) | 네 모델 적합·평가표24행·직전 차이24개입니다. 새 참여자는 0명입니다. |
+-| 14 | [**순서형 척도의 형태동일성 검증**](14차/README.md) | 전체 robust CFI=.984377456/RMSEA=.17120266/SRMR=.01616477, 균형 CFI=.976488/RMSEA=.21245953/SRMR=.018989. 두 RMSEA가 고정 기준≤.08을 통과하지 못했습니다. |
+-| 15 | [**별도 프레이밍 연구의 추가 예측가치**](15차/README.md) | 평균1개와 Logistic/RF/MLP 각각 프레이밍 유무2개로7회 적합, 평가42행, 차이 구간18개입니다. 두 MLP는22회 반복했습니다. |
+-
+-[자료 출처](docs/SOURCES.md) · [재현 조건](docs/REPRODUCIBILITY.md) · [전체 변경](docs/changes/consumer1-15-full.md)
+-
+-**원고:** 작성은 완료하였으나 아직 게재 예정에 있습니다. 게재 전 원고는 포함하지 않았습니다. 이차자료 분석을 위해 새 참여자를 모집하지 않았습니다.
+-
+-
+-[전체 차수 목차](docs/REVISION_INDEX.md) · [변경 요약](docs/changes/consumer1-15.md)
+-
+-
+-## 전체 차수 연결
+-
+-| 자료 | 차수 | 상세 설명 | 직전 비교 |
+-|---|---|---|---|
+-| [안내 폴더](docs/project-overview/) | 프로젝트 안내 | [설명](docs/project-overview/README.md) | [최초 구성](docs/project-overview/initial.md) |
+-| [1차 폴더](1차/) | 1차 | [KO](1차/docs/차수설명.md) · [EN](en/docs/round1.md) | [비교](1차/docs/차수비교.md) |
+-| [2차 폴더](2차/) | 2차 | [KO](2차/docs/차수설명.md) · [EN](en/docs/round2.md) | [비교](2차/docs/차수비교.md) |
+-| [3차 폴더](3차/) | 3차 | [KO](3차/docs/차수설명.md) · [EN](en/docs/round3.md) | [비교](3차/docs/차수비교.md) |
+-| [4차 폴더](4차/) | 4차 | [KO](4차/docs/차수설명.md) · [EN](en/docs/round4.md) | [비교](4차/docs/차수비교.md) |
+-| [5차 폴더](5차/) | 5차 | [KO](5차/docs/차수설명.md) · [EN](en/docs/round5.md) | [비교](5차/docs/차수비교.md) |
+-| [6차 폴더](6차/) | 6차 | [KO](6차/docs/차수설명.md) · [EN](en/docs/round6.md) | [비교](6차/docs/차수비교.md) |
+-| [7차 폴더](7차/) | 7차 | [KO](7차/docs/차수설명.md) · [EN](en/docs/round7.md) | [비교](7차/docs/차수비교.md) |
+-| [8차 폴더](8차/) | 8차 | [KO](8차/docs/차수설명.md) · [EN](en/docs/round8.md) | [비교](8차/docs/차수비교.md) |
+-| [9차 폴더](9차/) | 9차 | [KO](9차/docs/차수설명.md) · [EN](en/docs/round9.md) | [비교](9차/docs/차수비교.md) |
+-| [10차 폴더](10차/) | 10차 | [KO](10차/docs/차수설명.md) · [EN](en/docs/round10.md) | [비교](10차/docs/차수비교.md) |
+-| [11차 폴더](11차/) | 11차 | [KO](11차/docs/차수설명.md) · [EN](en/docs/round11.md) | [비교](11차/docs/차수비교.md) |
+-| [12차 폴더](12차/) | 12차 | [KO](12차/docs/차수설명.md) · [EN](en/docs/round12.md) | [비교](12차/docs/차수비교.md) |
+-| [13차 폴더](13차/) | 13차 | [KO](13차/docs/차수설명.md) · [EN](en/docs/round13.md) | [비교](13차/docs/차수비교.md) |
+-| [14차 폴더](14차/) | 14차 | [KO](14차/docs/차수설명.md) · [EN](en/docs/round14.md) | [비교](14차/docs/차수비교.md) |
+-| [15차 폴더](15차/) | 15차 | [KO](15차/docs/차수설명.md) · [EN](en/docs/round15.md) | [비교](15차/docs/차수비교.md) |
++# Consumer Response Transfer Project
++
++## 16·17차 · 자료 적격성 검토와 연구 마감
++
++| 차수 | 자료 | 설명 | 직전 비교 |
++|---|---|---|---|
++| 16차 | [Source](16차/) | [LEVEL 1–5](16차/docs/차수설명.md) | [Compare](16차/docs/차수비교.md) |
++| 17차 | [Source](17차/) | [LEVEL 1–5](17차/docs/차수설명.md) | [Compare](17차/docs/차수비교.md) |
++
++
++
++[English](en/README.md)
++
++공개 응답 자료로 **지역 간 예측·보정·공유 의향·측정 한계**를 연구합니다. 예측이 나아진 경우와 기준을 통과하지 못한 결과를 함께 기록합니다.
++
++| 읽기 수준 | 초점 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/읽기안내/레벨1.md) | 질문과 결과 |
++| [LEVEL 2 - Explorer](docs/읽기안내/레벨2.md) | 자료와 처리 순서 |
++| [LEVEL 3 - Practitioner](docs/읽기안내/레벨3.md) | 코드와 실행 전제 |
++| [LEVEL 4 - Advanced](docs/읽기안내/레벨4.md) | 변경과 실패 해석 |
++| [LEVEL 5 - Expert](docs/읽기안내/레벨5.md) | 정밀 근거와 추론 한계 |
++
++| 차수 | 연구 | 확인한 결과 |
++|---|---|---|
++| 1 | [**구매의향 예측 파일럿**](1차/README.md) | 평균·Ridge·Random Forest·MLP를 5-fold OOF로 비교했습니다. OOF 60회와 전체 자료 적합 12회를 합해 72회 적합했고, 평가표 12행과 모델 12개를 만들었습니다. |
++| 2 | [**한중일 공식 조사자료 검토**](2차/README.md) | 새 모델 적합은 0회입니다. 보고서의 집계와 개인 단위 학습 자료의 차이를 구분했습니다. |
++| 3 | [**브랜드·광고 자료 후보 검토**](3차/README.md) | 새 모델 적합은 0회입니다. 후보의 존재와 실제 사용 가능한 자료의 확보를 구분했습니다. |
++| 4 | [**구매의향 순열 대조**](4차/README.md) | 57×4×5=1,140회 적합입니다. 집계 비교 9개와 순열 RMSE 차이 171개를 확인했습니다. |
++| 5 | [**기후 행동의 지역 간 전이**](5차/README.md) | 평균·Ridge·Random Forest·MLP 네 모델을 적합하고 전체·균형 평가표 24행을 생성했습니다. |
++| 6 | [**소량 보정과 별도 평가**](6차/README.md) | 보정값 12개와 평가표 24행을 비교했습니다. 조건부 차이 구간 12개는 모두 0을 포함했습니다. |
++| 7 | [**공유 응답의 판본·분모 점검**](7차/README.md) | 새 모델 적합은 0회입니다. 이용자·알려진 응답·전체 응답의 세 분모를 구분했습니다. |
++| 8 | [**공유 예측과 조건부 적용 한계**](8차/README.md) | 16회 적합, 평가표120행, 차이 구간48개입니다. |
++| 9 | [**광고 반응 자료의 적합성 검토**](9차/README.md) | 사용 가능한 세 지역 개인 자료를 확보하지 못했고 새 모델 적합은 0회입니다. |
++| 10 | [**광고 성역할 공개 집계 검증**](10차/README.md) | 모델 적합은 0회입니다. 이 단계의 산출물은 검증된 집계와 산술 점검입니다. |
++| 11 | [**반발 척도와 응답 단위 점검**](11차/README.md) | 새 모델 적합은 0회입니다. 12차의 최종 예측 가능 표본 K283/C460/J1046과 분모를 구분합니다. |
++| 12 | [**심리적 반발의 지역 간 예측**](12차/README.md) | 평균·Ridge·Random Forest·MLP 네 모델을 적합하고 평가표24행을 확인했습니다. |
++| 13 | [**학습 위치 제외 범위 민감도**](13차/README.md) | 네 모델 적합·평가표24행·직전 차이24개입니다. 새 참여자는 0명입니다. |
++| 14 | [**순서형 척도의 형태동일성 검증**](14차/README.md) | 전체 robust CFI=.984377456/RMSEA=.17120266/SRMR=.01616477, 균형 CFI=.976488/RMSEA=.21245953/SRMR=.018989. 두 RMSEA가 고정 기준≤.08을 통과하지 못했습니다. |
++| 15 | [**별도 프레이밍 연구의 추가 예측가치**](15차/README.md) | 평균1개와 Logistic/RF/MLP 각각 프레이밍 유무2개로7회 적합, 평가42행, 차이 구간18개입니다. 두 MLP는22회 반복했습니다. |
++
++[자료 출처](docs/SOURCES.md) · [재현 조건](docs/REPRODUCIBILITY.md) · [전체 변경](docs/changes/consumer1-15-full.md)
++
++**원고:** 작성은 완료하였으나 아직 게재 예정에 있습니다. 게재 전 원고는 포함하지 않았습니다. 이차자료 분석을 위해 새 참여자를 모집하지 않았습니다.
++
++
++[전체 차수 목차](docs/REVISION_INDEX.md) · [변경 요약](docs/changes/consumer1-15.md)
++
++
++## 전체 차수 연결
++
++| 자료 | 차수 | 상세 설명 | 직전 비교 |
++|---|---|---|---|
++| [안내 폴더](docs/project-overview/) | 프로젝트 안내 | [설명](docs/project-overview/README.md) | [최초 구성](docs/project-overview/initial.md) |
++| [1차 폴더](1차/) | 1차 | [KO](1차/docs/차수설명.md) · [EN](en/docs/round1.md) | [비교](1차/docs/차수비교.md) |
++| [2차 폴더](2차/) | 2차 | [KO](2차/docs/차수설명.md) · [EN](en/docs/round2.md) | [비교](2차/docs/차수비교.md) |
++| [3차 폴더](3차/) | 3차 | [KO](3차/docs/차수설명.md) · [EN](en/docs/round3.md) | [비교](3차/docs/차수비교.md) |
++| [4차 폴더](4차/) | 4차 | [KO](4차/docs/차수설명.md) · [EN](en/docs/round4.md) | [비교](4차/docs/차수비교.md) |
++| [5차 폴더](5차/) | 5차 | [KO](5차/docs/차수설명.md) · [EN](en/docs/round5.md) | [비교](5차/docs/차수비교.md) |
++| [6차 폴더](6차/) | 6차 | [KO](6차/docs/차수설명.md) · [EN](en/docs/round6.md) | [비교](6차/docs/차수비교.md) |
++| [7차 폴더](7차/) | 7차 | [KO](7차/docs/차수설명.md) · [EN](en/docs/round7.md) | [비교](7차/docs/차수비교.md) |
++| [8차 폴더](8차/) | 8차 | [KO](8차/docs/차수설명.md) · [EN](en/docs/round8.md) | [비교](8차/docs/차수비교.md) |
++| [9차 폴더](9차/) | 9차 | [KO](9차/docs/차수설명.md) · [EN](en/docs/round9.md) | [비교](9차/docs/차수비교.md) |
++| [10차 폴더](10차/) | 10차 | [KO](10차/docs/차수설명.md) · [EN](en/docs/round10.md) | [비교](10차/docs/차수비교.md) |
++| [11차 폴더](11차/) | 11차 | [KO](11차/docs/차수설명.md) · [EN](en/docs/round11.md) | [비교](11차/docs/차수비교.md) |
++| [12차 폴더](12차/) | 12차 | [KO](12차/docs/차수설명.md) · [EN](en/docs/round12.md) | [비교](12차/docs/차수비교.md) |
++| [13차 폴더](13차/) | 13차 | [KO](13차/docs/차수설명.md) · [EN](en/docs/round13.md) | [비교](13차/docs/차수비교.md) |
++| [14차 폴더](14차/) | 14차 | [KO](14차/docs/차수설명.md) · [EN](en/docs/round14.md) | [비교](14차/docs/차수비교.md) |
++| [15차 폴더](15차/) | 15차 | [KO](15차/docs/차수설명.md) · [EN](en/docs/round15.md) | [비교](15차/docs/차수비교.md) |
+diff --git a/docs/REVISION_INDEX.md b/docs/REVISION_INDEX.md
+index 9987ca1..ad3d7f7 100644
+--- a/docs/REVISION_INDEX.md
++++ b/docs/REVISION_INDEX.md
+@@ -1,23 +1,28 @@
+-# 전체 차수 / Revision index
+-
+-| 자료 / Files | 차수 / Round | 설명 / Detail | 직전 비교 / Comparison |
+-|---|---|---|---|
+-| [1차 폴더](../1차/) | 1차 | [구매의향 예측 파일럿](../1차/docs/차수설명.md) · [English](../en/docs/round1.md) | [비교](../1차/docs/차수비교.md) |
+-| [2차 폴더](../2차/) | 2차 | [한중일 공식 조사자료 검토](../2차/docs/차수설명.md) · [English](../en/docs/round2.md) | [비교](../2차/docs/차수비교.md) |
+-| [3차 폴더](../3차/) | 3차 | [브랜드·광고 자료 후보 검토](../3차/docs/차수설명.md) · [English](../en/docs/round3.md) | [비교](../3차/docs/차수비교.md) |
+-| [4차 폴더](../4차/) | 4차 | [구매의향 순열 대조](../4차/docs/차수설명.md) · [English](../en/docs/round4.md) | [비교](../4차/docs/차수비교.md) |
+-| [5차 폴더](../5차/) | 5차 | [기후 행동의 지역 간 전이](../5차/docs/차수설명.md) · [English](../en/docs/round5.md) | [비교](../5차/docs/차수비교.md) |
+-| [6차 폴더](../6차/) | 6차 | [소량 보정과 별도 평가](../6차/docs/차수설명.md) · [English](../en/docs/round6.md) | [비교](../6차/docs/차수비교.md) |
+-| [7차 폴더](../7차/) | 7차 | [공유 응답의 판본·분모 점검](../7차/docs/차수설명.md) · [English](../en/docs/round7.md) | [비교](../7차/docs/차수비교.md) |
+-| [8차 폴더](../8차/) | 8차 | [공유 예측과 조건부 적용 한계](../8차/docs/차수설명.md) · [English](../en/docs/round8.md) | [비교](../8차/docs/차수비교.md) |
+-| [9차 폴더](../9차/) | 9차 | [광고 반응 자료의 적합성 검토](../9차/docs/차수설명.md) · [English](../en/docs/round9.md) | [비교](../9차/docs/차수비교.md) |
+-| [10차 폴더](../10차/) | 10차 | [광고 성역할 공개 집계 검증](../10차/docs/차수설명.md) · [English](../en/docs/round10.md) | [비교](../10차/docs/차수비교.md) |
+-| [11차 폴더](../11차/) | 11차 | [반발 척도와 응답 단위 점검](../11차/docs/차수설명.md) · [English](../en/docs/round11.md) | [비교](../11차/docs/차수비교.md) |
+-| [12차 폴더](../12차/) | 12차 | [심리적 반발의 지역 간 예측](../12차/docs/차수설명.md) · [English](../en/docs/round12.md) | [비교](../12차/docs/차수비교.md) |
+-| [13차 폴더](../13차/) | 13차 | [학습 위치 제외 범위 민감도](../13차/docs/차수설명.md) · [English](../en/docs/round13.md) | [비교](../13차/docs/차수비교.md) |
+-| [14차 폴더](../14차/) | 14차 | [순서형 척도의 형태동일성 검증](../14차/docs/차수설명.md) · [English](../en/docs/round14.md) | [비교](../14차/docs/차수비교.md) |
+-| [15차 폴더](../15차/) | 15차 | [별도 프레이밍 연구의 추가 예측가치](../15차/docs/차수설명.md) · [English](../en/docs/round15.md) | [비교](../15차/docs/차수비교.md) |
+-
+-| [안내 폴더](project-overview/) | 프로젝트 안내 | [초기 설명](project-overview/README.md) | [최초 구성](project-overview/initial.md) |
+-
+-번호 없는 [프로젝트 초기 안내](project-overview/README.md)는 실제 실험 차수가 아닙니다.
++# 전체 차수 / Revision index
++
++| 자료 / Files | 차수 / Round | 설명 / Detail | 직전 비교 / Comparison |
++|---|---|---|---|
++| [1차 폴더](../1차/) | 1차 | [구매의향 예측 파일럿](../1차/docs/차수설명.md) · [English](../en/docs/round1.md) | [비교](../1차/docs/차수비교.md) |
++| [2차 폴더](../2차/) | 2차 | [한중일 공식 조사자료 검토](../2차/docs/차수설명.md) · [English](../en/docs/round2.md) | [비교](../2차/docs/차수비교.md) |
++| [3차 폴더](../3차/) | 3차 | [브랜드·광고 자료 후보 검토](../3차/docs/차수설명.md) · [English](../en/docs/round3.md) | [비교](../3차/docs/차수비교.md) |
++| [4차 폴더](../4차/) | 4차 | [구매의향 순열 대조](../4차/docs/차수설명.md) · [English](../en/docs/round4.md) | [비교](../4차/docs/차수비교.md) |
++| [5차 폴더](../5차/) | 5차 | [기후 행동의 지역 간 전이](../5차/docs/차수설명.md) · [English](../en/docs/round5.md) | [비교](../5차/docs/차수비교.md) |
++| [6차 폴더](../6차/) | 6차 | [소량 보정과 별도 평가](../6차/docs/차수설명.md) · [English](../en/docs/round6.md) | [비교](../6차/docs/차수비교.md) |
++| [7차 폴더](../7차/) | 7차 | [공유 응답의 판본·분모 점검](../7차/docs/차수설명.md) · [English](../en/docs/round7.md) | [비교](../7차/docs/차수비교.md) |
++| [8차 폴더](../8차/) | 8차 | [공유 예측과 조건부 적용 한계](../8차/docs/차수설명.md) · [English](../en/docs/round8.md) | [비교](../8차/docs/차수비교.md) |
++| [9차 폴더](../9차/) | 9차 | [광고 반응 자료의 적합성 검토](../9차/docs/차수설명.md) · [English](../en/docs/round9.md) | [비교](../9차/docs/차수비교.md) |
++| [10차 폴더](../10차/) | 10차 | [광고 성역할 공개 집계 검증](../10차/docs/차수설명.md) · [English](../en/docs/round10.md) | [비교](../10차/docs/차수비교.md) |
++| [11차 폴더](../11차/) | 11차 | [반발 척도와 응답 단위 점검](../11차/docs/차수설명.md) · [English](../en/docs/round11.md) | [비교](../11차/docs/차수비교.md) |
++| [12차 폴더](../12차/) | 12차 | [심리적 반발의 지역 간 예측](../12차/docs/차수설명.md) · [English](../en/docs/round12.md) | [비교](../12차/docs/차수비교.md) |
++| [13차 폴더](../13차/) | 13차 | [학습 위치 제외 범위 민감도](../13차/docs/차수설명.md) · [English](../en/docs/round13.md) | [비교](../13차/docs/차수비교.md) |
++| [14차 폴더](../14차/) | 14차 | [순서형 척도의 형태동일성 검증](../14차/docs/차수설명.md) · [English](../en/docs/round14.md) | [비교](../14차/docs/차수비교.md) |
++| [15차 폴더](../15차/) | 15차 | [별도 프레이밍 연구의 추가 예측가치](../15차/docs/차수설명.md) · [English](../en/docs/round15.md) | [비교](../15차/docs/차수비교.md) |
++
++| [안내 폴더](project-overview/) | 프로젝트 안내 | [초기 설명](project-overview/README.md) | [최초 구성](project-overview/initial.md) |
++
++번호 없는 [프로젝트 초기 안내](project-overview/README.md)는 실제 실험 차수가 아닙니다.
++
++| 차수 | 자료 | 설명 | 직전 비교 |
++|---|---|---|---|
++| 16차 | [자료](../16차/) | [상세](../16차/docs/차수설명.md) | [비교](../16차/docs/차수비교.md) |
++| 17차 | [자료](../17차/) | [상세](../17차/docs/차수설명.md) | [비교](../17차/docs/차수비교.md) |
+diff --git a/docs/changes/consumer16-17.md b/docs/changes/consumer16-17.md
+new file mode 100644
+index 0000000..f31dbd4
+--- /dev/null
++++ b/docs/changes/consumer16-17.md
+@@ -0,0 +1,10 @@
++# 연구 16·17차
++
++| 항목 | 범위 |
++|---|---|
++| 16차 | 공식 문서·목록 접근 검증 도구2개와 보수적 학습 적격성 집계 |
++| 17차 | 후보 제외·연구 마감;새 fit0·투고 준비 미완료 |
++| E이전 | 기존 공개1~15차 도구14개는99차 승인 묶음에 이미 반영;16차는이번별도반영 |
++| 비공개 | 개인지침·운영 도구·미게재 원고15편·참조PDF·원본HTML·모델·개별자료 |
++
++[전체 공개 변경](consumer16-17-full.md)
+diff --git "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2501.md" "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2501.md"
+index 7d66e16..bf733b2 100644
+--- "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2501.md"
++++ "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2501.md"
+@@ -1,27 +1,33 @@
+-# LEVEL 1 - Beginner
+-
+-[LEVEL 2](레벨2.md) · [LEVEL 3](레벨3.md) · [LEVEL 4](레벨4.md) · [LEVEL 5](레벨5.md)
+-
+-[프로젝트 홈](../../README.md) · [Profile LEVEL 1](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md)
+-
+-[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-1)
+-
+-**먼저 연구 질문과 실제 결과를 확인합니다.**
+-
+-| 차수 | 같은 수준 상세 | 핵심 |
+-|---|---|---|
+-| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-1) | 사진 형식과 개인 특성으로 구매의향을 예측할 수 있는지 확인했습니다. |
+-| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-1) | 공식 보고서가 세 지역의 개인 단위 비교 연구에 적합한지 검토했습니다. |
+-| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-1) | 브랜드 편향과 광고 반응을 함께 비교할 수 있는 공개 자료를 찾았습니다. |
+-| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-1) | 1차의 예측 결과가 목표값의 우연한 배열에서도 나타나는지 확인했습니다. |
+-| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-1) | 다른 지역에서 학습한 모델이 한국·중국·일본 응답의 과제 수행을 예측하는지 평가했습니다. |
+-| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-1) | 지역별 소량 응답으로 평균 오차를 보정하면 예측이 나아지는지 확인했습니다. |
+-| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-1) | 공유 응답의 빈칸이 비이용자인지 실제 결측인지 판본별로 확인했습니다. |
+-| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-1) | 공유 의향을 예측할 때 이용자 전용 확률을 누구에게 적용할 수 있는지 비교했습니다. |
+-| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-1) | 광고 반응 연구에 필요한 세 지역의 개인 단위 공개 자료를 검토했습니다. |
+-| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-1) | 공개된 한중일 TV 광고 집계 수치를 전사하고 재계산했습니다. |
+-| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-1) | 후속 예측 전에 문항 방향과 응답 분모가 올바른지 확인했습니다. |
+-| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-1) | 다른 위치에서 학습한 반발 예측을 한중일 응답에서 평가했습니다. |
+-| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-1) | 학습 위치의 제외 범위를 넓혀도 결과가 유지되는지 확인했습니다. |
+-| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-1) | 같은 네 문항을 세 위치에서 같은 구조로 해석할 수 있는지 확인했습니다. |
+-| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-1) | 메시지 프레이밍을 입력에 더하면 추가 정보를 원하는지에 대한 자기보고 예측이 나아지는지 평가했습니다. |
++# LEVEL 1 - Beginner
++
++| 차수 | 같은 수준 설명 |
++|---|---|
++| 16차 | [LEVEL 1](../../16차/docs/차수설명.md#reading-level-1) |
++| 17차 | [LEVEL 1](../../17차/docs/차수설명.md#reading-level-1) |
++
++
++[LEVEL 2](레벨2.md) · [LEVEL 3](레벨3.md) · [LEVEL 4](레벨4.md) · [LEVEL 5](레벨5.md)
++
++[프로젝트 홈](../../README.md) · [Profile LEVEL 1](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md)
++
++[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-1)
++
++**먼저 연구 질문과 실제 결과를 확인합니다.**
++
++| 차수 | 같은 수준 상세 | 핵심 |
++|---|---|---|
++| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-1) | 사진 형식과 개인 특성으로 구매의향을 예측할 수 있는지 확인했습니다. |
++| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-1) | 공식 보고서가 세 지역의 개인 단위 비교 연구에 적합한지 검토했습니다. |
++| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-1) | 브랜드 편향과 광고 반응을 함께 비교할 수 있는 공개 자료를 찾았습니다. |
++| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-1) | 1차의 예측 결과가 목표값의 우연한 배열에서도 나타나는지 확인했습니다. |
++| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-1) | 다른 지역에서 학습한 모델이 한국·중국·일본 응답의 과제 수행을 예측하는지 평가했습니다. |
++| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-1) | 지역별 소량 응답으로 평균 오차를 보정하면 예측이 나아지는지 확인했습니다. |
++| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-1) | 공유 응답의 빈칸이 비이용자인지 실제 결측인지 판본별로 확인했습니다. |
++| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-1) | 공유 의향을 예측할 때 이용자 전용 확률을 누구에게 적용할 수 있는지 비교했습니다. |
++| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-1) | 광고 반응 연구에 필요한 세 지역의 개인 단위 공개 자료를 검토했습니다. |
++| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-1) | 공개된 한중일 TV 광고 집계 수치를 전사하고 재계산했습니다. |
++| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-1) | 후속 예측 전에 문항 방향과 응답 분모가 올바른지 확인했습니다. |
++| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-1) | 다른 위치에서 학습한 반발 예측을 한중일 응답에서 평가했습니다. |
++| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-1) | 학습 위치의 제외 범위를 넓혀도 결과가 유지되는지 확인했습니다. |
++| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-1) | 같은 네 문항을 세 위치에서 같은 구조로 해석할 수 있는지 확인했습니다. |
++| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-1) | 메시지 프레이밍을 입력에 더하면 추가 정보를 원하는지에 대한 자기보고 예측이 나아지는지 평가했습니다. |
+diff --git "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2502.md" "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2502.md"
+index cb4ddb3..a24a2a6 100644
+--- "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2502.md"
++++ "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2502.md"
+@@ -1,27 +1,33 @@
+-# LEVEL 2 - Explorer
+-
+-[LEVEL 1](레벨1.md) · [LEVEL 3](레벨3.md) · [LEVEL 4](레벨4.md) · [LEVEL 5](레벨5.md)
+-
+-[프로젝트 홈](../../README.md) · [Profile LEVEL 2](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md)
+-
+-[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-2)
+-
+-**성능 수치보다 먼저 관측 단위와 자료 흐름을 확인합니다.**
+-
+-| 차수 | 같은 수준 상세 | 핵심 |
+-|---|---|---|
+-| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-2) | 서로 다른 자료 281·305·253행, 합계 839행입니다. 실험 간 참여자 중복 여부는 알 수 없고 국가 필드가 없습니다. |
+-| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-2) | 보고서의 조사 인원은 한국 1,002명·중국 1,029명·일본 1,005명입니다. 이는 보고된 조사 규모이며 내려받은 개별 응답 수가 아닙니다. |
+-| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-2) | 공식 메타데이터와 접근 조건을 확인했습니다. 세 지역을 동일한 기준으로 비교할 수 있는 응답 자료는 선정하지 못했습니다. |
+-| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-2) | 1차의 세 자료에 각각 목표값 순열 19개를 적용해 57개 순열 자료를 비교했습니다. |
+-| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-2) | 원본 59,440행 중 학습 51,022행·60개 위치 코드, 평가 2,730행(K582/C820/J1328), 균형 평가 1,746행(각582)입니다. |
+-| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-2) | 각 위치 582행을 보정 116행·평가 466행으로 분리했습니다. 전체 보정 348행·평가 1,398행입니다. |
+-| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-2) | 정리된 판본 59,508행·19필드, 한중일 ID·과제 대응 2,990행을 확인했습니다. 이전 NA 770개는 비이용자 762개와 실제 결측 8개로 나뉩니다. |
+-| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-2) | 학습 50,868행·60위치(이용자37,885), 평가2,722행(K580/C814/J1328), 균형1,740행(각580)입니다. |
+-| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-2) | AdPsyche·노출 집계·유머 메타분석의 세 후보를 검토했습니다. 노출 추정 집계값 4,116개과 50개 효과추정치는 참여자 수가 아닙니다. |
+-| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-2) | 2014년 공개 집계36행·원 정수72개입니다. 광고 수 K127/C137/J150, 주인공 있는 광고 K104/C70/J117입니다. |
+-| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-2) | PSACR 공식 OSF gvw56. 전체 참여자73,223명, Study3 항목·화면1,047,400행, 수치 항목619,277개입니다. 항목 행은 사람이 아닙니다. |
+-| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-2) | 학습16,203행·49위치, 평가1,789행(K283/C460/J1046), 균형849행(각283)입니다. 이 단계에는 TWN61행이 학습에 남습니다. |
+-| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-2) | HKG·MAC·TWN·PRK를 추가 제외하며 실제 제거61행, 학습16,142행·48위치입니다. 평가는12차와 같은1,789행·균형849행입니다. |
+-| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-2) | 한 요인·네 반발 문항, 역방향 점수8−응답. 전체와 균형 평가 자료를 각각 검토했습니다. |
+-| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-2) | 별도 Study1 항목545,660행, 수치 필드34,505개를 확인했습니다. 학습13,998행·47위치, 평가1,770행(K282/C452/J1036), 균형846행(각282)입니다. |
++# LEVEL 2 - Explorer
++
++| 차수 | 같은 수준 설명 |
++|---|---|
++| 16차 | [LEVEL 2](../../16차/docs/차수설명.md#reading-level-2) |
++| 17차 | [LEVEL 2](../../17차/docs/차수설명.md#reading-level-2) |
++
++
++[LEVEL 1](레벨1.md) · [LEVEL 3](레벨3.md) · [LEVEL 4](레벨4.md) · [LEVEL 5](레벨5.md)
++
++[프로젝트 홈](../../README.md) · [Profile LEVEL 2](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md)
++
++[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-2)
++
++**성능 수치보다 먼저 관측 단위와 자료 흐름을 확인합니다.**
++
++| 차수 | 같은 수준 상세 | 핵심 |
++|---|---|---|
++| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-2) | 서로 다른 자료 281·305·253행, 합계 839행입니다. 실험 간 참여자 중복 여부는 알 수 없고 국가 필드가 없습니다. |
++| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-2) | 보고서의 조사 인원은 한국 1,002명·중국 1,029명·일본 1,005명입니다. 이는 보고된 조사 규모이며 내려받은 개별 응답 수가 아닙니다. |
++| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-2) | 공식 메타데이터와 접근 조건을 확인했습니다. 세 지역을 동일한 기준으로 비교할 수 있는 응답 자료는 선정하지 못했습니다. |
++| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-2) | 1차의 세 자료에 각각 목표값 순열 19개를 적용해 57개 순열 자료를 비교했습니다. |
++| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-2) | 원본 59,440행 중 학습 51,022행·60개 위치 코드, 평가 2,730행(K582/C820/J1328), 균형 평가 1,746행(각582)입니다. |
++| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-2) | 각 위치 582행을 보정 116행·평가 466행으로 분리했습니다. 전체 보정 348행·평가 1,398행입니다. |
++| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-2) | 정리된 판본 59,508행·19필드, 한중일 ID·과제 대응 2,990행을 확인했습니다. 이전 NA 770개는 비이용자 762개와 실제 결측 8개로 나뉩니다. |
++| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-2) | 학습 50,868행·60위치(이용자37,885), 평가2,722행(K580/C814/J1328), 균형1,740행(각580)입니다. |
++| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-2) | AdPsyche·노출 집계·유머 메타분석의 세 후보를 검토했습니다. 노출 추정 집계값 4,116개과 50개 효과추정치는 참여자 수가 아닙니다. |
++| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-2) | 2014년 공개 집계36행·원 정수72개입니다. 광고 수 K127/C137/J150, 주인공 있는 광고 K104/C70/J117입니다. |
++| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-2) | PSACR 공식 OSF gvw56. 전체 참여자73,223명, Study3 항목·화면1,047,400행, 수치 항목619,277개입니다. 항목 행은 사람이 아닙니다. |
++| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-2) | 학습16,203행·49위치, 평가1,789행(K283/C460/J1046), 균형849행(각283)입니다. 이 단계에는 TWN61행이 학습에 남습니다. |
++| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-2) | HKG·MAC·TWN·PRK를 추가 제외하며 실제 제거61행, 학습16,142행·48위치입니다. 평가는12차와 같은1,789행·균형849행입니다. |
++| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-2) | 한 요인·네 반발 문항, 역방향 점수8−응답. 전체와 균형 평가 자료를 각각 검토했습니다. |
++| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-2) | 별도 Study1 항목545,660행, 수치 필드34,505개를 확인했습니다. 학습13,998행·47위치, 평가1,770행(K282/C452/J1036), 균형846행(각282)입니다. |
+diff --git "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2503.md" "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2503.md"
+index 9c7f05b..a8a1bf0 100644
+--- "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2503.md"
++++ "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2503.md"
+@@ -1,27 +1,33 @@
+-# LEVEL 3 - Practitioner
+-
+-[LEVEL 1](레벨1.md) · [LEVEL 2](레벨2.md) · [LEVEL 4](레벨4.md) · [LEVEL 5](레벨5.md)
+-
+-[프로젝트 홈](../../README.md) · [Profile LEVEL 3](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md)
+-
+-[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-3)
+-
+-**실행 전에 실제 코드와 필요한 입력을 대조합니다.**
+-
+-| 차수 | 같은 수준 상세 | 핵심 |
+-|---|---|---|
+-| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-3) | seed=20261203. RF: 나무 200개, 최대 깊이 4, 최소 잎 15, n_jobs=2. MLP: (16,8), alpha=1, 학습률 .01, 최대 500회, early stopping. |
+-| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-3) | 자료선정 결론 JSON을 공개합니다. 공개집계_국가비교.json은 원본 828바이트가 모두 NUL이어서 제외했습니다. 값을 복원한 것으로 표현하지 않습니다. |
+-| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-3) | 공식 메타데이터 검증 JSON에 후보별 상태를 남겼습니다. 403 응답은 자료 확보 성공으로 계산하지 않습니다. |
+-| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-3) | 순열 19개이므로 탐색적 순위 기반 꼬리 확률의 최소 해상도는 1/20=.05입니다. |
+-| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-3) | 공식 전체 자료의 K639/C896/J1455와 실제 평가 가능 K582/C820/J1328을 구분합니다. |
+-| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-3) | 보정용 행과 평가용 행을 분리한 설계를 사용합니다. 저장된 예측에 대한 조건부 구간입니다. |
+-| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-3) | 숫자 재검증 코드는 포함하지만 게재 전 원고를 생성하는 문자열 블록만 공개 복사본에서 제거했습니다. |
+-| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-3) | conditional_stress는 이용자 조건부 확률을 전체에 적용하는 의도적 오용 점검입니다. conditional_users와 분모·추정 대상이 다릅니다. |
+-| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-3) | 후보적합성검증.json에 판단 근거를 보존합니다. |
+-| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-3) | 같은 광고가 여러 지표에서 재사용됩니다. 집계36행은 독립 광고36개가 아닙니다. |
+-| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-3) | 반발 척도와 정방향·역방향 문항의 산술을 검증했습니다. |
+-| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-3) | 최종 보완된 고정 설계와 실제 입력이 초기 설계보다 우선합니다. 조건 층별 차이 구간은 저장된 예측을 바탕으로 합니다. |
+-| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-3) | 척도 alpha K=.910/C=.917/J=.923은 내적 일관성 지표이며 측정동일성 검정이 아닙니다. |
+-| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-3) | 문턱144개·적재24개·잔차36개를 대조했습니다. 경험적 누적확률을 probit으로 변환한 문턱 대조의 최대 오차가 약 4.83e−6이어서 해당 산술 허용오차를 1e−7에서 1e−5로 조정했습니다. 같은 엔진의 직접 구문 재적합 차이는 0이며 적합도 통과 기준은 바꾸지 않았습니다. |
+-| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-3) | 전체 평가의 Brier는 평균/MLP기본/MLP프레임 순서로 K .143152/.147063/.153113, C .127816/.133055/.133793, J .109374/.120232/.118932입니다. 낮을수록 좋으며 두 MLP 모두 세 위치에서 평균 기준선보다 나빴습니다. |
++# LEVEL 3 - Practitioner
++
++| 차수 | 같은 수준 설명 |
++|---|---|
++| 16차 | [LEVEL 3](../../16차/docs/차수설명.md#reading-level-3) |
++| 17차 | [LEVEL 3](../../17차/docs/차수설명.md#reading-level-3) |
++
++
++[LEVEL 1](레벨1.md) · [LEVEL 2](레벨2.md) · [LEVEL 4](레벨4.md) · [LEVEL 5](레벨5.md)
++
++[프로젝트 홈](../../README.md) · [Profile LEVEL 3](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md)
++
++[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-3)
++
++**실행 전에 실제 코드와 필요한 입력을 대조합니다.**
++
++| 차수 | 같은 수준 상세 | 핵심 |
++|---|---|---|
++| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-3) | seed=20261203. RF: 나무 200개, 최대 깊이 4, 최소 잎 15, n_jobs=2. MLP: (16,8), alpha=1, 학습률 .01, 최대 500회, early stopping. |
++| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-3) | 자료선정 결론 JSON을 공개합니다. 공개집계_국가비교.json은 원본 828바이트가 모두 NUL이어서 제외했습니다. 값을 복원한 것으로 표현하지 않습니다. |
++| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-3) | 공식 메타데이터 검증 JSON에 후보별 상태를 남겼습니다. 403 응답은 자료 확보 성공으로 계산하지 않습니다. |
++| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-3) | 순열 19개이므로 탐색적 순위 기반 꼬리 확률의 최소 해상도는 1/20=.05입니다. |
++| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-3) | 공식 전체 자료의 K639/C896/J1455와 실제 평가 가능 K582/C820/J1328을 구분합니다. |
++| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-3) | 보정용 행과 평가용 행을 분리한 설계를 사용합니다. 저장된 예측에 대한 조건부 구간입니다. |
++| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-3) | 숫자 재검증 코드는 포함하지만 게재 전 원고를 생성하는 문자열 블록만 공개 복사본에서 제거했습니다. |
++| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-3) | conditional_stress는 이용자 조건부 확률을 전체에 적용하는 의도적 오용 점검입니다. conditional_users와 분모·추정 대상이 다릅니다. |
++| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-3) | 후보적합성검증.json에 판단 근거를 보존합니다. |
++| 10 | [광

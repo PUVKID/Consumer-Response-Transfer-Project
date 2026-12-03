@@ -1,5 +1,11 @@
 # LEVEL 1 - Beginner
 
+| Revision | Same-level details |
+|---|---|
+| 16차 | [LEVEL 1](../round16.md#reading-level-1) |
+| 17차 | [LEVEL 1](../round17.md#reading-level-1) |
+
+
 [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
 [Project home](../../README.md) · [Profile LEVEL 1](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md) · [Korean project home](../../../README.md)

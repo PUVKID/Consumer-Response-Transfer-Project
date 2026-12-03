@@ -1,5 +1,14 @@
 # Consumer Response Transfer Project
 
+## 16·17차 · 자료 적격성 검토와 연구 마감
+
+| 차수 | 자료 | 설명 | 직전 비교 |
+|---|---|---|---|
+| 16차 | [Source](16차/) | [LEVEL 1–5](16차/docs/차수설명.md) | [Compare](16차/docs/차수비교.md) |
+| 17차 | [Source](17차/) | [LEVEL 1–5](17차/docs/차수설명.md) | [Compare](17차/docs/차수비교.md) |
+
+
+
 [English](en/README.md)
 
 공개 응답 자료로 **지역 간 예측·보정·공유 의향·측정 한계**를 연구합니다. 예측이 나아진 경우와 기준을 통과하지 못한 결과를 함께 기록합니다.
