@@ -1,0 +1,1547 @@
+": "Dataset3_shuffle07.csv",
++      "sha256": "feff5502dd359d5c69e8c8204bc86201e358ec38cb8f919148cc47a698e5a6f3",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle08.csv",
++      "sha256": "c0b395f7f428182d527f9a1cccb0525dd566f702cbc7a2399f5ec9a26a82ab62",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle09.csv",
++      "sha256": "c61ae4bef53da139c0c3f0734e83238a91e65ec05aaab2b4bb89300970a53684",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle10.csv",
++      "sha256": "a22267344d081553c9e98c0f10951a18a9683b0f5369cc7917fb14ed0479a3ab",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle11.csv",
++      "sha256": "57a3176dd7627e17ff9b9add69aa4b02428fd6bf92e86948b1ba5da3ce3bf3c5",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle12.csv",
++      "sha256": "dc9f4787ca6f1c206d4b66b359921f3f70ce45efb825254bf6bd64847d9924b7",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle13.csv",
++      "sha256": "85eaa3693d4b24acb4a41370368a3ca80f71c127cad5cfb8c1bf3908f1bb5966",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle14.csv",
++      "sha256": "1b622e47eebd7c129c8aee783c66d712c191015cc4143fe98092aafbabdd2b98",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle15.csv",
++      "sha256": "22c96b83cb3e1cc26fb6fa41de2d2e2d32891933d8e0991047e4e43c9d77d6be",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle16.csv",
++      "sha256": "0ee926c10818a6bbffcbed62aff4af07f5b67325697e7a7bc56aee72296ae07d",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle17.csv",
++      "sha256": "b4934be239b0b6310eeaf669e01ed230b83cd32489bf8c30e8c87d71def8e9df",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle18.csv",
++      "sha256": "061dd93bf8a2e7585ec0e00f6594aa247cf9b89d3064ec8af89aa2b4329b84d8",
++      "rows": 253
++    },
++    {
++      "file": "Dataset3_shuffle19.csv",
++      "sha256": "8749401a7790d676c58b5255e6724669325653e54b59e4f7afe7858344904f2c",
++      "rows": 253
++    }
++  ],
++  "recomputation": "Python stdlib csv/math; exact permutation mapping, same folds, all 171 RMSE differences within 1e-12",
++  "independent_reviewer": false,
++  "training_code_sha256": "4a1ab017afb442166880458bc8b7a279103d3408a902a954c1f6607a1904112a"
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/README.md" "b/5\354\260\250/README.md"
+new file mode 100644
+index 0000000..2dbb1fb
+--- /dev/null
++++ "b/5\354\260\250/README.md"
+@@ -0,0 +1,13 @@
++# 5차 · 기후 행동의 지역 간 전이
++
++[English](../en/docs/round5.md)
++
++| 읽기 수준 | 이 차수에서 읽을 내용 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/차수설명.md#reading-level-1) | 질문과 결과 |
++| [LEVEL 2 - Explorer](docs/차수설명.md#reading-level-2) | 표본·입력·처리 순서 |
++| [LEVEL 3 - Practitioner](docs/차수설명.md#reading-level-3) | 실제 모듈·설정·실행 전제 |
++| [LEVEL 4 - Advanced](docs/차수설명.md#reading-level-4) | 관련 차수와 차이·실패 해석 |
++| [LEVEL 5 - Expert](docs/차수설명.md#reading-level-5) | 원 집계·정밀 수치·추론 한계 |
++
++[코드·파일 구조](docs/code-map.md) · [차수 비교](docs/차수비교.md)
+diff --git "a/5\354\260\250/audit_source.py" "b/5\354\260\250/audit_source.py"
+new file mode 100644
+index 0000000..f654fa3
+--- /dev/null
++++ "b/5\354\260\250/audit_source.py"
+@@ -0,0 +1,46 @@
++"""Audit the official Zenodo snapshot without treating language as a market."""
++from pathlib import Path
++import json, hashlib, collections, openpyxl
++ROOT=Path(__file__).resolve().parent
++def main():
++    meta=json.loads((ROOT/'Zenodo_공식메타데이터.json').read_text('utf-8'))
++    file=next(f for f in meta['files'] if f['key']=='data63.xlsx')
++    data=(ROOT/file['key']).read_bytes()
++    assert 'md5:'+hashlib.md5(data).hexdigest()==file['checksum']
++    assert meta['metadata']['license']['id']=='cc-by-4.0'
++    book=openpyxl.load_workbook(ROOT/file['key'],read_only=True,data_only=True)
++    sheet=book.worksheets[0];it=iter(sheet.values);heads=next(it)
++    ids=collections.Counter();countries=collections.Counter();groups={};condition_map={}
++    for row in it:
++        d=dict(zip(heads,row));ids[d['ResponseId']]+=1;countries[d['Country']]+=1
++        if d['Country'] in ['Southkorea','China','Japan']:
++            groups.setdefault(d['Country'],[]).append(d)
++        condition_map.setdefault(str(d['cond']),set()).add(str(d['condName']))
++    records=[]
++    for country,label in [('Southkorea','한국'),('China','중국'),('Japan','일본')]:
++        rows=groups[country];conditions=collections.Counter(x['condName'] for x in rows)
++        records.append({'country':label,'source_code':country,'rows':len(rows),
++          'unique_response_ids':len({x['ResponseId'] for x in rows}),
++          'wept_valid':sum(isinstance(x['WEPTcc'],(int,float)) and 0<=x['WEPTcc']<=8 for x in rows),
++          'share_binary_valid':sum(x['SHAREcc'] in (0,1) for x in rows),
++          'share_unavailable':sum(x['SHAREcc'] not in (0,1) for x in rows),
++          'conditions':dict(conditions)})
++    names=set.intersection(*(set(v['conditions']) for v in records))
++    matched={c:min(v['conditions'][c] for v in records) for c in sorted(names)}
++    audit={'source_rows':sum(countries.values()),'country_codes':len(countries),
++      'duplicate_nonmissing_response_id_extra_rows':sum(n-1 for k,n in ids.items() if k not in (None,'','NA')),
++      'missing_response_ids':sum(v for k,v in ids.items() if k in (None,'','NA')),
++      'source_sha256':hashlib.sha256(data).hexdigest(),'published_md5_verified':True,
++      'license':'CC BY 4.0, Zenodo record 10345806; OSF project separately CC0',
++      'countries':records,'condition_code_mapping':{k:sorted(v) for k,v in condition_map.items()},
++      'potential_condition_matched_per_country':sum(matched.values()),
++      'potential_condition_matched_without_SystemJust_per_country':sum(v for k,v in matched.items() if k!='SystemJust'),
++      'sampling_performed':False,'training_started':False,
++      'limitations':['Country is the original study sample code, not proof of national market representativeness or each person citizenship/residence.',
++        'Translation/adaptation sheet flags South Korea SystemJust subtitles and China (TW)/English localization; provenance requires reconciliation.',
++        'SHAREcc unavailable values cannot automatically be coded refusal; raw codebook includes non-users of social media.',
++        'Zenodo snapshot has 59440 rows; later Scientific Data paper reports 59508, so versions must not be combined silently.',
++        'These are public-interest persuasion experiments, not product advertisements or observed purchases.']}
++    (ROOT/'자료품질검증.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),'utf-8')
++    print(json.dumps({k:v for k,v in audit.items() if k not in ['limitations','condition_code_mapping']},ensure_ascii=False))
++if __name__=='__main__':main()
+diff --git "a/5\354\260\250/docs/code-map.md" "b/5\354\260\250/docs/code-map.md"
+new file mode 100644
+index 0000000..265a248
+--- /dev/null
++++ "b/5\354\260\250/docs/code-map.md"
+@@ -0,0 +1,20 @@
++# 5차 코드·파일 구조
++
++| 파일 | 역할 | 바이트·SHA-256 |
++|---|---|---|
++| [audit_source.py](../audit_source.py) | 실행·검증 코드 | 3554 / `6e9acd4e278f5a4962c2ab56a1c87eb8371a604866c67cf87a4f8c2dd3e44e92` |
++| [transfer_analysis.py](../transfer_analysis.py) | 실행·검증 코드 | 6190 / `cd48aa2989e071f1d349278d16b87007f118919348f2fcaa0f1ebd375110bb6b` |
++| [verify_transfer.py](../verify_transfer.py) | 실행·검증 코드 | 3364 / `b2855902d3b197ca31cc4a84a7a87d6aa8df9cfbd48e93cdfadf5c2d714c615a` |
++| [다운로드검증.json](../다운로드검증.json) | 설계·집계·산술 검증 | 396 / `0476a6da29f415015a8dd20d75fc91079827db84d526487b925212c7d437b15b` |
++| [자료품질검증.json](../자료품질검증.json) | 설계·집계·산술 검증 | 3655 / `4da712e14e397a95a006adc91cc51aa266f925c91a258f0bdc324e4451ac7428` |
++| [필드와국가점검.json](../필드와국가점검.json) | 설계·집계·산술 검증 | 2088 / `02af2baf87a69ee83d1f5c9370bc7658e8022f26f447150815b3e4d4e82a057b` |
++| [전이분석/Mean_fit_receipt.json](../전이분석/Mean_fit_receipt.json) | 설계·집계·산술 검증 | 128 / `91a86eb1b874838db0c09507e0f17b767add862f69a429ef0f8f1faf0d89caf9` |
++| [전이분석/MLP_fit_receipt.json](../전이분석/MLP_fit_receipt.json) | 설계·집계·산술 검증 | 126 / `013da910a6c3dff4398a877b79a019a7c0b19a950c9c02008e3150e116d1927b` |
++| [전이분석/RandomForest_fit_receipt.json](../전이분석/RandomForest_fit_receipt.json) | 설계·집계·산술 검증 | 128 / `3b0c349811433ff6e8ec2e6e175cfbd46b810df414033e0d45591d9669761846` |
++| [전이분석/Ridge_fit_receipt.json](../전이분석/Ridge_fit_receipt.json) | 설계·집계·산술 검증 | 128 / `2b46a7df4767e86bab23d26eddd9be123734bcd53c27afd3e174c01a0e0ebeb9` |
++| [전이분석/固定分析設定.json](../전이분석/固定分析設定.json) | 설계·집계·산술 검증 | 1084 / `7baf76a28ca91f670ffb5d58639ce5a75b983887afcc34d794333900d879a5ee` |
++| [전이분석/評価.json](../전이분석/評価.json) | 설계·집계·산술 검증 | 6988 / `b1d24d0f0183ab84fde31b19ea4188550300788bbb8c5a38d3197acbf744eafa` |
++| [전이분석/資料分割.json](../전이분석/資料分割.json) | 설계·집계·산술 검증 | 1670 / `1c2332bc482bd816c7d1bbb60bc7ed3f0ea3e192b8742da6bac65e942189bd49` |
++| [전이분석/재계산검증.json](../전이분석/재계산검증.json) | 설계·집계·산술 검증 | 734 / `9651c47fb0a04d0fb8874676ee3e6bd7d321df3186400d9cbcab034f3c2b1cb2` |
++
++[수준별 설명](차수설명.md)
+diff --git "a/5\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md" "b/5\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+new file mode 100644
+index 0000000..2740c39
+--- /dev/null
++++ "b/5\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+@@ -0,0 +1,12 @@
++# 5차 변경 비교
++
++| 항목 | 이 차수 |
++|---|---|
++| 연결 | 브랜드 자료의 확보 제약 이후, 확보된 공개 기후 반응 자료로 전이 예측을 시작했습니다. |
++| 입력 | 원본 59,440행 중 학습 51,022행·60개 위치 코드, 평가 2,730행(K582/C820/J1328), 균형 평가 1,746행(각582)입니다. |
++| 계산·결과 | 평균·Ridge·Random Forest·MLP 네 모델을 적합하고 전체·균형 평가표 24행을 생성했습니다. |
++| 해석 경계 | 위치 코드는 국적이나 국내 시장 대표성을 보장하지 않습니다. 결과는 이 표본과 과제에 대한 예측입니다. |
++
++[전체 파일 추가·수정 비교](../../docs/changes/consumer1-15-full.md) · [상세 설명](차수설명.md)
++
++공개 저장소에는 앞 차수의 산출물을 이 폴더에 복제하지 않고, 이 차수의 코드·집계와 설명만 넣었습니다.
+diff --git "a/5\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/5\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..fd66b8f
+--- /dev/null
++++ "b/5\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+@@ -0,0 +1,176 @@
++# 차수 5 · 기후 행동의 지역 간 전이
++
++[English](../../en/docs/round5.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[프로젝트](../../docs/읽기안내/레벨1.md) · [이전: 4](../../4차/docs/차수설명.md#reading-level-1) · [다음: 6](../../6차/docs/차수설명.md#reading-level-1)
++
++| 질문 | 확인한 결과 |
++|---|---|
++| 다른 지역에서 학습한 모델이 한국·중국·일본 응답의 과제 수행을 예측하는지 평가했습니다. | 평균·Ridge·Random Forest·MLP 네 모델을 적합하고 전체·균형 평가표 24행을 생성했습니다. |
++
++**해석.** 위치 코드는 국적이나 국내 시장 대표성을 보장하지 않습니다. 결과는 이 표본과 과제에 대한 예측입니다.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[프로젝트](../../docs/읽기안내/레벨2.md) · [이전: 4](../../4차/docs/차수설명.md#reading-level-2) · [다음: 6](../../6차/docs/차수설명.md#reading-level-2)
++
++| 구성 | 집계·사용 범위 |
++|---|---|
++| 자료 | 원본 59,440행 중 학습 51,022행·60개 위치 코드, 평가 2,730행(K582/C820/J1328), 균형 평가 1,746행(각582)입니다. |
++| 입력·처리 | WEPTcc 0~8 과제 수행을 예측합니다. 구매의향 자료와 다른 연구입니다. 학습에는 이 단계에서 대만 185행이 포함됩니다. |
++| 출력 | 평균·Ridge·Random Forest·MLP 네 모델을 적합하고 전체·균형 평가표 24행을 생성했습니다. |
++
++**순서:** 적격 입력 확인 → 이 차수의 고정 절차 적용 → 산출물 계산·대조입니다. GitHub 정리 과정에서 실험을 새로 실행했다는 뜻은 아닙니다.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[프로젝트](../../docs/읽기안내/레벨3.md) · [이전: 4](../../4차/docs/차수설명.md#reading-level-3) · [다음: 6](../../6차/docs/차수설명.md#reading-level-3)
++
++| 구현 | 세부 설정 |
++|---|---|
++| 설정 | 공식 전체 자료의 K639/C896/J1455와 실제 평가 가능 K582/C820/J1328을 구분합니다. |
++| 입력 계약 | WEPTcc 0~8 과제 수행을 예측합니다. 구매의향 자료와 다른 연구입니다. 학습에는 이 단계에서 대만 185행이 포함됩니다. |
++
++| 모듈 | 함수·소스 행 | 공개 복사본 |
++|---|---|---|
++| [audit_source.py](../audit_source.py) | `main` L5–45 | 원바이트 동일 |
++| [transfer_analysis.py](../transfer_analysis.py) | `save` L19–20, `prep` L21–22, `models` L23–24, `main` L25–61 | 공개용 경로·원고 생성 분리 |
++| [verify_transfer.py](../verify_transfer.py) | `main` L5–36 | 원바이트 동일 |
++
++**실행 전제.** [환경·입력 계약](../../docs/REPRODUCIBILITY.md)을 먼저 확인합니다. 응답자별 자료·개별 예측·적합 모델은 포함하지 않았으며 일부 검증에는 원래 실행 메타데이터도 필요합니다. 의존성 설치만으로 실험이 재현되지는 않습니다.
++
++### 실제 소스 설정
++
++| 모듈 | 행 | 실제 생성자·seed |
++|---|---|---|
++| transfer_analysis.py | L18 | SEED=20261205 |
++| transfer_analysis.py | L24–24 | DummyRegressor(strategy='mean') |
++| transfer_analysis.py | L24–24 | Ridge(alpha=10) |
++| transfer_analysis.py | L24–24 | RandomForestRegressor(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2) |
++| transfer_analysis.py | L24–24 | MLPRegressor(hidden_layer_sizes=(32,16),activation='relu',alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
++
++<details>
++<summary>고정 설계의 전체 필드</summary>
++
++| 파일 | 필드 | 원 값 |
++|---|---|---|
++| 전이분석/固定分析設定.json | seed | 20261205 |
++| 전이분석/固定分析設定.json | target | "WEPTcc, 0–8 completed effort-task pages, not purchase" |
++| 전이분석/固定分析設定.json | features | ["Age", "Gender", "Edu", "condName"] |
++| 전이분석/固定分析設定.json | excluded | ["all target countries from training", "SystemJust condition globally", "missing IDs", "missing condition", "invalid target", "political orientation", "income", "SES", "all attitude/outcome columns", "timers", "ResponseId as feature", "Country as feature"] |
++| 전이분석/固定分析設定.json | weight | "training countries equal total weight; all training rows retained within country" |
++| 전이분석/固定分析設定.json | models | "Mean; Ridge alpha10; RF100 max_depth10 min_leaf100; MLP32,16 alpha1 max_iter300 early_stopping20" |
++| 전이분석/固定分析設定.json | evaluation | "all three country codes completely held out; full data and fixed condition-matched subsample; no tuning on these results" |
++| 전이분석/固定分析設定.json | scope | "exploratory, already inspected outcome distributions; not preregistered or independent external study; Country provenance inconsistency remains" |
++| 전이분석/固定分析設定.json | stop_rule | "one frozen run, no optimize-until-positive" |
++
++</details>
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[프로젝트](../../docs/읽기안내/레벨4.md) · [이전: 4](../../4차/docs/차수설명.md#reading-level-4) · [다음: 6](../../6차/docs/차수설명.md#reading-level-4)
++
++| 구분 | 이 차수의 내용 |
++|---|---|
++| 직전·관련 차수와 차이 | 브랜드 자료의 확보 제약 이후, 확보된 공개 기후 반응 자료로 전이 예측을 시작했습니다. |
++| 결과 근거 | 평균·Ridge·Random Forest·MLP 네 모델을 적합하고 전체·균형 평가표 24행을 생성했습니다. |
++| 실패·해석 경계 | 위치 코드는 국적이나 국내 시장 대표성을 보장하지 않습니다. 결과는 이 표본과 과제에 대한 예측입니다. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[프로젝트](../../docs/읽기안내/레벨5.md) · [이전: 4](../../4차/docs/차수설명.md#reading-level-5) · [다음: 6](../../6차/docs/차수설명.md#reading-level-5)
++
++| 기술 판단 | 근거·경계 |
++|---|---|
++| 관측 단위 | 원본 59,440행 중 학습 51,022행·60개 위치 코드, 평가 2,730행(K582/C820/J1328), 균형 평가 1,746행(각582)입니다. |
++| 수치·설정 | 공식 전체 자료의 K639/C896/J1455와 실제 평가 가능 K582/C820/J1328을 구분합니다. |
++| 추론 범위 | 위치 코드는 국적이나 국내 시장 대표성을 보장하지 않습니다. 결과는 이 표본과 과제에 대한 예측입니다. |
++
++### 원본 집계 산출물
++
++| 산출물 | 바이트 | SHA-256 |
++|---|---|---|
++| [다운로드검증.json](../다운로드검증.json) | 396 | `0476a6da29f415015a8dd20d75fc91079827db84d526487b925212c7d437b15b` |
++| [자료품질검증.json](../자료품질검증.json) | 3655 | `4da712e14e397a95a006adc91cc51aa266f925c91a258f0bdc324e4451ac7428` |
++| [필드와국가점검.json](../필드와국가점검.json) | 2088 | `02af2baf87a69ee83d1f5c9370bc7658e8022f26f447150815b3e4d4e82a057b` |
++| [전이분석/Mean_fit_receipt.json](../전이분석/Mean_fit_receipt.json) | 128 | `91a86eb1b874838db0c09507e0f17b767add862f69a429ef0f8f1faf0d89caf9` |
++| [전이분석/MLP_fit_receipt.json](../전이분석/MLP_fit_receipt.json) | 126 | `013da910a6c3dff4398a877b79a019a7c0b19a950c9c02008e3150e116d1927b` |
++| [전이분석/RandomForest_fit_receipt.json](../전이분석/RandomForest_fit_receipt.json) | 128 | `3b0c349811433ff6e8ec2e6e175cfbd46b810df414033e0d45591d9669761846` |
++| [전이분석/Ridge_fit_receipt.json](../전이분석/Ridge_fit_receipt.json) | 128 | `2b46a7df4767e86bab23d26eddd9be123734bcd53c27afd3e174c01a0e0ebeb9` |
++| [전이분석/固定分析設定.json](../전이분석/固定分析設定.json) | 1084 | `7baf76a28ca91f670ffb5d58639ce5a75b983887afcc34d794333900d879a5ee` |
++| [전이분석/評価.json](../전이분석/評価.json) | 6988 | `b1d24d0f0183ab84fde31b19ea4188550300788bbb8c5a38d3197acbf744eafa` |
++| [전이분석/資料分割.json](../전이분석/資料分割.json) | 1670 | `1c2332bc482bd816c7d1bbb60bc7ed3f0ea3e192b8742da6bac65e942189bd49` |
++| [전이분석/재계산검증.json](../전이분석/재계산검증.json) | 734 | `9651c47fb0a04d0fb8874676ee3e6bd7d321df3186400d9cbcab034f3c2b1cb2` |
++
++위 집계 파일은 선정한 로컬 원본과 바이트 단위로 같습니다. 반올림한 설명 대신 링크된 파일에서 전체 정밀도를 확인할 수 있습니다. 이번 게시 검증은 소스 일치·산술·문서 대조이며 새 과학 실험의 실행 검증을 대신하지 않습니다.
++
++### 실제 소스 설정
++
++| 모듈 | 행 | 실제 생성자·seed |
++|---|---|---|
++| transfer_analysis.py | L18 | SEED=20261205 |
++| transfer_analysis.py | L24–24 | DummyRegressor(strategy='mean') |
++| transfer_analysis.py | L24–24 | Ridge(alpha=10) |
++| transfer_analysis.py | L24–24 | RandomForestRegressor(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2) |
++| transfer_analysis.py | L24–24 | MLPRegressor(hidden_layer_sizes=(32,16),activation='relu',alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
++
++<details>
++<summary>고정 설계의 전체 필드</summary>
++
++| 파일 | 필드 | 원 값 |
++|---|---|---|
++| 전이분석/固定分析設定.json | seed | 20261205 |
++| 전이분석/固定分析設定.json | target | "WEPTcc, 0–8 completed effort-task pages, not purchase" |
++| 전이분석/固定分析設定.json | features | ["Age", "Gender", "Edu", "condName"] |
++| 전이분석/固定分析設定.json | excluded | ["all target countries from training", "SystemJust condition globally", "missing IDs", "missing condition", "invalid target", "political orientation", "income", "SES", "all attitude/outcome columns", "timers", "ResponseId as feature", "Country as feature"] |
++| 전이분석/固定分析設定.json | weight | "training countries equal total weight; all training rows retained within country" |
++| 전이분석/固定分析設定.json | models | "Mean; Ridge alpha10; RF100 max_depth10 min_leaf100; MLP32,16 alpha1 max_iter300 early_stopping20" |
++| 전이분석/固定分析設定.json | evaluation | "all three country codes completely held out; full data and fixed condition-matched subsample; no tuning on these results" |
++| 전이분석/固定分析設定.json | scope | "exploratory, already inspected outcome distributions; not preregistered or independent external study; Country provenance inconsistency remains" |
++| 전이분석/固定分析設定.json | stop_rule | "one frozen run, no optimize-until-positive" |
++
++</details>
++
++### 실제 평가 지표
++
++**MAE·RMSE·Brier는 낮을수록 좋습니다.** 아래 값은 반올림했으며 원 JSON에 전체 정밀도를 보존합니다. 분모·프로토콜별 행을 구분해야 하며, 특히 8차의 conditional_users와 conditional_stress는 추정 대상이 다릅니다.
++
++| Model | Location / dataset | Sample | Protocol / variant | n | MAE | RMSE | Brier |
++|---|---|---|---|---|---|---|---|
++| Mean | 한국 | full | — | 582 | 3.30670942 | 3.41523974 | — |
++| Mean | 중국 | full | — | 820 | 3.0845286 | 3.21941657 | — |
++| Mean | 일본 | full | — | 1328 | 3.40707876 | 3.51895138 | — |
++| Mean | 한국 | balanced | — | 582 | 3.30670942 | 3.41523974 | — |
++| Mean | 중국 | balanced | — | 582 | 3.10029704 | 3.22865255 | — |
++| Mean | 일본 | balanced | — | 582 | 3.37480856 | 3.48841596 | — |
++| Ridge | 한국 | full | — | 582 | 3.03279046 | 3.24151734 | — |
++| Ridge | 중국 | full | — | 820 | 3.08561434 | 3.25844491 | — |
++| Ridge | 일본 | full | — | 1328 | 3.27706333 | 3.47810312 | — |
++| Ridge | 한국 | balanced | — | 582 | 3.03279046 | 3.24151734 | — |
++| Ridge | 중국 | balanced | — | 582 | 3.10387609 | 3.27273505 | — |
++| Ridge | 일본 | balanced | — | 582 | 3.24760086 | 3.45054215 | — |
++| RandomForest | 한국 | full | — | 582 | 3.06706174 | 3.27595356 | — |
++| RandomForest | 중국 | full | — | 820 | 3.08605523 | 3.27072631 | — |
++| RandomForest | 일본 | full | — | 1328 | 3.28422878 | 3.48856781 | — |
++| RandomForest | 한국 | balanced | — | 582 | 3.06706174 | 3.27595356 | — |
++| RandomForest | 중국 | balanced | — | 582 | 3.10028932 | 3.28387356 | — |
++| RandomForest | 일본 | balanced | — | 582 | 3.26099459 | 3.46754987 | — |
++| MLP | 한국 | full | — | 582 | 3.03453463 | 3.24203813 | — |
++| MLP | 중국 | full | — | 820 | 3.06279903 | 3.240066 | — |
++| MLP | 일본 | full | — | 1328 | 3.27687468 | 3.48837395 | — |
++| MLP | 한국 | balanced | — | 582 | 3.03453463 | 3.24203813 | — |
++| MLP | 중국 | balanced | — | 582 | 3.07986307 | 3.25438287 | — |
++| MLP | 일본 | balanced | — | 582 | 3.24944287 | 3.46213563 | — |
+diff --git "a/5\354\260\250/transfer_analysis.py" "b/5\354\260\250/transfer_analysis.py"
+new file mode 100644
+index 0000000..cec665d
+--- /dev/null
++++ "b/5\354\260\250/transfer_analysis.py"
+@@ -0,0 +1,62 @@
++"""Exploratory country-code holdout; not market-representative or causal."""
++from pathlib import Path
++import sys,json,time,hashlib,warnings
++# Install dependencies from the public requirements or R package notes.
++import numpy as np
++import pandas as pd
++import openpyxl,joblib
++from sklearn.pipeline import Pipeline
++from sklearn.compose import ColumnTransformer
++from sklearn.preprocessing import OneHotEncoder,StandardScaler
++from sklearn.impute import SimpleImputer
++from sklearn.dummy import DummyRegressor
++from sklearn.linear_model import Ridge
++from sklearn.ensemble import RandomForestRegressor
++from sklearn.neural_network import MLPRegressor
++
++ROOT=Path(__file__).resolve().parent;OUT=ROOT/'전이분석';OUT.mkdir(exist_ok=True)
++SEED=20261205;TARGETS={'Southkorea':'한국','China':'중국','Japan':'일본'}
++def save(name,value):
++ (OUT/name).write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False),'utf-8')
++def prep():
++ return ColumnTransformer([('age',Pipeline([('impute',SimpleImputer(strategy='median')),('scale',StandardScaler())]),['Age']),('category',OneHotEncoder(handle_unknown='ignore',sparse_output=False),['Gender','Edu','condName'])])
++def models():
++ return {'Mean':DummyRegressor(strategy='mean'),'Ridge':Pipeline([('prep',prep()),('model',Ridge(alpha=10))]),'RandomForest':Pipeline([('prep',prep()),('model',RandomForestRegressor(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2))]),'MLP':Pipeline([('prep',prep()),('model',MLPRegressor(hidden_layer_sizes=(32,16),activation='relu',alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED))])}
++def main():
++ start=time.time()
++ save('固定分析設定.json',{'seed':SEED,'target':'WEPTcc, 0–8 completed effort-task pages, not purchase','features':['Age','Gender','Edu','condName'],'excluded':['all target countries from training','SystemJust condition globally','missing IDs','missing condition','invalid target','political orientation','income','SES','all attitude/outcome columns','timers','ResponseId as feature','Country as feature'],'weight':'training countries equal total weight; all training rows retained within country','models':'Mean; Ridge alpha10; RF100 max_depth10 min_leaf100; MLP32,16 alpha1 max_iter300 early_stopping20','evaluation':'all three country codes completely held out; full data and fixed condition-matched subsample; no tuning on these results','scope':'exploratory, already inspected outcome distributions; not preregistered or independent external study; Country provenance inconsistency remains','stop_rule':'one frozen run, no optimize-until-positive'})
++ book=openpyxl.load_workbook(ROOT/'data63.xlsx',read_only=True,data_only=True);it=iter(book.worksheets[0].values);headers=next(it);d=pd.DataFrame(it,columns=headers).replace({'NA':np.nan})
++ d['row_index']=np.arange(len(d));d['WEPTcc']=pd.to_numeric(d.WEPTcc,errors='coerce');d['Age']=pd.to_numeric(d.Age,errors='coerce');d.loc[~d.Age.between(18,100),'Age']=np.nan
++ for c in ['Gender','Edu']:d[c]=d[c].map(lambda v:'missing' if pd.isna(v) else str(v))
++ valid=d.WEPTcc.between(0,8)&d.condName.notna()&d.ResponseId.notna()&(d.condName!='SystemJust')
++ train=d.loc[valid&~d.Country.isin(TARGETS)].copy();test=d.loc[valid&d.Country.isin(TARGETS)].copy()
++ assert not set(train.ResponseId)&set(test.ResponseId)
++ assert not train.Country.isin(TARGETS).any()
++ assert not d.loc[d.ResponseId.notna(),'ResponseId'].duplicated().any()
++ weights=train.Country.map(1/train.Country.value_counts());weights=weights/weights.mean()
++ features=['Age','Gender','Edu','condName'];matched=[]
++ for condition in sorted(test.condName.unique()):
++  n=min(len(test[(test.Country==c)&(test.condName==condition)]) for c in TARGETS)
++  for c in TARGETS:matched.extend(test[(test.Country==c)&(test.condName==condition)].sample(n,random_state=SEED).row_index.tolist())
++ matched=set(matched);assert len(matched)==1746
++ save('資料分割.json',{'source_n':len(d),'training_n':len(train),'training_country_codes':int(train.Country.nunique()),'training_country_counts':train.Country.value_counts().to_dict(),'heldout_n':test.Country.value_counts().to_dict(),'matched_n':test[test.row_index.isin(matched)].Country.value_counts().to_dict(),'overlap_ids':0,'sample_size_caveat':'balanced is a subset, not extra participants'})
++ results=[]
++ for name,model in models().items():
++  with warnings.catch_warnings(record=True) as caught:
++   warnings.simplefilter('always')
++   if name=='Mean':model.fit(train[features],train.WEPTcc,sample_weight=weights)
++   else:model.fit(train[features],train.WEPTcc,model__sample_weight=weights)
++  pred=model.predict(test[features]);assert np.isfinite(pred).all()
++  model_path=OUT/(name+'.joblib');joblib.dump(model,model_path)
++  table=pd.DataFrame({'row_index':test.row_index,'country_code':test.Country,'observed':test.WEPTcc,'predicted':pred,'balanced_subset':test.row_index.isin(matched)})
++  table.to_csv(OUT/(name+'_heldout_predictions.csv'),index=False)
++  for balanced in [False,True]:
++   sample=table.loc[table.balanced_subset] if balanced else table
++   for c,label in TARGETS.items():
++    rows=sample.loc[sample.country_code==c];y=rows.observed.to_numpy();p=rows.predicted.to_numpy();err=p-y
++    results.append({'model':name,'country':label,'country_code':c,'sample':'balanced' if balanced else 'full','n':len(rows),'mae':float(np.mean(np.abs(err))),'rmse':float(np.sqrt(np.mean(err**2))),'r2':float(1-np.sum(err**2)/np.sum((y-y.mean())**2)),'mean_bias':float(err.mean()),'outside_0_8':int(((p<0)|(p>8)).sum())})
++  save('評価.json',results);save('進行.json',{'state':'running','last_model':name,'completed_models':len(results)//6,'seconds':time.time()-start})
++  save(name+'_fit_receipt.json',{'model_sha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),'warnings':sorted(set(str(v.message) for v in caught)),'n_iter':int(model.named_steps['model'].n_iter_) if name=='MLP' else None})
++  print(name,'completed',flush=True)
++ save('進行.json',{'state':'complete','fits':4,'saved_models':4,'prediction_files':4,'result_rows':len(results),'seconds':time.time()-start,'domestic_market_generalization_verified':False})
++if __name__=='__main__':main()
+diff --git "a/5\354\260\250/verify_transfer.py" "b/5\354\260\250/verify_transfer.py"
+new file mode 100644
+index 0000000..94681a8
+--- /dev/null
++++ "b/5\354\260\250/verify_transfer.py"
+@@ -0,0 +1,37 @@
++"""Recompute all held-out statistics using stdlib, independent of sklearn metrics."""
++from pathlib import Path
++import csv,json,math,hashlib,openpyxl
++ROOT=Path(__file__).resolve().parent;OUT=ROOT/'전이분석'
++def main():
++ progress=json.loads((OUT/'進行.json').read_text('utf-8'));assert progress['state']=='complete'
++ results=json.loads((OUT/'評価.json').read_text('utf-8'));split=json.loads((OUT/'資料分割.json').read_text('utf-8'))
++ w=openpyxl.load_workbook(ROOT/'data63.xlsx',read_only=True,data_only=True);it=iter(w.worksheets[0].values);headers=next(it);source=list(it)
++ col={k:headers.index(k) for k in headers};verified=[]
++ for name in ['Mean','Ridge','RandomForest','MLP']:
++  path=OUT/(name+'_heldout_predictions.csv');rows=list(csv.DictReader(path.open(encoding='utf-8')))
++  assert len(rows)==2730 and len({v['row_index'] for v in rows})==2730
++  for v in rows:
++   original=source[int(v['row_index'])]
++   assert original[col['Country']]==v['country_code']
++   assert original[col['condName']]!='SystemJust'
++   assert original[col['WEPTcc']]==float(v['observed'])
++   assert math.isfinite(float(v['predicted']))
++  for saved in [v for v in results if v['model']==name]:
++   chosen=[v for v in rows if v['country_code']==saved['country_code'] and (saved['sample']=='full' or v['balanced_subset']=='True')]
++   n=len(chosen);assert n==saved['n'];y=[float(v['observed']) for v in chosen];p=[float(v['predicted']) for v in chosen];err=[b-a for a,b in zip(y,p)];mean=sum(y)/n
++   calc={'mae':sum(abs(e) for e in err)/n,'rmse':math.sqrt(sum(e*e for e in err)/n),'r2':1-sum(e*e for e in err)/sum((a-mean)**2 for a in y),'mean_bias':sum(err)/n}
++   for k,value in calc.items():assert abs(value-saved[k])<1e-11,(saved,k,value)
++   verified.append({'model':name,'country_code':saved['country_code'],'sample':saved['sample'],'n':n})
++  receipt=json.loads((OUT/(name+'_fit_receipt.json')).read_text('utf-8'));assert hashlib.sha256((OUT/(name+'.joblib')).read_bytes()).hexdigest()==receipt['model_sha256']
++ # Reconstruct the training set using original source values, not the stored split count.
++ targets={'Southkorea','China','Japan'};train=[]
++ for i,row in enumerate(source):
++  country=row[col['Country']];y=row[col['WEPTcc']];cond=row[col['condName']];ident=row[col['ResponseId']]
++  valid=isinstance(y,(int,float)) and 0<=y<=8 and cond not in (None,'NA','SystemJust') and ident not in (None,'NA','')
++  if valid and country not in targets:train.append((i,country,ident))
++ assert len(train)==split['training_n']==51022
++ assert len({v[1] for v in train})==60
++ heldout={int(v['row_index']) for v in rows};assert not heldout&{v[0] for v in train}
++ result={'state':'verified','evaluation_rows':len(verified),'source_matched_prediction_rows_per_model':2730,'training_rows_reconstructed':len(train),'training_country_codes':60,'target_country_rows_in_training':0,'train_test_row_overlap':0,'arithmetic':'24 rows × MAE/RMSE/R2/mean-bias, stdlib csv/math, tolerance 1e-11','model_hashes_verified':4,'independent_external_reviewer':False,'source_and_analysis_hashes':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'data63.xlsx',ROOT/'transfer_analysis.py',ROOT/'verify_transfer.py']}}
++ (OUT/'재계산검증.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),'utf-8');print(json.dumps(result,ensure_ascii=False))
++if __name__=='__main__':main()
+diff --git "a/5\354\260\250/\353\213\244\354\232\264\353\241\234\353\223\234\352\262\200\354\246\235.json" "b/5\354\260\250/\353\213\244\354\232\264\353\241\234\353\223\234\352\262\200\354\246\235.json"
+new file mode 100644
+index 0000000..5de27a7
+--- /dev/null
++++ "b/5\354\260\250/\353\213\244\354\232\264\353\241\234\353\223\234\352\262\200\354\246\235.json"
+@@ -0,0 +1,12 @@
++{
++  "url": "https://zenodo.org/api/records/10345806/files/data63.xlsx/content",
++  "record": "https://zenodo.org/records/10345806",
++  "doi": "10.5281/zenodo.10345806",
++  "license": {
++    "id": "cc-by-4.0"
++  },
++  "bytes": 9447198,
++  "md5": "b9e8addaa484faaa56ab7cb3235fa624",
++  "sha256": "1d0bb713cb2eb05d75a7b05070fe12f6a7552a4b650a9570c861f062b81543c8",
++  "published_md5_match": true
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\236\220\353\243\214\355\222\210\354\247\210\352\262\200\354\246\235.json" "b/5\354\260\250/\354\236\220\353\243\214\355\222\210\354\247\210\352\262\200\354\246\235.json"
+new file mode 100644
+index 0000000..409e8c9
+--- /dev/null
++++ "b/5\354\260\250/\354\236\220\353\243\214\355\222\210\354\247\210\352\262\200\354\246\235.json"
+@@ -0,0 +1,132 @@
++{
++  "source_rows": 59440,
++  "country_codes": 63,
++  "duplicate_nonmissing_response_id_extra_rows": 0,
++  "missing_response_ids": 512,
++  "source_sha256": "1d0bb713cb2eb05d75a7b05070fe12f6a7552a4b650a9570c861f062b81543c8",
++  "published_md5_verified": true,
++  "license": "CC BY 4.0, Zenodo record 10345806; OSF project separately CC0",
++  "countries": [
++    {
++      "country": "한국",
++      "source_code": "Southkorea",
++      "rows": 639,
++      "unique_response_ids": 639,
++      "wept_valid": 639,
++      "share_binary_valid": 399,
++      "share_unavailable": 240,
++      "conditions": {
++        "PsychDistance": 52,
++        "Control": 54,
++        "BindingMoral": 53,
++        "DynamicNorm": 52,
++        "NegativeEmotions": 56,
++        "FutureSelfCont": 45,
++        "WorkTogetherNorm": 58,
++        "PluralIgnorance": 55,
++        "SciConsens": 57,
++        "SystemJust": 57,
++        "CollectAction": 62,
++        "LetterFutureGen": 38
++      }
++    },
++    {
++      "country": "중국",
++      "source_code": "China",
++      "rows": 896,
++      "unique_response_ids": 896,
++      "wept_valid": 896,
++      "share_binary_valid": 882,
++      "share_unavailable": 14,
++      "conditions": {
++        "SciConsens": 80,
++        "NegativeEmotions": 77,
++        "LetterFutureGen": 62,
++        "Control": 77,
++        "PsychDistance": 69,
++        "PluralIgnorance": 75,
++        "BindingMoral": 86,
++        "FutureSelfCont": 58,
++        "SystemJust": 76,
++        "WorkTogetherNorm": 74,
++        "CollectAction": 81,
++        "DynamicNorm": 81
++      }
++    },
++    {
++      "country": "일본",
++      "source_code": "Japan",
++      "rows": 1455,
++      "unique_response_ids": 1455,
++      "wept_valid": 1455,
++      "share_binary_valid": 939,
++      "share_unavailable": 516,
++      "conditions": {
++        "CollectAction": 124,
++        "DynamicNorm": 124,
++        "SystemJust": 127,
++        "PsychDistance": 123,
++        "FutureSelfCont": 101,
++        "SciConsens": 125,
++        "WorkTogetherNorm": 129,
++        "NegativeEmotions": 124,
++        "PluralIgnorance": 128,
++        "LetterFutureGen": 100,
++        "Control": 126,
++        "BindingMoral": 124
++      }
++    }
++  ],
++  "condition_code_mapping": {
++    "11": [
++      "FutureSelfCont",
++      "None"
++    ],
++    "1": [
++      "Control",
++      "None"
++    ],
++    "12": [
++      "BindingMoral"
++    ],
++    "5": [
++      "CollectAction"
++    ],
++    "8": [
++      "PluralIgnorance"
++    ],
++    "4": [
++      "SciConsens"
++    ],
++    "3": [
++      "NegativeEmotions"
++    ],
++    "9": [
++      "LetterFutureGen",
++      "None"
++    ],
++    "6": [
++      "SystemJust"
++    ],
++    "10": [
++      "DynamicNorm"
++    ],
++    "7": [
++      "PsychDistance"
++    ],
++    "2": [
++      "WorkTogetherNorm"
++    ]
++  },
++  "potential_condition_matched_per_country": 639,
++  "potential_condition_matched_without_SystemJust_per_country": 582,
++  "sampling_performed": false,
++  "training_started": false,
++  "limitations": [
++    "Country is the original study sample code, not proof of national market representativeness or each person citizenship/residence.",
++    "Translation/adaptation sheet flags South Korea SystemJust subtitles and China (TW)/English localization; provenance requires reconciliation.",
++    "SHAREcc unavailable values cannot automatically be coded refusal; raw codebook includes non-users of social media.",
++    "Zenodo snapshot has 59440 rows; later Scientific Data paper reports 59508, so versions must not be combined silently.",
++    "These are public-interest persuasion experiments, not product advertisements or observed purchases."
++  ]
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/MLP_fit_receipt.json" "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/MLP_fit_receipt.json"
+new file mode 100644
+index 0000000..e91e4cb
+--- /dev/null
++++ "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/MLP_fit_receipt.json"
+@@ -0,0 +1,5 @@
++{
++  "model_sha256": "6a9a8d1e4c9f5ca6dca35fe74264ace4f6be912097a61710fc895c1d70686544",
++  "warnings": [],
++  "n_iter": 45
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/Mean_fit_receipt.json" "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/Mean_fit_receipt.json"
+new file mode 100644
+index 0000000..a0b16ba
+--- /dev/null
++++ "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/Mean_fit_receipt.json"
+@@ -0,0 +1,5 @@
++{
++  "model_sha256": "a05be3c8c00f64935b7d0147d71215bab7f67b3e61a6a54e737dd3fce668745a",
++  "warnings": [],
++  "n_iter": null
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/RandomForest_fit_receipt.json" "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/RandomForest_fit_receipt.json"
+new file mode 100644
+index 0000000..955adab
+--- /dev/null
++++ "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/RandomForest_fit_receipt.json"
+@@ -0,0 +1,5 @@
++{
++  "model_sha256": "c115c673d19c781e556595acedd103b41b6a0116da01dbf409503a941fc2326f",
++  "warnings": [],
++  "n_iter": null
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/Ridge_fit_receipt.json" "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/Ridge_fit_receipt.json"
+new file mode 100644
+index 0000000..893665b
+--- /dev/null
++++ "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/Ridge_fit_receipt.json"
+@@ -0,0 +1,5 @@
++{
++  "model_sha256": "62a8f86e2c255b04dd951d38b5413ffa2a9ad21e74ee47fa2e8570b43f2fc0ce",
++  "warnings": [],
++  "n_iter": null
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\345\233\272\345\256\232\345\210\206\346\236\220\350\250\255\345\256\232.json" "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\345\233\272\345\256\232\345\210\206\346\236\220\350\250\255\345\256\232.json"
+new file mode 100644
+index 0000000..b47eed3
+--- /dev/null
++++ "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\345\233\272\345\256\232\345\210\206\346\236\220\350\250\255\345\256\232.json"
+@@ -0,0 +1,29 @@
++{
++  "seed": 20261205,
++  "target": "WEPTcc, 0–8 completed effort-task pages, not purchase",
++  "features": [
++    "Age",
++    "Gender",
++    "Edu",
++    "condName"
++  ],
++  "excluded": [
++    "all target countries from training",
++    "SystemJust condition globally",
++    "missing IDs",
++    "missing condition",
++    "invalid target",
++    "political orientation",
++    "income",
++    "SES",
++    "all attitude/outcome columns",
++    "timers",
++    "ResponseId as feature",
++    "Country as feature"
++  ],
++  "weight": "training countries equal total weight; all training rows retained within country",
++  "models": "Mean; Ridge alpha10; RF100 max_depth10 min_leaf100; MLP32,16 alpha1 max_iter300 early_stopping20",
++  "evaluation": "all three country codes completely held out; full data and fixed condition-matched subsample; no tuning on these results",
++  "scope": "exploratory, already inspected outcome distributions; not preregistered or independent external study; Country provenance inconsistency remains",
++  "stop_rule": "one frozen run, no optimize-until-positive"
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\350\251\225\344\276\241.json" "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\350\251\225\344\276\241.json"
+new file mode 100644
+index 0000000..ab090c1
+--- /dev/null
++++ "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\350\251\225\344\276\241.json"
+@@ -0,0 +1,290 @@
++[
++  {
++    "model": "Mean",
++    "country": "한국",
++    "country_code": "Southkorea",
++    "sample": "full",
++    "n": 582,
++    "mae": 3.306709419059449,
++    "rmse": 3.4152397422094065,
++    "r2": -0.08689992975280858,
++    "mean_bias": -0.9656864283860312,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Mean",
++    "country": "중국",
++    "country_code": "China",
++    "sample": "full",
++    "n": 820,
++    "mae": 3.084528604659933,
++    "rmse": 3.219416569356152,
++    "r2": -0.07706471068749376,
++    "mean_bias": -0.8611604037443416,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Mean",
++    "country": "일본",
++    "country_code": "Japan",
++    "sample": "full",
++    "n": 1328,
++    "mae": 3.4070787612412095,
++    "rmse": 3.5189513754980295,
++    "r2": -0.005063300233710599,
++    "mean_bias": -0.24976604582485865,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Mean",
++    "country": "한국",
++    "country_code": "Southkorea",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.306709419059449,
++    "rmse": 3.4152397422094065,
++    "r2": -0.08689992975280858,
++    "mean_bias": -0.9656864283860312,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Mean",
++    "country": "중국",
++    "country_code": "China",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.1002970419117455,
++    "rmse": 3.2286525518049576,
++    "r2": -0.0959627949404358,
++    "mean_bias": -0.9553771500355158,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Mean",
++    "country": "일본",
++    "country_code": "Japan",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.3748085613031864,
++    "rmse": 3.488415964039398,
++    "r2": -0.008375324963934672,
++    "mean_bias": -0.3179201053619762,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Ridge",
++    "country": "한국",
++    "country_code": "Southkorea",
++    "sample": "full",
++    "n": 582,
++    "mae": 3.03279046359651,
++    "rmse": 3.2415173398085746,
++    "r2": 0.020862085638118977,
++    "mean_bias": -0.6263623321763285,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Ridge",
++    "country": "중국",
++    "country_code": "China",
++    "sample": "full",
++    "n": 820,
++    "mae": 3.085614344157616,
++    "rmse": 3.2584449094803696,
++    "r2": -0.10333707664819425,
++    "mean_bias": -1.07098974087874,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Ridge",
++    "country": "일본",
++    "country_code": "Japan",
++    "sample": "full",
++    "n": 1328,
++    "mae": 3.277063332318004,
++    "rmse": 3.478103116366243,
++    "r2": 0.018134974747827215,
++    "mean_bias": 0.08565695068849029,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Ridge",
++    "country": "한국",
++    "country_code": "Southkorea",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.03279046359651,
++    "rmse": 3.2415173398085746,
++    "r2": 0.020862085638118977,
++    "mean_bias": -0.6263623321763285,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Ridge",
++    "country": "중국",
++    "country_code": "China",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.1038760852272014,
++    "rmse": 3.2727350516468414,
++    "r2": -0.12609462170919428,
++    "mean_bias": -1.1680732756905539,
++    "outside_0_8": 0
++  },
++  {
++    "model": "Ridge",
++    "country": "일본",
++    "country_code": "Japan",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.247600860340335,
++    "rmse": 3.4505421487209613,
++    "r2": 0.013401722732739318,
++    "mean_bias": 0.0031943386165756336,
++    "outside_0_8": 0
++  },
++  {
++    "model": "RandomForest",
++    "country": "한국",
++    "country_code": "Southkorea",
++    "sample": "full",
++    "n": 582,
++    "mae": 3.067061738813569,
++    "rmse": 3.2759535647193716,
++    "r2": -5.214081824722605e-05,
++    "mean_bias": -0.6151901878977559,
++    "outside_0_8": 0
++  },
++  {
++    "model": "RandomForest",
++    "country": "중국",
++    "country_code": "China",
++    "sample": "full",
++    "n": 820,
++    "mae": 3.0860552296649923,
++    "rmse": 3.2707263138989053,
++    "r2": -0.11166992613558069,
++    "mean_bias": -1.0383692504998188,
++    "outside_0_8": 0
++  },
++  {
++    "model": "RandomForest",
++    "country": "일본",
++    "country_code": "Japan",
++    "sample": "full",
++    "n": 1328,
++    "mae": 3.284228779351339,
++    "rmse": 3.488567810224638,
++    "r2": 0.012217741237987134,
++    "mean_bias": 0.12099590473528919,
++    "outside_0_8": 0
++  },
++  {
++    "model": "RandomForest",
++    "country": "한국",
++    "country_code": "Southkorea",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.067061738813569,
++    "rmse": 3.2759535647193716,
++    "r2": -5.214081824722605e-05,
++    "mean_bias": -0.6151901878977559,
++    "outside_0_8": 0
++  },
++  {
++    "model": "RandomForest",
++    "country": "중국",
++    "country_code": "China",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.100289320315998,
++    "rmse": 3.2838735551976543,
++    "r2": -0.13377281950412678,
++    "mean_bias": -1.1398158299797176,
++    "outside_0_8": 0
++  },
++  {
++    "model": "RandomForest",
++    "country": "일본",
++    "country_code": "Japan",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.260994594017125,
++    "rmse": 3.4675498659359807,
++    "r2": 0.0036518703638942496,
++    "mean_bias": 0.03716178314221468,
++    "outside_0_8": 0
++  },
++  {
++    "model": "MLP",
++    "country": "한국",
++    "country_code": "Southkorea",
++    "sample": "full",
++    "n": 582,
++    "mae": 3.0345346335302574,
++    "rmse": 3.2420381277375117,
++    "r2": 0.020547440294171326,
++    "mean_bias": -0.5854663215958824,
++    "outside_0_8": 0
++  },
++  {
++    "model": "MLP",
++    "country": "중국",
++    "country_code": "China",
++    "sample": "full",
++    "n": 820,
++    "mae": 3.0627990337546644,
++    "rmse": 3.2400660041078746,
++    "r2": -0.09092567182378275,
++    "mean_bias": -0.9974735493962824,
++    "outside_0_8": 0
++  },
++  {
++    "model": "MLP",
++    "country": "일본",
++    "country_code": "Japan",
++    "sample": "full",
++    "n": 1328,
++    "mae": 3.2768746794052084,
++    "rmse": 3.4883739499955406,
++    "r2": 0.012327520600056263,
++    "mean_bias": 0.16803581997962636,
++    "outside_0_8": 0
++  },
++  {
++    "model": "MLP",
++    "country": "한국",
++    "country_code": "Southkorea",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.0345346335302574,
++    "rmse": 3.2420381277375117,
++    "r2": 0.020547440294171326,
++    "mean_bias": -0.5854663215958824,
++    "outside_0_8": 0
++  },
++  {
++    "model": "MLP",
++    "country": "중국",
++    "country_code": "China",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.0798630715683695,
++    "rmse": 3.2543828730364313,
++    "r2": -0.1135006627147821,
++    "mean_bias": -1.09673166456393,
++    "outside_0_8": 0
++  },
++  {
++    "model": "MLP",
++    "country": "일본",
++    "country_code": "Japan",
++    "sample": "balanced",
++    "n": 582,
++    "mae": 3.2494428687217756,
++    "rmse": 3.46213563099177,
++    "r2": 0.00676083871867561,
++    "mean_bias": 0.0905508991704701,
++    "outside_0_8": 0
++  }
++]
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\350\263\207\346\226\231\345\210\206\345\211\262.json" "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\350\263\207\346\226\231\345\210\206\345\211\262.json"
+new file mode 100644
+index 0000000..644371b
+--- /dev/null
++++ "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\350\263\207\346\226\231\345\210\206\345\211\262.json"
+@@ -0,0 +1,79 @@
++{
++  "source_n": 59440,
++  "training_n": 51022,
++  "training_country_codes": 60,
++  "training_country_counts": {
++    "Usa": 7529,
++    "Sweden": 2195,
++    "Poland": 2138,
++    "Chile": 1820,
++    "Uk": 1742,
++    "Netherlands": 1696,
++    "Italy": 1445,
++    "Germany": 1407,
++    "Nigeria": 1379,
++    "France": 1341,
++    "Russia": 1311,
++    "Israel": 1278,
++    "Brazil": 1150,
++    "Canada": 1068,
++    "Switzerland": 952,
++    "Slovakia": 934,
++    "Newzealand": 924,
++    "Norway": 909,
++    "Australia": 894,
++    "Northmacedonia": 801,
++    "Denmark": 726,
++    "Bulgaria": 712,
++    "Ireland": 682,
++    "Turkey": 639,
++    "India": 635,
++    "Ecuador": 619,
++    "Finland": 580,
++    "Sudan": 560,
++    "Greece": 538,
++    "Unitedarabemirates": 515,
++    "Thailand": 498,
++    "Czechia": 495,
++    "Spain": 492,
++    "Gambia": 482,
++    "Algeria": 479,
++    "Belgium": 478,
++    "Ghana": 476,
++    "Singapore": 462,
++    "Austria": 461,
++    "Slovenia": 460,
++    "Portugal": 457,
++    "Ukraine": 454,
++    "Mexico": 451,
++    "Southafrica": 451,
++    "Uruguay": 450,
++    "Armenia": 449,
++    "Latvia": 444,
++    "Saudiarabia": 441,
++    "Uganda": 441,
++    "Morocco": 426,
++    "Kenya": 373,
++    "Peru": 373,
++    "Srilanka": 371,
++    "Romania": 369,
++    "Vietnam": 348,
++    "Serbia": 306,
++    "Taiwan": 185,
++    "Philippines": 126,
++    "Tanzania": 103,
++    "Venezuela": 102
++  },
++  "heldout_n": {
++    "Japan": 1328,
++    "China": 820,
++    "Southkorea": 582
++  },
++  "matched_n": {
++    "China": 582,
++    "Japan": 582,
++    "Southkorea": 582
++  },
++  "overlap_ids": 0,
++  "sample_size_caveat": "balanced is a subset, not extra participants"
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\354\236\254\352\263\204\354\202\260\352\262\200\354\246\235.json" "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\354\236\254\352\263\204\354\202\260\352\262\200\354\246\235.json"
+new file mode 100644
+index 0000000..10c9742
+--- /dev/null
++++ "b/5\354\260\250/\354\240\204\354\235\264\353\266\204\354\204\235/\354\236\254\352\263\204\354\202\260\352\262\200\354\246\235.json"
+@@ -0,0 +1,17 @@
++{
++  "state": "verified",
++  "evaluation_rows": 24,
++  "source_matched_prediction_rows_per_model": 2730,
++  "training_rows_reconstructed": 51022,
++  "training_country_codes": 60,
++  "target_country_rows_in_training": 0,
++  "train_test_row_overlap": 0,
++  "arithmetic": "24 rows × MAE/RMSE/R2/mean-bias, stdlib csv/math, tolerance 1e-11",
++  "model_hashes_verified": 4,
++  "independent_external_reviewer": false,
++  "source_and_analysis_hashes": {
++    "data63.xlsx": "1d0bb713cb2eb05d75a7b05070fe12f6a7552a4b650a9570c861f062b81543c8",
++    "transfer_analysis.py": "73827a2fab9574433fa9cc40e3c87e7bcda667a3709b737166286d6c8cdea10e",
++    "verify_transfer.py": "b2855902d3b197ca31cc4a84a7a87d6aa8df9cfbd48e93cdfadf5c2d714c615a"
++  }
++}
+\ No newline at end of file
+diff --git "a/5\354\260\250/\355\225\204\353\223\234\354\231\200\352\265\255\352\260\200\354\240\220\352\262\200.json" "b/5\354\260\250/\355\225\204\353\223\234\354\231\200\352\265\255\352\260\200\354\240\220\352\262\200.json"
+new file mode 100644
+index 0000000..34c7bf4
+--- /dev/null
++++ "b/5\354\260\250/\355\225\204\353\223\234\354\231\200\352\265\255\352\260\200\354\240\220\352\262\200.json"
+@@ -0,0 +1,101 @@
++{
++  "sheet": "data4joe (1)",
++  "rows_including_header": 59441,
++  "columns": [
++    "ResponseId",
++    "Country",
++    "cond",
++    "condName",
++    "Belief1",
++    "Belief2",
++    "Belief3",
++    "Belief4",
++    "Policy1",
++    "Policy2",
++    "Policy3",
++    "Policy4",
++    "Policy5",
++    "Policy6",
++    "Policy7",
++    "Policy8",
++    "Policy9",
++    "Gender",
++    "Age",
++    "Politics2_1",
++    "Politics2_9",
++    "Edu",
++    "Income",
++    "MacArthur_SES",
++    "Intro_Timer",
++    "condition_time_total",
++    "SHAREcc",
++    "WEPTcc"
++  ],
++  "country_counts": {
++    "Country": {
++      "Usa": 8253,
++      "Algeria": 528,
++      "Armenia": 492,
++      "Australia": 979,
++      "Austria": 502,
++      "Belgium": 1034,
++      "Brazil": 1261,
++      "Bulgaria": 778,
++      "Canada": 1161,
++      "China": 896,
++      "Czechia": 547,
++      "Denmark": 792,
++      "Ecuador": 679,
++      "Finland": 625,
++      "France": 1480,
++      "Gambia": 527,
++      "Germany": 1545,
++      "Ghana": 522,
++      "Greece": 597,
++      "India": 688,
++      "Ireland": 753,
++      "Israel": 1384,
++      "Italy": 1584,
++      "Japan": 1455,
++      "Kenya": 409,
++      "Latvia": 485,
++      "Mexico": 490,
++      "Morocco": 474,
++      "Netherlands": 1864,
++      "Newzealand": 1005,
++      "Nigeria": 1513,
++      "Northmacedonia": 878,
++      "Norway": 997,
++      "Peru": 405,
++      "Philippines": 145,
++      "Poland": 2346,
++      "Portugal": 499,
++      "Romania": 411,
++      "Russia": 1435,
++      "Saudiarabia": 489,
++      "Serbia": 337,
++      "Singapore": 500,
++      "Slovakia": 1027,
++      "Slovenia": 501,
++      "Southafrica": 496,
++      "Southkorea": 639,
++      "Spain": 544,
++      "Srilanka": 413,
++      "Sudan": 623,
++      "Sweden": 2393,
++      "Switzerland": 1043,
++      "Taiwan": 206,
++      "Tanzania": 104,
++      "Thailand": 586,
++      "Turkey": 706,
++      "Uganda": 476,
++      "Uk": 1907,
++      "Ukraine": 496,
++      "Unitedarabemirates": 554,
++      "Uruguay": 497,
++      "Venezuela": 110,
++      "Vietnam": 383,
++      "Chile": 1992
++    }
++  }
++}
+\ No newline at end of file
+diff --git "a/6\354\260\250/README.md" "b/6\354\260\250/README.md"
+new file mode 100644
+index 0000000..784ad25
+--- /dev/null
++++ "b/6\354\260\250/README.md"
+@@ -0,0 +1,13 @@
++# 6차 · 소량 보정과 별도 평가
++
++[English](../en/docs/round6.md)
++
++| 읽기 수준 | 이 차수에서 읽을 내용 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/차수설명.md#reading-level-1) | 질문과 결과 |
++| [LEVEL 2 - Explorer](docs/차수설명.md#reading-level-2) | 표본·입력·처리 순서 |
++| [LEVEL 3 - Practitioner](docs/차수설명.md#reading-level-3) | 실제 모듈·설정·실행 전제 |
++| [LEVEL 4 - Advanced](docs/차수설명.md#reading-level-4) | 관련 차수와 차이·실패 해석 |
++| [LEVEL 5 - Expert](docs/차수설명.md#reading-level-5) | 원 집계·정밀 수치·추론 한계 |
++
++[코드·파일 구조](docs/code-map.md) · [차수 비교](docs/차수비교.md)
+diff --git "a/6\354\260\250/calibrate.py" "b/6\354\260\250/calibrate.py"
+new file mode 100644
+index 0000000..6aa57c3
+--- /dev/null
++++ "b/6\354\260\250/calibrate.py"
+@@ -0,0 +1,51 @@
++"""Fixed mean-offset adaptation on equally sized country-code samples."""
++from pathlib import Path
++import sys,json,hashlib,time
++# Install dependencies from the public requirements or R package notes.
++import numpy as np
++import pandas as pd
++import openpyxl
++ROOT=Path(__file__).resolve().parent;PREV=ROOT.parent/'5차';OUT=ROOT/'결과';OUT.mkdir(exist_ok=True)
++SEED=20261206;B=2000;MODELS=['Mean','Ridge','RandomForest','MLP'];COUNTRIES={'Southkorea':'한국','China':'중국','Japan':'일본'}
++def save(name,obj):
++ (OUT/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False),'utf-8')
++def main():
++ start=time.time();verified=json.loads((PREV/'전이분석/재계산검증.json').read_text('utf-8'));assert verified['state']=='verified'
++ save('固定設定.json',{'seed':SEED,'base_models':'unchanged 5차 models; no model retraining or selection','base_training_rows':51022,'base_training_countries':60,'sample':'5차 existing condition-matched subset, 582 rows per country','split':'within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation','adaptation':'one offset per model and country = calibration mean(observed - frozen_prediction); no clipping','bootstrap':{'draws':B,'strata':'country × condition; calibration and test independently resampled','includes':'calibration offset and test-sample uncertainty','excludes':'global model refitting, new split or new country draws'},'scope':'exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim','stop_rule':'one fixed split and 12 mean offsets; no optimize-until-positive loop'})
++ book=openpyxl.load_workbook(PREV/'data63.xlsx',read_only=True,data_only=True);it=iter(book.worksheets[0].values);headers=next(it);source=list(it);condition={i:r[headers.index('condName')] for i,r in enumerate(source)}
++ tables={}
++ for name in MODELS:
++  path=PREV/'전이분석'/(name+'_heldout_predictions.csv');t=pd.read_csv(path);t=t[t.balanced_subset].sort_values('row_index').copy();assert len(t)==1746
++  t['condition']=t.row_index.map(condition);tables[name]=t
++ anchor=tables['Mean'];split={}
++ for c in COUNTRIES:
++  for cond,g in anchor[anchor.country_code==c].groupby('condition'):
++   ids=sorted(g.row_index.tolist(),key=lambda i:hashlib.sha256(f'{SEED}:{c}:{i}'.encode()).hexdigest());n=round(.2*len(ids))
++   for j,i in enumerate(ids):split[i]='calibration' if j<n else 'test'
++ anchor=anchor.assign(role=anchor.row_index.map(split));anchor[['row_index','country_code','condition','role']].to_csv(OUT/'固定分割.csv',index=False)
++ stats=[];offsets=[];boot_summary=[];all_predictions={m:[] for m in MODELS}
++ for c,label in COUNTRIES.items():
++  a=anchor[anchor.country_code==c].copy();idx=a.row_index.tolist();role=a.role.to_numpy();cal=role=='calibration';test=~cal;y=a.observed.to_numpy(float)
++  assert cal.sum()==116 and test.sum()==466
++  preds=np.column_stack([tables[m].set_index('row_index').loc[idx,'predicted'].to_numpy(float) for m in MODELS]);err=preds-y[:,None];offset=-err[cal].mean(axis=0)
++  # Resample both the calibration and test strata; reuse draws for paired model comparisons.
++  rng=np.random.default_rng(SEED+list(COUNTRIES).index(c));cal_sum=np.zeros((B,4));test_sum=np.zeros((B,4));test_squares=np.zeros((B,4))
++  for cond in sorted(a.condition.unique()):
++   mask=a.condition.to_numpy()==cond;ci=np.flatnonzero(mask&cal);ti=np.flatnonzero(mask&test)
++   draw_cal=rng.choice(ci,size=(B,len(ci)),replace=True);draw_test=rng.choice(ti,size=(B,len(ti)),replace=True)
++   ce=err[draw_cal];te=err[draw_test];cal_sum+=ce.sum(axis=1);test_sum+=te.sum(axis=1);test_squares+=(te**2).sum(axis=1)
++  boot_offset=-cal_sum/cal.sum();mse_raw=test_squares/test.sum();mse_adjusted=mse_raw+2*boot_offset*(test_sum/test.sum())+boot_offset**2
++  delta=np.sqrt(mse_raw)-np.sqrt(np.maximum(0,mse_adjusted))
++  for k,m in enumerate(MODELS):
++   p=preds[:,k];shift=float(offset[k]);offsets.append({'country':label,'country_code':c,'model':m,'offset':shift,'calibration_n':int(cal.sum()),'test_n':int(test.sum())})
++   table=a[['row_index','country_code','condition','role','observed']].copy();table['frozen_prediction']=p;table['adjusted_prediction']=p+shift;all_predictions[m].append(table)
++   for adjusted in [False,True]:
++    prediction=(p+shift if adjusted else p)[test];target=y[test];e=prediction-target
++    stats.append({'country':label,'country_code':c,'model':m,'mode':'mean_offset' if adjusted else 'frozen','n':int(test.sum()),'mae':float(np.mean(abs(e))),'rmse':float(np.sqrt(np.mean(e**2))),'r2':float(1-np.sum(e**2)/np.sum((target-target.mean())**2)),'mean_bias':float(e.mean()),'outside_0_8':int(((prediction<0)|(prediction>8)).sum())})
++   point=float(np.sqrt(np.mean(err[test,k]**2))-np.sqrt(np.mean((err[test,k]+shift)**2)))
++   boot_summary.append({'country':label,'model':m,'delta_rmse_frozen_minus_adjusted':point,'conditional_bootstrap_95_interval':np.quantile(delta[:,k],[.025,.975]).tolist(),'caveat':'includes stratified calibration and test resampling, conditional on frozen global models and selected split; not multiplicity-adjusted or confirmatory'})
++ for m,parts in all_predictions.items():pd.concat(parts).to_csv(OUT/(m+'_predictions.csv'),index=False)
++ save('補正値.json',offsets);save('評価.json',stats);save('差分不確実性.json',boot_summary)
++ save('進行.json',{'state':'complete','global_model_retrained':False,'fitted_offsets':12,'calibration_rows':348,'test_rows':1398,'unique_response_records_reused':1746,'new_response_records':0,'bootstrap_draws_per_country':B,'seconds':time.time()-start})
++ for v in boot_summary:print(json.dumps(v,ensure_ascii=False),flush=True)
++if __name__=='__main__':main()
+diff --git "a/6\354\260\250/docs/code-map.md" "b/6\354\260\250/docs/code-map.md"
+new file mode 100644
+index 0000000..b3b54bc
+--- /dev/null
++++ "b/6\354\260\250/docs/code-map.md"
+@@ -0,0 +1,13 @@
++# 6차 코드·파일 구조
++
++| 파일 | 역할 | 바이트·SHA-256 |
++|---|---|---|
++| [calibrate.py](../calibrate.py) | 실행·검증 코드 | 5746 / `2c8e0938c63aa5937facd8099bcf5171dc48906a8d480ae40e8eed30190959fe` |
++| [verify_calibration.py](../verify_calibration.py) | 실행·검증 코드 | 2931 / `d2a7267c3d69e39db6ff7fc9fdb5d69c68593c48819abbc61e8a7f38504f8348` |
++| [결과/固定設定.json](../결과/固定設定.json) | 설계·집계·산술 검증 | 1010 / `ffb4bef3f1f5d3c51eb76e3e36cc08336372bb2859d7d9b1ae830f4d2073f601` |
++| [결과/差分不確実性.json](../결과/差分不確実性.json) | 설계·집계·산술 검증 | 4811 / `631a10ee0fbc57faae61ca8d42c37cbfae220d00555d5c1b0da9e53e2fd1075d` |
++| [결과/補正値.json](../결과/補正値.json) | 설계·집계·산술 검증 | 2090 / `d14b80dffefeb7680590d4697e336c72f10adaad600baf3ab1426f8a7f7a59f7` |
++| [결과/評価.json](../결과/評価.json) | 설계·집계·산술 검증 | 6998 / `e4b3cb48b42d9a4f6f15ff3225de223319188f39ebfc5a11a4861f6b7bc5481b` |
++| [결과/재계산검증.json](../결과/재계산검증.json) | 설계·집계·산술 검증 | 653 / `de5f1b28d6e8e9b21c1457a9a40f84a72448b9be02a286751dcb677809d148a7` |
++
++[수준별 설명](차수설명.md)
+diff --git "a/6\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md" "b/6\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+new file mode 100644
+index 0000000..3f36402
+--- /dev/null
++++ "b/6\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+@@ -0,0 +1,12 @@
++# 6차 변경 비교
++
++| 항목 | 이 차수 |
++|---|---|
++| 연결 | 5차의 위치 간 전이 예측에 보정을 추가하며 같은 표본을 두 역할로 분리합니다. |
++| 입력 | 각 위치 582행을 보정 116행·평가 466행으로 분리했습니다. 전체 보정 348행·평가 1,398행입니다. |
++| 계산·결과 | 보정값 12개와 평가표 24행을 비교했습니다. 조건부 차이 구간 12개는 모두 0을 포함했습니다. |
++| 해석 경계 | 새 참여자나 전역 모델 재학습의 불확실성을 검증한 결과가 아닙니다. 5차 이후의 탐색적 보정입니다. |
++
++[전체 파일 추가·수정 비교](../../docs/changes/consumer1-15-full.md) · [상세 설명](차수설명.md)
++
++공개 저장소에는 앞 차수의 산출물을 이 폴더에 복제하지 않고, 이 차수의 코드·집계와 설명만 넣었습니다.
+diff --git "a/6\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/6\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..250b65b
+--- /dev/null
++++ "b/6\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+@@ -0,0 +1,169 @@
++# 차수 6 · 소량 보정과 별도 평가
++
++[English](../../en/docs/round6.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[프로젝트](../../docs/읽기안내/레벨1.md) · [이전: 5](../../5차/docs/차수설명.md#reading-level-1) · [다음: 7](../../7차/docs/차수설명.md#reading-level-1)
++
++| 질문 | 확인한 결과 |
++|---|---|
++| 지역별 소량 응답으로 평균 오차를 보정하면 예측이 나아지는지 확인했습니다. | 보정값 12개와 평가표 24행을 비교했습니다. 조건부 차이 구간 12개는 모두 0을 포함했습니다. |
++
++**해석.** 새 참여자나 전역 모델 재학습의 불확실성을 검증한 결과가 아닙니다. 5차 이후의 탐색적 보정입니다.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[프로젝트](../../docs/읽기안내/레벨2.md) · [이전: 5](../../5차/docs/차수설명.md#reading-level-2) · [다음: 7](../../7차/docs/차수설명.md#reading-level-2)
++
++| 구성 | 집계·사용 범위 |
++|---|---|
++| 자료 | 각 위치 582행을 보정 116행·평가 466행으로 분리했습니다. 전체 보정 348행·평가 1,398행입니다. |
++| 입력·처리 | 5차의 고정된 네 모델에 위치별 평균 오차 보정값을 더합니다. 전역 모델은 새로 적합하지 않습니다. |
++| 출력 | 보정값 12개와 평가표 24행을 비교했습니다. 조건부 차이 구간 12개는 모두 0을 포함했습니다. |
++
++**순서:** 적격 입력 확인 → 이 차수의 고정 절차 적용 → 산출물 계산·대조입니다. GitHub 정리 과정에서 실험을 새로 실행했다는 뜻은 아닙니다.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[프로젝트](../../docs/읽기안내/레벨3.md) · [이전: 5](../../5차/docs/차수설명.md#reading-level-3) · [다음: 7](../../7차/docs/차수설명.md#reading-level-3)
++
++| 구현 | 세부 설정 |
++|---|---|
++| 설정 | 보정용 행과 평가용 행을 분리한 설계를 사용합니다. 저장된 예측에 대한 조건부 구간입니다. |
++| 입력 계약 | 5차의 고정된 네 모델에 위치별 평균 오차 보정값을 더합니다. 전역 모델은 새로 적합하지 않습니다. |
++
++| 모듈 | 함수·소스 행 | 공개 복사본 |
++|---|---|---|
++| [calibrate.py](../calibrate.py) | `save` L10–11, `main` L12–50 | 공개용 경로·원고 생성 분리 |
++| [verify_calibration.py](../verify_calibration.py) | `main` L4–27 | 원바이트 동일 |
++
++**실행 전제.** [환경·입력 계약](../../docs/REPRODUCIBILITY.md)을 먼저 확인합니다. 응답자별 자료·개별 예측·적합 모델은 포함하지 않았으며 일부 검증에는 원래 실행 메타데이터도 필요합니다. 의존성 설치만으로 실험이 재현되지는 않습니다.
++
++### 실제 소스 설정
++
++| 모듈 | 행 | 실제 생성자·seed |
++|---|---|---|
++| calibrate.py | L9 | SEED=20261206 |
++
++<details>
++<summary>고정 설계의 전체 필드</summary>
++
++| 파일 | 필드 | 원 값 |
++|---|---|---|
++| 결과/固定設定.json | seed | 20261206 |
++| 결과/固定設定.json | base_models | "unchanged 5차 models; no model retraining or selection" |
++| 결과/固定設定.json | base_training_rows | 51022 |
++| 결과/固定設定.json | base_training_countries | 60 |
++| 결과/固定設定.json | sample | "5차 existing condition-matched subset, 582 rows per country" |
++| 결과/固定設定.json | split | "within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation" |
++| 결과/固定設定.json | adaptation | "one offset per model and country = calibration mean(observed - frozen_prediction); no clipping" |
++| 결과/固定設定.json | bootstrap.draws | 2000 |
++| 결과/固定設定.json | bootstrap.strata | "country × condition; calibration and test independently resampled" |
++| 결과/固定設定.json | bootstrap.includes | "calibration offset and test-sample uncertainty" |
++| 결과/固定設定.json | bootstrap.excludes | "global model refitting, new split or new country draws" |
++| 결과/固定設定.json | scope | "exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim" |
++| 결과/固定設定.json | stop_rule | "one fixed split and 12 mean offsets; no optimize-until-positive loop" |
++
++</details>
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[프로젝트](../../docs/읽기안내/레벨4.md) · [이전: 5](../../5차/docs/차수설명.md#reading-level-4) · [다음: 7](../../7차/docs/차수설명.md#reading-level-4)
++
++| 구분 | 이 차수의 내용 |
++|---|---|
++| 직전·관련 차수와 차이 | 5차의 위치 간 전이 예측에 보정을 추가하며 같은 표본을 두 역할로 분리합니다. |
++| 결과 근거 | 보정값 12개와 평가표 24행을 비교했습니다. 조건부 차이 구간 12개는 모두 0을 포함했습니다. |
++| 실패·해석 경계 | 새 참여자나 전역 모델 재학습의 불확실성을 검증한 결과가 아닙니다. 5차 이후의 탐색적 보정입니다. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[프로젝트](../../docs/읽기안내/레벨5.md) · [이전: 5](../../5차/docs/차수설명.md#reading-level-5) · [다음: 7](../../7차/docs/차수설명.md#reading-level-5)
++
++| 기술 판단 | 근거·경계 |
++|---|---|
++| 관측 단위 | 각 위치 582행을 보정 116행·평가 466행으로 분리했습니다. 전체 보정 348행·평가 1,398행입니다. |
++| 수치·설정 | 보정용 행과 평가용 행을 분리한 설계를 사용합니다. 저장된 예측에 대한 조건부 구간입니다. |
++| 추론 범위 | 새 참여자나 전역 모델 재학습의 불확실성을 검증한 결과가 아닙니다. 5차 이후의 탐색적 보정입니다. |
++
++### 원본 집계 산출물
++
++| 산출물 | 바이트 | SHA-256 |
++|---|---|---|
++| [결과/固定設定.json](../결과/固定設定.json) | 1010 | `ffb4bef3f1f5d3c51eb76e3e36cc08336372bb2859d7d9b1ae830f4d2073f601` |
++| [결과/差分不確実性.json](../결과/差分不確実性.json) | 4811 | `631a10ee0fbc57faae61ca8d42c37cbfae220d00555d5c1b0da9e53e2fd1075d` |
++| [결과/補正値.json](../결과/補正値.json) | 2090 | `d14b80dffefeb7680590d4697e336c72f10adaad600baf3ab1426f8a7f7a59f7` |
++| [결과/評価.json](../결과/評価.json) | 6998 | `e4b3cb48b42d9a4f6f15ff3225de223319188f39ebfc5a11a4861f6b7bc5481b` |
++| [결과/재계산검증.json](../결과/재계산검증.json) | 653 | `de5f1b28d6e8e9b21c1457a9a40f84a72448b9be02a286751dcb677809d148a7` |
++
++위 집계 파일은 선정한 로컬 원본과 바이트 단위로 같습니다. 반올림한 설명 대신 링크된 파일에서 전체 정밀도를 확인할 수 있습니다. 이번 게시 검증은 소스 일치·산술·문서 대조이며 새 과학 실험의 실행 검증을 대신하지 않습니다.
++
++### 실제 소스 설정
++
++| 모듈 | 행 | 실제 생성자·seed |
++|---|---|---|
++| calibrate.py | L9 | SEED=20261206 |
++
++<details>
++<summary>고정 설계의 전체 필드</summary>
++
++| 파일 | 필드 | 원 값 |
++|---|---|---|
++| 결과/固定設定.json | seed | 20261206 |
++| 결과/固定設定.json | base_models | "unchanged 5차 models; no model retraining or selection" |
++| 결과/固定設定.json | base_training_rows | 51022 |
++| 결과/固定設定.json | base_training_countries | 60 |
++| 결과/固定設定.json | sample | "5차 existing condition-matched subset, 582 rows per country" |
++| 결과/固定設定.json | split | "within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation" |
++| 결과/固定設定.json | adaptation | "one offset per model and country = calibration mean(observed - frozen_prediction); no clipping" |
++| 결과/固定設定.json | bootstrap.draws | 2000 |
++| 결과/固定設定.json | bootstrap.strata | "country × condition; calibration and test independently resampled" |
++| 결과/固定設定.json | bootstrap.includes | "calibration offset and test-sample uncertainty" |
++| 결과/固定設定.json | bootstrap.excludes | "global model refitting, new split or new country draws" |
++| 결과/固定設定.json | scope | "exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim" |
++| 결과/固定設定.json | stop_rule | "one fixed split and 12 mean offsets; no optimize-until-positive loop" |
++
++</details>
++
++### 실제 평가 지표
++
++**MAE·RMSE·Brier는 낮을수록 좋습니다.** 아래 값은 반올림했으며 원 JSON에 전체 정밀도를 보존합니다. 분모·프로토콜별 행을 구분해야 하며, 특히 8차의 conditional_users와 conditional_stress는 추정 대상이 다릅니다.
++
++| Model | Location / dataset | Sample | Protocol / variant | n | MAE | RMSE | Brier |
++|---|---|---|---|---|---|---|---|
++| Mean | 한국 | held-out test | frozen | 466 | 3.34940286 | 3.45492905 | — |
++| Mean | 한국 | held-out test | mean_offset | 466 | 2.91327512 | 3.41286259 | — |
++| Ridge | 한국 | held-out test | frozen | 466 | 3.08712839 | 3.29196592 | — |
++| Ridge | 한국 | held-out test | mean_offset | 466 | 2.75325849 | 3.31774555 | — |
++| RandomForest | 한국 | held-out test | frozen | 466 | 3.11724178 | 3.3231189 | — |
++| RandomForest | 한국 | held-out test | mean_offset | 466 | 2.79255877 | 3.34573988 | — |
++| MLP | 한국 | held-out test | frozen | 466 | 3.090346 | 3.29637455 | — |
++| MLP | 한국 | held-out test | mean_offset | 466 | 2.77117477 | 3.32581826 | — |
++| Mean | 중국 | held-out test | frozen | 466 | 3.09874068 | 3.23262048 | — |
++| Mean | 중국 | held-out test | mean_offset | 466 | 2.81200977 | 3.13107315 | — |
++| Ridge | 중국 | held-out test | frozen | 466 | 3.0984528 | 3.27187326 | — |
++| Ridge | 중국 | held-out test | mean_offset | 466 | 2.75476484 | 3.10418591 | — |
++| RandomForest | 중국 | held-out test | frozen | 466 | 3.10356349 | 3.29315489 | — |
++| RandomForest | 중국 | held-out test | mean_offset | 466 | 2.77480103 | 3.13527681 | — |
++| MLP | 중국 | held-out test | frozen | 466 | 3.08187736 | 3.26016279 | — |
++| MLP | 중국 | held-out test | mean_offset | 466 | 2.76249243 | 3.11376674 | — |
++| Mean | 일본 | held-out test | frozen | 466 | 3.38586943 | 3.49904314 | — |
++| Mean | 일본 | held-out test | mean_offset | 466 | 3.36813675 | 3.48976904 | — |
++| Ridge | 일본 | held-out test | frozen | 466 | 3.25809284 | 3.45939461 | — |
++| Ridge | 일본 | held-out test | mean_offset | 466 | 3.29192026 | 3.46716476 | — |
++| RandomForest | 일본 | held-out test | frozen | 466 | 3.27214918 | 3.47507679 | — |
++| RandomForest | 일본 | held-out test | mean_offset | 466 | 3.31896152 | 3.48579707 | — |
++| MLP | 일본 | held-out test | frozen | 466 | 3.25664427 | 3.46781688 | — |
++| MLP | 일본 | held-out test | mean_offset | 466 | 3.30877691 | 3.47667426 | — |
+diff --git "a/6\354\260\250/verify_calibration.py" "b/6\354\260\250/verify_calibration.py"
+new file mode 100644
+index 0000000..904d314
+--- /dev/null
++++ "b/6\354\260\250/verify_calibration.py"
+@@ -0,0 +1,28 @@
++from pathlib import Path
++import csv,json,math,hashlib
++ROOT=Path(__file__).resolve().parent;OUT=ROOT/'결과';PREV=ROOT.parent/'5차/전이분석'
++def main():
++ results=json.loads((OUT/'評価.json').read_text('utf-8'));offsets=json.loads((OUT/'補正値.json').read_text('utf-8'))
++ checked=[]
++ for name in ['Mean','Ridge','RandomForest','MLP']:
++  old={int(v['row_index']):v for v in csv.DictReader((PREV/(name+'_heldout_predictions.csv')).open(encoding='utf-8'))}
++  rows=list(csv.DictReader((OUT/(name+'_predictions.csv')).open(encoding='utf-8')))
++  assert len(rows)==1746 and len({v['row_index'] for v in rows})==1746
++  for country in ['Southkorea','China','Japan']:
++   group=[v for v in rows if v['country_code']==country];cal=[v for v in group if v['role']=='calibration'];test=[v for v in group if v['role']=='test'];assert len(cal)==116 and len(test)==466
++   assert not {v['row_index'] for v in cal}&{v['row_index'] for v in test}
++   shift=sum(float(v['observed'])-float(v['frozen_prediction']) for v in cal)/len(cal)
++   saved=next(v for v in offsets if v['model']==name and v['country_code']==country);assert abs(shift-saved['offset'])<1e-12
++   for v in group:
++    original=old[int(v['row_index'])];assert original['balanced_subset']=='True';assert original['country_code']==country
++    assert abs(float(original['observed'])-float(v['observed']))<1e-12 and abs(float(ori

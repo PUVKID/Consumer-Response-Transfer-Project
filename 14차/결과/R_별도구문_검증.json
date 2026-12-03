@@ -1,0 +1,22 @@
+{
+  "full": {
+    "direct_model_refit_max_absolute_difference": 0,
+    "stored_data_matches_input": true,
+    "free_loadings": 12,
+    "free_thresholds": 72,
+    "corrected_residual_country_labels": 0,
+    "group_labels": ["KOR", "CHN", "JPN"],
+    "scaled_chisq_tail_probability": 3.4080320171145291e-20,
+    "direct_refit_is_same_data_same_engine_not_external_replication": true
+  },
+  "balanced": {
+    "direct_model_refit_max_absolute_difference": 0,
+    "stored_data_matches_input": true,
+    "free_loadings": 12,
+    "free_thresholds": 72,
+    "corrected_residual_country_labels": 12,
+    "group_labels": ["KOR", "JPN", "CHN"],
+    "scaled_chisq_tail_probability": 4.2530439727304683e-10,
+    "direct_refit_is_same_data_same_engine_not_external_replication": true
+  }
+}

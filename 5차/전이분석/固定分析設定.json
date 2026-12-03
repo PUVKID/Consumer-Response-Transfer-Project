@@ -1,0 +1,29 @@
+{
+  "seed": 20261205,
+  "target": "WEPTcc, 0–8 completed effort-task pages, not purchase",
+  "features": [
+    "Age",
+    "Gender",
+    "Edu",
+    "condName"
+  ],
+  "excluded": [
+    "all target countries from training",
+    "SystemJust condition globally",
+    "missing IDs",
+    "missing condition",
+    "invalid target",
+    "political orientation",
+    "income",
+    "SES",
+    "all attitude/outcome columns",
+    "timers",
+    "ResponseId as feature",
+    "Country as feature"
+  ],
+  "weight": "training countries equal total weight; all training rows retained within country",
+  "models": "Mean; Ridge alpha10; RF100 max_depth10 min_leaf100; MLP32,16 alpha1 max_iter300 early_stopping20",
+  "evaluation": "all three country codes completely held out; full data and fixed condition-matched subsample; no tuning on these results",
+  "scope": "exploratory, already inspected outcome distributions; not preregistered or independent external study; Country provenance inconsistency remains",
+  "stop_rule": "one frozen run, no optimize-until-positive"
+}

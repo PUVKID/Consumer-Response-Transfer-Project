@@ -1,0 +1,8 @@
+{
+  "intervals_recomputed": 18,
+  "replicates_each": 2000,
+  "method": "same frozen random stream; independent scalar fsum and sorted linear-interpolation quantiles",
+  "frozen_models_only": true,
+  "training_uncertainty_or_multiplicity_accounted": false,
+  "external_researcher_review": false
+}

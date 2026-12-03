@@ -1,0 +1,59 @@
+{
+  "round": 9,
+  "checked_at": "2026-12-03T21:33:55.273835",
+  "purpose": "실제 광고와 직접 연결되는 한중일 국내시장 공개자료 적합성 점검",
+  "candidates": [
+    {
+      "candidate": "AdPsyche",
+      "source": "https://github.com/CyberAgentAILab/AdPsyche/blob/main/README.md",
+      "publisher_paper": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P10-13.pdf",
+      "advertising_measure": "일본어 광고 쌍별 선호와 주석자 성격 척도",
+      "license_evidence": "공식 README에 CC BY-NC-SA 4.0 명시",
+      "readme_git_blob": "7dd88bbbdad6af3ff77412adb13b014ad71b4c21",
+      "eligible_for_three_market_study": false,
+      "reason": "한국·중국 표본이 제공된다는 근거가 없다. 일본어 광고라는 사실을 거주국 증거로 바꾸지 않는다.",
+      "raw_data_acquired": false
+    },
+    {
+      "candidate": "Tracking Exposure to Ads Amid the COVID-19 Pandemic",
+      "source": "https://data.jmir.org/2021/1/e22446/",
+      "doi": "10.2196/22446",
+      "advertising_measure": "광고 도구의 국가·성별·부모 여부별 노출 추정 집계",
+      "reported_data_points": 4116,
+      "observed_countries": [
+        "Canada",
+        "United Kingdom",
+        "United States"
+      ],
+      "evidence_location": "Methods: Country, Gender, and Parental Status; Results",
+      "license_evidence": "논문 CC BY 4.0; 별도 저장소 데이터 라이선스는 확인하지 않음",
+      "eligible_for_three_market_study": false,
+      "reason": "한중일이 아닌 세 나라 집계. 4,116개 집계값은 소비자 4,116명의 원자료가 아니다.",
+      "raw_data_acquired": false
+    },
+    {
+      "candidate": "Explaining variations in the use of humor in advertising across countries: a meta-analysis",
+      "source": "https://www.tandfonline.com/doi/full/10.1080/02650487.2025.2593109",
+      "doi": "10.1080/02650487.2025.2593109",
+      "advertising_measure": "여러 선행 연구의 광고 유머 사용률 추정치",
+      "reported_papers": 22,
+      "reported_estimates": 50,
+      "three_country_names_present": true,
+      "license_evidence": "출판사 논문 CC BY. 원자료 공개 다운로드·AI 학습 허용은 별도 미확인",
+      "availability_evidence": "출판사 PDF 검색 색인에 저자 요청 방식으로 명시. 전문·보충자료 원파일 검증은 미완료",
+      "eligible_for_three_market_study": false,
+      "reason": "공개 다운로드 원자료가 확인되지 않았고 50개 추정치를 개별 광고나 소비자 수로 늘릴 수 없다.",
+      "download_attempt": {
+        "url": "https://research-api.cbs.dk/ws/portalfiles/portal/121138418/Explaining_variations_in_the_use_of_humor_in_advertising_across_countries_a_meta-analysis.pdf",
+        "result": "HTTP 403; 파일 저장·우회 없음"
+      },
+      "raw_data_acquired": false
+    }
+  ],
+  "new_eligible_datasets": 0,
+  "new_model_fits": 0,
+  "emails_sent": false,
+  "github_uploaded": false,
+  "automation_created": false,
+  "conclusion": "이 세 후보에서 현재 요건을 만족하는 새 학습 자료를 확보하지 못했다. 공개자료 전체의 부재를 증명한 것은 아니다."
+}

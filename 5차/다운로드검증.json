@@ -1,0 +1,12 @@
+{
+  "url": "https://zenodo.org/api/records/10345806/files/data63.xlsx/content",
+  "record": "https://zenodo.org/records/10345806",
+  "doi": "10.5281/zenodo.10345806",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "bytes": 9447198,
+  "md5": "b9e8addaa484faaa56ab7cb3235fa624",
+  "sha256": "1d0bb713cb2eb05d75a7b05070fe12f6a7552a4b650a9570c861f062b81543c8",
+  "published_md5_match": true
+}

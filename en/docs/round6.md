@@ -1,0 +1,169 @@
+# Round 6 · Small-sample calibration and held-out evaluation
+
+[한국어](../../6차/docs/차수설명.md)
+
+<a id="reading-level-1"></a>
+
+## LEVEL 1 - Beginner
+
+[Project](levels/level1.md) · [Previous: 5](round5.md#reading-level-1) · [Next: 7](round7.md#reading-level-1)
+
+| Question | Observed outcome |
+|---|---|
+| We examined whether small location-specific samples improve predictions through mean-offset calibration. | Twelve offsets and 24 evaluation rows were compared. All 12 conditional difference intervals include zero. |
+
+**Meaning.** This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5.
+
+<a id="reading-level-2"></a>
+
+## LEVEL 2 - Explorer
+
+[Project](levels/level2.md) · [Previous: 5](round5.md#reading-level-2) · [Next: 7](round7.md#reading-level-2)
+
+| Component | What is counted / used |
+|---|---|
+| Data | Each location contributes 582 rows split into 116 calibration and 466 evaluation rows: 348 calibration and 1,398 evaluation rows overall. |
+| Inputs and processing | Location-specific mean-error offsets are added to four fixed round-5 models; no new global models are fitted. |
+| Output | Twelve offsets and 24 evaluation rows were compared. All 12 conditional difference intervals include zero. |
+
+**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
+
+<a id="reading-level-3"></a>
+
+## LEVEL 3 - Practitioner
+
+[Project](levels/level3.md) · [Previous: 5](round5.md#reading-level-3) · [Next: 7](round7.md#reading-level-3)
+
+| Implementation | Details |
+|---|---|
+| Configuration | Calibration and evaluation rows are disjoint. Intervals are conditional on saved predictions. |
+| Input contract | Location-specific mean-error offsets are added to four fixed round-5 models; no new global models are fitted. |
+
+| Module | Functions / source lines | Copy status |
+|---|---|---|
+| [calibrate.py](../../6차/calibrate.py) | `save` L10–11, `main` L12–50 | Public portability adaptation |
+| [verify_calibration.py](../../6차/verify_calibration.py) | `main` L4–27 | Byte-identical |
+
+**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
+
+### Exact source settings
+
+| Module | Line | Constructor / seed |
+|---|---|---|
+| calibrate.py | L9 | SEED=20261206 |
+
+<details>
+<summary>Complete fixed-design fields</summary>
+
+| File | Field | Exact value |
+|---|---|---|
+| 결과/固定設定.json | seed | 20261206 |
+| 결과/固定設定.json | base_models | "unchanged 5차 models; no model retraining or selection" |
+| 결과/固定設定.json | base_training_rows | 51022 |
+| 결과/固定設定.json | base_training_countries | 60 |
+| 결과/固定設定.json | sample | "5차 existing condition-matched subset, 582 rows per country" |
+| 결과/固定設定.json | split | "within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation" |
+| 결과/固定設定.json | adaptation | "one offset per model and country = calibration mean(observed - frozen_prediction); no clipping" |
+| 결과/固定設定.json | bootstrap.draws | 2000 |
+| 결과/固定設定.json | bootstrap.strata | "country × condition; calibration and test independently resampled" |
+| 결과/固定設定.json | bootstrap.includes | "calibration offset and test-sample uncertainty" |
+| 결과/固定設定.json | bootstrap.excludes | "global model refitting, new split or new country draws" |
+| 결과/固定設定.json | scope | "exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim" |
+| 결과/固定設定.json | stop_rule | "one fixed split and 12 mean offsets; no optimize-until-positive loop" |
+
+</details>
+
+<a id="reading-level-4"></a>
+
+## LEVEL 4 - Advanced
+
+[Project](levels/level4.md) · [Previous: 5](round5.md#reading-level-4) · [Next: 7](round7.md#reading-level-4)
+
+| Aspect | This round |
+|---|---|
+| Change | This adds calibration to round-5 transfer predictions by assigning separate roles to the existing sample. |
+| Evidence | Twelve offsets and 24 evaluation rows were compared. All 12 conditional difference intervals include zero. |
+| Failure / limit | This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5. |
+
+
+<a id="reading-level-5"></a>
+
+## LEVEL 5 - Expert
+
+[Project](levels/level5.md) · [Previous: 5](round5.md#reading-level-5) · [Next: 7](round7.md#reading-level-5)
+
+| Technical decision | Evidence / boundary |
+|---|---|
+| Data unit | Each location contributes 582 rows split into 116 calibration and 466 evaluation rows: 348 calibration and 1,398 evaluation rows overall. |
+| Exact settings | Calibration and evaluation rows are disjoint. Intervals are conditional on saved predictions. |
+| Inference | This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5. |
+
+### Original aggregate artifacts
+
+| Artifact | Bytes | SHA-256 |
+|---|---|---|
+| [결과/固定設定.json](../../6차/결과/固定設定.json) | 1010 | `ffb4bef3f1f5d3c51eb76e3e36cc08336372bb2859d7d9b1ae830f4d2073f601` |
+| [결과/差分不確実性.json](../../6차/결과/差分不確実性.json) | 4811 | `631a10ee0fbc57faae61ca8d42c37cbfae220d00555d5c1b0da9e53e2fd1075d` |
+| [결과/補正値.json](../../6차/결과/補正値.json) | 2090 | `d14b80dffefeb7680590d4697e336c72f10adaad600baf3ab1426f8a7f7a59f7` |
+| [결과/評価.json](../../6차/결과/評価.json) | 6998 | `e4b3cb48b42d9a4f6f15ff3225de223319188f39ebfc5a11a4861f6b7bc5481b` |
+| [결과/재계산검증.json](../../6차/결과/재계산검증.json) | 653 | `de5f1b28d6e8e9b21c1457a9a40f84a72448b9be02a286751dcb677809d148a7` |
+
+Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
+
+### Exact source settings
+
+| Module | Line | Constructor / seed |
+|---|---|---|
+| calibrate.py | L9 | SEED=20261206 |
+
+<details>
+<summary>Complete fixed-design fields</summary>
+
+| File | Field | Exact value |
+|---|---|---|
+| 결과/固定設定.json | seed | 20261206 |
+| 결과/固定設定.json | base_models | "unchanged 5차 models; no model retraining or selection" |
+| 결과/固定設定.json | base_training_rows | 51022 |
+| 결과/固定設定.json | base_training_countries | 60 |
+| 결과/固定設定.json | sample | "5차 existing condition-matched subset, 582 rows per country" |
+| 결과/固定設定.json | split | "within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation" |
+| 결과/固定設定.json | adaptation | "one offset per model and country = calibration mean(observed - frozen_prediction); no clipping" |
+| 결과/固定設定.json | bootstrap.draws | 2000 |
+| 결과/固定設定.json | bootstrap.strata | "country × condition; calibration and test independently resampled" |
+| 결과/固定設定.json | bootstrap.includes | "calibration offset and test-sample uncertainty" |
+| 결과/固定設定.json | bootstrap.excludes | "global model refitting, new split or new country draws" |
+| 결과/固定設定.json | scope | "exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim" |
+| 결과/固定設定.json | stop_rule | "one fixed split and 12 mean offsets; no optimize-until-positive loop" |
+
+</details>
+
+### Recorded evaluation metrics
+
+**Lower MAE/RMSE/Brier is better.** Rows are protocol- and denominator-specific; rounded values below retain original full precision in the linked JSON. Especially in round 8, conditional_users and conditional_stress are different estimands.
+
+| Model | Location / dataset | Sample | Protocol / variant | n | MAE | RMSE | Brier |
+|---|---|---|---|---|---|---|---|
+| Mean | 한국 | held-out test | frozen | 466 | 3.34940286 | 3.45492905 | — |
+| Mean | 한국 | held-out test | mean_offset | 466 | 2.91327512 | 3.41286259 | — |
+| Ridge | 한국 | held-out test | frozen | 466 | 3.08712839 | 3.29196592 | — |
+| Ridge | 한국 | held-out test | mean_offset | 466 | 2.75325849 | 3.31774555 | — |
+| RandomForest | 한국 | held-out test | frozen | 466 | 3.11724178 | 3.3231189 | — |
+| RandomForest | 한국 | held-out test | mean_offset | 466 | 2.79255877 | 3.34573988 | — |
+| MLP | 한국 | held-out test | frozen | 466 | 3.090346 | 3.29637455 | — |
+| MLP | 한국 | held-out test | mean_offset | 466 | 2.77117477 | 3.32581826 | — |
+| Mean | 중국 | held-out test | frozen | 466 | 3.09874068 | 3.23262048 | — |
+| Mean | 중국 | held-out test | mean_offset | 466 | 2.81200977 | 3.13107315 | — |
+| Ridge | 중국 | held-out test | frozen | 466 | 3.0984528 | 3.27187326 | — |
+| Ridge | 중국 | held-out test | mean_offset | 466 | 2.75476484 | 3.10418591 | — |
+| RandomForest | 중국 | held-out test | frozen | 466 | 3.10356349 | 3.29315489 | — |
+| RandomForest | 중국 | held-out test | mean_offset | 466 | 2.77480103 | 3.13527681 | — |
+| MLP | 중국 | held-out test | frozen | 466 | 3.08187736 | 3.26016279 | — |
+| MLP | 중국 | held-out test | mean_offset | 466 | 2.76249243 | 3.11376674 | — |
+| Mean | 일본 | held-out test | frozen | 466 | 3.38586943 | 3.49904314 | — |
+| Mean | 일본 | held-out test | mean_offset | 466 | 3.36813675 | 3.48976904 | — |
+| Ridge | 일본 | held-out test | frozen | 466 | 3.25809284 | 3.45939461 | — |
+| Ridge | 일본 | held-out test | mean_offset | 466 | 3.29192026 | 3.46716476 | — |
+| RandomForest | 일본 | held-out test | frozen | 466 | 3.27214918 | 3.47507679 | — |
+| RandomForest | 일본 | held-out test | mean_offset | 466 | 3.31896152 | 3.48579707 | — |
+| MLP | 일본 | held-out test | frozen | 466 | 3.25664427 | 3.46781688 | — |
+| MLP | 일본 | held-out test | mean_offset | 466 | 3.30877691 | 3.47667426 | — |

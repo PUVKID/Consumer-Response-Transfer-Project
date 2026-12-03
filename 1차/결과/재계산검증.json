@@ -1,0 +1,193 @@
+{
+  "checks": [
+    {
+      "dataset": 1,
+      "model": "平均基準線",
+      "n": 281,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 1,
+      "model": "Ridge",
+      "n": 281,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 1,
+      "model": "RandomForest",
+      "n": 281,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 1,
+      "model": "MLP",
+      "n": 281,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 2,
+      "model": "平均基準線",
+      "n": 305,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 2,
+      "model": "Ridge",
+      "n": 305,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 2,
+      "model": "RandomForest",
+      "n": 305,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 2,
+      "model": "MLP",
+      "n": 305,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 3,
+      "model": "平均基準線",
+      "n": 253,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 3,
+      "model": "Ridge",
+      "n": 253,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 3,
+      "model": "RandomForest",
+      "n": 253,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "dataset": 3,
+      "model": "MLP",
+      "n": 253,
+      "metrics_recomputed": true,
+      "sha256_match": true,
+      "model_load": true,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "source_sha256": "a228d8a3d650a7129ea137ea068ffeb8189c63d3a602feecb68a855769307b30",
+  "versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.5",
+    "pandas": "3.0.1",
+    "sklearn": "1.9.1"
+  },
+  "independent_reviewer": false,
+  "method": "Separate saved-prediction arithmetic recalculation; not external scientific review"
+}

@@ -1,0 +1,80 @@
+# Round 10 · Published advertising gender-role aggregates
+
+[한국어](../../10차/docs/차수설명.md)
+
+<a id="reading-level-1"></a>
+
+## LEVEL 1 - Beginner
+
+[Project](levels/level1.md) · [Previous: 9](round9.md#reading-level-1) · [Next: 11](round11.md#reading-level-1)
+
+| Question | Observed outcome |
+|---|---|
+| We transcribed and recalculated published Korea–China–Japan TV-advertising aggregates. | No models were fitted. Outputs are verified aggregates and arithmetic checks. |
+
+**Meaning.** Rights to raw videos or individual coding records were not obtained; they are neither redistributed nor described as respondent-level training data.
+
+<a id="reading-level-2"></a>
+
+## LEVEL 2 - Explorer
+
+[Project](levels/level2.md) · [Previous: 9](round9.md#reading-level-2) · [Next: 11](round11.md#reading-level-2)
+
+| Component | What is counted / used |
+|---|---|
+| Data | The 2014 aggregates contain 36 rows and 72 original integers. Ad totals are K127/C137/J150; ads with protagonists are K104/C70/J117. |
+| Inputs and processing | The public aggregate CSV and verification script check original integers, denominators and transcription consistency. |
+| Output | No models were fitted. Outputs are verified aggregates and arithmetic checks. |
+
+**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
+
+<a id="reading-level-3"></a>
+
+## LEVEL 3 - Practitioner
+
+[Project](levels/level3.md) · [Previous: 9](round9.md#reading-level-3) · [Next: 11](round11.md#reading-level-3)
+
+| Implementation | Details |
+|---|---|
+| Configuration | The same ads recur across indicators; 36 aggregate rows do not represent 36 independent advertisements. |
+| Input contract | The public aggregate CSV and verification script check original integers, denominators and transcription consistency. |
+
+| Module | Functions / source lines | Copy status |
+|---|---|---|
+| [verify_aggregates.py](../../10차/verify_aggregates.py) | Top-level program; do not import for inspection. | Public portability adaptation |
+
+**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
+
+<a id="reading-level-4"></a>
+
+## LEVEL 4 - Advanced
+
+[Project](levels/level4.md) · [Previous: 9](round9.md#reading-level-4) · [Next: 11](round11.md#reading-level-4)
+
+| Aspect | This round |
+|---|---|
+| Change | After the round-9 suitability review, only accessible published aggregates are audited here. |
+| Evidence | No models were fitted. Outputs are verified aggregates and arithmetic checks. |
+| Failure / limit | Rights to raw videos or individual coding records were not obtained; they are neither redistributed nor described as respondent-level training data. |
+
+
+<a id="reading-level-5"></a>
+
+## LEVEL 5 - Expert
+
+[Project](levels/level5.md) · [Previous: 9](round9.md#reading-level-5) · [Next: 11](round11.md#reading-level-5)
+
+| Technical decision | Evidence / boundary |
+|---|---|
+| Data unit | The 2014 aggregates contain 36 rows and 72 original integers. Ad totals are K127/C137/J150; ads with protagonists are K104/C70/J117. |
+| Exact settings | The same ads recur across indicators; 36 aggregate rows do not represent 36 independent advertisements. |
+| Inference | Rights to raw videos or individual coding records were not obtained; they are neither redistributed nor described as respondent-level training data. |
+
+### Original aggregate artifacts
+
+| Artifact | Bytes | SHA-256 |
+|---|---|---|
+| [집계추출_재계산검증.json](../../10차/집계추출_재계산검증.json) | 1051 | `8e13df857b3bbf64b464670aad4406491941291b4eab16e70b26e490d7ab78b8` |
+| [한중일_광고성역할_공개집계.csv](../../10차/한중일_광고성역할_공개집계.csv) | 5596 | `0f7d51940c2a270e4179e0f6657463fbd26a6428575f4fe05877999edb0c9912` |
+
+Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.

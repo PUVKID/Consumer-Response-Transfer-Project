@@ -1,0 +1,2330 @@
+ion=group[group.Share.isin([0,1])] if protocol=='conditional_users' else group
++     key='conditional_users' if protocol=='conditional_stress' else protocol
++     y=evaluation.observed_willing.to_numpy();p=evaluation['p_'+key].to_numpy();assert ((p>=0)&(p<=1)).all()
++     all_results.append({'architecture':name,'country':label,'country_code':country,'protocol':protocol,'sample':'balanced' if balanced else 'full','n':len(evaluation),**metrics(y,p)})
++  save('評価.json',all_results)
++ save('進行.json',{'state':'complete','completed_fits':fits,'saved_models':16,'prediction_files':4,'evaluation_rows':len(all_results),'seconds':time.time()-started,'scope':'country-coded exploratory prediction, no observed sharing behavior or market representativeness claim'})
++if __name__=='__main__':main()
+diff --git "a/8\354\260\250/verify_sharing.py" "b/8\354\260\250/verify_sharing.py"
+new file mode 100644
+index 0000000..14213bc
+--- /dev/null
++++ "b/8\354\260\250/verify_sharing.py"
+@@ -0,0 +1,50 @@
++from pathlib import Path
++import csv,json,math,hashlib,collections,sys
++# Install dependencies from the public requirements or R package notes.
++import numpy as np
++ROOT=Path(__file__).resolve().parent;OUT=ROOT/'결과'
++def main():
++ source=list(csv.DictReader((ROOT.parent/'7차/공식정제본_선택필드.csv').open(encoding='utf-8')))
++ metrics=json.loads((OUT/'評価.json').read_text('utf-8'));split=json.loads((OUT/'資料分割.json').read_text('utf-8'));countries={'southkorea','china','japan'}
++ train=[];test=[]
++ for i,row in enumerate(source):
++  valid=row['Share'] not in ('','NA') and float(row['Share']) in [0,1,2] and row['ResponseId'] not in ('','NA') and row['condName'] not in ('','NA','SystemJust')
++  if valid:(test if row['country'] in countries else train).append(i)
++ assert len(train)==split['training_rows']==50868 and len(test)==2722
++ assert len({source[i]['country'] for i in train})==60 and not set(train)&set(test)
++ intervals=[];verified=0;hashes=0
++ for name in ['Mean','Logistic','RandomForest','MLP']:
++  rows=list(csv.DictReader((OUT/(name+'_predictions.csv')).open(encoding='utf-8')));assert {int(r['source_row']) for r in rows}==set(test)
++  for row in rows:
++   original=source[int(row['source_row'])];assert original['country']==row['country'] and float(original['Share'])==float(row['Share'])
++   assert int(float(row['observed_willing']))==int(float(original['Share'])==1)
++   assert abs(sum(float(row[f'p_joint_category{i}']) for i in [0,1,2])-1)<1e-12
++   assert abs(float(row['p_hurdle'])-float(row['p_user_gate'])*float(row['p_conditional_users']))<1e-12
++  for saved in [m for m in metrics if m['architecture']==name]:
++   chosen=[r for r in rows if r['country']==saved['country_code'] and (saved['sample']=='full' or r['balanced_subset']=='True') and (saved['protocol']!='conditional_users' or float(r['Share']) in [0,1])]
++   key='conditional_users' if saved['protocol']=='conditional_stress' else saved['protocol'];n=len(chosen);assert n==saved['n']
++   y=[int(float(r['Share'])==1) for r in chosen];p=[float(r['p_'+key]) for r in chosen]
++   assert all(0<=v<=1 and math.isfinite(v) for v in p)
++   clipped=[max(1e-15,min(1-1e-15,a)) for a in p]
++   logloss=-sum(b*math.log(a)+(1-b)*math.log(1-a) for a,b in zip(clipped,y))/n
++   stats={'brier':sum((a-b)**2 for a,b in zip(p,y))/n,'log_loss':logloss,'mean_bias':sum(a-b for a,b in zip(p,y))/n,'observed_rate':sum(y)/n,'predicted_rate':sum(p)/n}
++   for k,v in stats.items():assert abs(v-saved[k])<1e-11,(saved,k,v)
++   verified+=1
++  for receipt in json.loads((OUT/(name+'_fit_receipts.json')).read_text('utf-8')):
++   path=OUT/f"{name}_{receipt['task']}.joblib";assert hashlib.sha256(path.read_bytes()).hexdigest()==receipt['sha256'];hashes+=1
++  # Paired Brier differences for valid protocols only; same evaluation rows.
++  for sample in ['full','balanced']:
++   for country in sorted(countries):
++    chosen=[r for r in rows if r['country']==country and (sample=='full' or r['balanced_subset']=='True')]
++    # The original condition is retained in the source and used for bootstrap strata.
++    groups=collections.defaultdict(list)
++    for r in chosen:groups[source[int(r['source_row'])]['condName']].append(r)
++    sums=np.zeros((2000,2));point=np.zeros(2);rng=np.random.default_rng(20261209)
++    for condition in sorted(groups):
++     group=groups[condition];y=np.array([float(r['observed_willing']) for r in group]);base=(np.array([float(r['p_all_binary']) for r in group])-y)**2
++     diff=np.column_stack([base-(np.array([float(r['p_'+protocol]) for r in group])-y)**2 for protocol in ['joint_three_class','hurdle']])
++     indices=rng.integers(0,len(group),size=(2000,len(group)));sums+=diff[indices].sum(axis=1);point+=diff.sum(axis=0)
++    for k,protocol in enumerate(['joint_three_class','hurdle']):intervals.append({'architecture':name,'country_code':country,'sample':sample,'protocol':protocol,'delta_brier_all_binary_minus_protocol':float(point[k]/len(chosen)),'conditional_bootstrap_95_interval':np.quantile(sums[:,k]/len(chosen),[.025,.975]).tolist(),'n':len(chosen),'scope':'condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference'})
++ result={'state':'verified','metric_rows':verified,'models_hash_verified':hashes,'training_rows_reconstructed':len(train),'training_countries':60,'target_country_training_rows':0,'test_rows_source_matched':len(test),'all_probability_sums_and_hurdle_products_verified':True,'arithmetic':'stdlib csv/math Brier/logloss/mean bias/rates within 1e-11','independent_external_reviewer':False,'source_versions_pooled':False}
++ (OUT/'재계산검증.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),'utf-8');(OUT/'有効手法_差分不確実性.json').write_text(json.dumps(intervals,ensure_ascii=False,indent=2),'utf-8');print(json.dumps(result,ensure_ascii=False))
++if __name__=='__main__':main()
+diff --git "a/8\354\260\250/\352\262\260\352\263\274/Logistic_fit_receipts.json" "b/8\354\260\250/\352\262\260\352\263\274/Logistic_fit_receipts.json"
+new file mode 100644
+index 0000000..71e61dd
+--- /dev/null
++++ "b/8\354\260\250/\352\262\260\352\263\274/Logistic_fit_receipts.json"
+@@ -0,0 +1,26 @@
++[
++  {
++    "task": "all_binary",
++    "training_rows": 50868,
++    "sha256": "5b687fc18a6447e2952ecebf48d1c2ff38e0cd66ecda5dcabacc33066a604cac",
++    "warnings": []
++  },
++  {
++    "task": "joint_three_class",
++    "training_rows": 50868,
++    "sha256": "072f9608926c900024ef810fd5db6935819924e5aff530fbc9ae209dbb8bed02",
++    "warnings": []
++  },
++  {
++    "task": "user_gate",
++    "training_rows": 50868,
++    "sha256": "285019ad95e630ad1a531bcb457356faeb811990fad7751f7d5ea05dc6b2270a",
++    "warnings": []
++  },
++  {
++    "task": "conditional_users",
++    "training_rows": 37885,
++    "sha256": "bbb480f3e78ab49c1cb21a731c29a9e08381c4f86c0f481dd4fb170dd26565ff",
++    "warnings": []
++  }
++]
+\ No newline at end of file
+diff --git "a/8\354\260\250/\352\262\260\352\263\274/MLP_fit_receipts.json" "b/8\354\260\250/\352\262\260\352\263\274/MLP_fit_receipts.json"
+new file mode 100644
+index 0000000..d8009ac
+--- /dev/null
++++ "b/8\354\260\250/\352\262\260\352\263\274/MLP_fit_receipts.json"
+@@ -0,0 +1,26 @@
++[
++  {
++    "task": "all_binary",
++    "training_rows": 50868,
++    "sha256": "1329b5f3b3b99a5098acee81a5d2615da534c868b494cc8bda812da18c344e99",
++    "warnings": []
++  },
++  {
++    "task": "joint_three_class",
++    "training_rows": 50868,
++    "sha256": "8fa1531f7a60156bda0439d9e3dfde43f22a317062e6836ee35bbdf5920f776a",
++    "warnings": []
++  },
++  {
++    "task": "user_gate",
++    "training_rows": 50868,
++    "sha256": "3af909375c1c152d22b136ddbd5eb7f5356eee2cb10cd2d1c1d859f1bc398d88",
++    "warnings": []
++  },
++  {
++    "task": "conditional_users",
++    "training_rows": 37885,
++    "sha256": "269159e7cbb67addd44051d34a1b6a45971150ddd3be62fa467818f6ff58f772",
++    "warnings": []
++  }
++]
+\ No newline at end of file
+diff --git "a/8\354\260\250/\352\262\260\352\263\274/Mean_fit_receipts.json" "b/8\354\260\250/\352\262\260\352\263\274/Mean_fit_receipts.json"
+new file mode 100644
+index 0000000..248d5cd
+--- /dev/null
++++ "b/8\354\260\250/\352\262\260\352\263\274/Mean_fit_receipts.json"
+@@ -0,0 +1,26 @@
++[
++  {
++    "task": "all_binary",
++    "training_rows": 50868,
++    "sha256": "8acb38da9b1a83f7079639dcc484419d416f1eb366e02a2557aec1a1a5a06da2",
++    "warnings": []
++  },
++  {
++    "task": "joint_three_class",
++    "training_rows": 50868,
++    "sha256": "018236165a0365f5484d33948c8258e1df70129db3e421c2ffe2f4ddd066abfd",
++    "warnings": []
++  },
++  {
++    "task": "user_gate",
++    "training_rows": 50868,
++    "sha256": "e09d4b94ae04f129ff5b909b32e20c80a1562265a95742a93672bba133101461",
++    "warnings": []
++  },
++  {
++    "task": "conditional_users",
++    "training_rows": 37885,
++    "sha256": "43102fbce18d5c123711945296ab87a046746b96b6793059a3287eb194427170",
++    "warnings": []
++  }
++]
+\ No newline at end of file
+diff --git "a/8\354\260\250/\352\262\260\352\263\274/RandomForest_fit_receipts.json" "b/8\354\260\250/\352\262\260\352\263\274/RandomForest_fit_receipts.json"
+new file mode 100644
+index 0000000..53017fb
+--- /dev/null
++++ "b/8\354\260\250/\352\262\260\352\263\274/RandomForest_fit_receipts.json"
+@@ -0,0 +1,26 @@
++[
++  {
++    "task": "all_binary",
++    "training_rows": 50868,
++    "sha256": "e4cf06dd96b732f59eda1f9b57d160199080723aa51fec23af9d4179a2abe2f0",
++    "warnings": []
++  },
++  {
++    "task": "joint_three_class",
++    "training_rows": 50868,
++    "sha256": "7d6724f1109bcc758303af7585485d2ecfef91a82d264ffd72a0c846cdc0acc3",
++    "warnings": []
++  },
++  {
++    "task": "user_gate",
++    "training_rows": 50868,
++    "sha256": "cb2dfb30637acc9ae1becb83cd9c0b35d47a050110c19253ab8230bc2770cabd",
++    "warnings": []
++  },
++  {
++    "task": "conditional_users",
++    "training_rows": 37885,
++    "sha256": "bf6092cba8a30b1722f63dd9d45002ed73980be344e363c16494f6039c819708",
++    "warnings": []
++  }
++]
+\ No newline at end of file
+diff --git "a/8\354\260\250/\352\262\260\352\263\274/\345\233\272\345\256\232\350\250\255\345\256\232.json" "b/8\354\260\250/\352\262\260\352\263\274/\345\233\272\345\256\232\350\250\255\345\256\232.json"
+new file mode 100644
+index 0000000..90af60a
+--- /dev/null
++++ "b/8\354\260\250/\352\262\260\352\263\274/\345\233\272\345\256\232\350\250\255\345\256\232.json"
+@@ -0,0 +1,28 @@
++{
++  "seed": 20261208,
++  "source_sha256": "f8eb817eae4f7539b511fea6c59014387c0ad2861bd280aef8072b1300006b8c",
++  "raw_codes": {
++    "0": "unwilling",
++    "1": "willing",
++    "2": "does not use social media"
++  },
++  "primary_event": "Share == 1 among all respondents with known 0/1/2 category; 0 and 2 are distinct raw categories",
++  "protocols": {
++    "all_binary": "P(willing) trained on known categories; nonuser is not relabeled refusal",
++    "joint_three_class": "P(willing) from 3-category model",
++    "hurdle": "P(user) × P(willing | user)",
++    "conditional_stress": "P(willing | user) intentionally applied to all for a labeled misuse stress test, not primary comparison",
++    "conditional_users": "correct users-only evaluation, different estimand/denominator"
++  },
++  "features": [
++    "Age",
++    "Gender",
++    "Education.2",
++    "condName"
++  ],
++  "excluded": "target countries in all fits; SystemJust globally; missing IDs/condition/Share; political orientation, income, SES, language, IDs, country, teams, timers, beliefs, task outcomes",
++  "weight": "same base weights for all tasks: each foreign country equal total weight on all known categories; users subset retains relative base weights",
++  "settings": "Mean prior; Logistic C1 max_iter1000; RF100 depth10 leaf100; MLP32,16 alpha1 lr.001 max_iter300 early_stopping20; seed fixed",
++  "scope": "exploratory follow-up after previous results, no preregistration or fresh blinded data; same source participants, not new people",
++  "stop_rule": "exactly 16 fitted models, fixed settings; no search on target results"
++}
+\ No newline at end of file
+diff --git "a/8\354\260\250/\352\262\260\352\263\274/\346\234\211\345\212\271\346\211\213\346\263\225_\345\267\256\345\210\206\344\270\215\347\242\272\345\256\237\346\200\247.json" "b/8\354\260\250/\352\262\260\352\263\274/\346\234\211\345\212\271\346\211\213\346\263\225_\345\267\256\345\210\206\344\270\215\347\242\272\345\256\237\346\200\247.json"
+new file mode 100644
+index 0000000..9b85949
+--- /dev/null
++++ "b/8\354\260\250/\352\262\260\352\263\274/\346\234\211\345\212\271\346\211\213\346\263\225_\345\267\256\345\210\206\344\270\215\347\242\272\345\256\237\346\200\247.json"
+@@ -0,0 +1,626 @@
++[
++  {
++    "architecture": "Mean",
++    "country_code": "china",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -3.8719027983802334e-14,
++    "conditional_bootstrap_95_interval": [
++      -4.177561074847347e-14,
++      -3.552713678800501e-14
++    ],
++    "n": 814,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "china",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -8.138906556626531e-14,
++    "conditional_bootstrap_95_interval": [
++      -8.781539940343753e-14,
++      -7.467825157058038e-14
++    ],
++    "n": 814,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "japan",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": 3.235175681565373e-14,
++    "conditional_bootstrap_95_interval": [
++      3.0140088885197515e-14,
++      3.447836059493855e-14
++    ],
++    "n": 1328,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "japan",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 6.803420360546577e-14,
++    "conditional_bootstrap_95_interval": [
++      6.338426687796852e-14,
++      7.250529661267467e-14
++    ],
++    "n": 1328,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "southkorea",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -5.938257548523089e-15,
++    "conditional_bootstrap_95_interval": [
++      -1.0223144170287595e-14,
++      -1.458603353042016e-15
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "southkorea",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -1.246890521867699e-14,
++    "conditional_bootstrap_95_interval": [
++      -2.1477695101340103e-14,
++      -3.050624886801917e-15
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "china",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -4.0606885670072263e-14,
++    "conditional_bootstrap_95_interval": [
++      -4.430746957068707e-14,
++      -3.709620015383115e-14
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "china",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -8.535820517840581e-14,
++    "conditional_bootstrap_95_interval": [
++      -9.313852371343304e-14,
++      -7.797713983136029e-14
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "japan",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": 3.1651884178774616e-14,
++    "conditional_bootstrap_95_interval": [
++      2.834083542559295e-14,
++      3.496293293195628e-14
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "japan",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 6.656275147923123e-14,
++    "conditional_bootstrap_95_interval": [
++      5.960141384262791e-14,
++      7.352408911583454e-14
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "southkorea",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -5.938257548523089e-15,
++    "conditional_bootstrap_95_interval": [
++      -1.0223144170287595e-14,
++      -1.458603353042016e-15
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Mean",
++    "country_code": "southkorea",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -1.246890521867699e-14,
++    "conditional_bootstrap_95_interval": [
++      -2.1477695101340103e-14,
++      -3.050624886801917e-15
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "china",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -6.575642644833264e-06,
++    "conditional_bootstrap_95_interval": [
++      -0.00010332090660457363,
++      8.467885485420297e-05
++    ],
++    "n": 814,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "china",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -1.5540032467367388e-08,
++    "conditional_bootstrap_95_interval": [
++      -0.0001273263145750524,
++      0.00013631790289232482
++    ],
++    "n": 814,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "japan",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -2.94352704011781e-05,
++    "conditional_bootstrap_95_interval": [
++      -9.520626482617059e-05,
++      4.269521930807262e-05
++    ],
++    "n": 1328,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "japan",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.0001852463932668708,
++    "conditional_bootstrap_95_interval": [
++      8.478642025530611e-05,
++      0.0002904936257087089
++    ],
++    "n": 1328,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "southkorea",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -4.679278432467883e-05,
++    "conditional_bootstrap_95_interval": [
++      -0.000159380130025603,
++      5.568622025213876e-05
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "southkorea",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -0.00010107842852326814,
++    "conditional_bootstrap_95_interval": [
++      -0.00029770398567761106,
++      8.684307692200041e-05
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "china",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -1.71075565721349e-05,
++    "conditional_bootstrap_95_interval": [
++      -0.0001349458824049256,
++      9.709899579433361e-05
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "china",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 3.3934981815557854e-05,
++    "conditional_bootstrap_95_interval": [
++      -0.00012116504806847095,
++      0.00018410550233217114
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "japan",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -4.506406583824527e-05,
++    "conditional_bootstrap_95_interval": [
++      -0.0001222883968329306,
++      3.264176123516579e-05
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "japan",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.00018630587250787712,
++    "conditional_bootstrap_95_interval": [
++      6.336996426223223e-05,
++      0.0003113519947321332
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "southkorea",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -4.679278432467883e-05,
++    "conditional_bootstrap_95_interval": [
++      -0.000159380130025603,
++      5.568622025213876e-05
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "Logistic",
++    "country_code": "southkorea",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -0.00010107842852326814,
++    "conditional_bootstrap_95_interval": [
++      -0.00029770398567761106,
++      8.684307692200041e-05
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "china",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -0.00016351669608088477,
++    "conditional_bootstrap_95_interval": [
++      -0.000568040488879761,
++      0.0002316685852135838
++    ],
++    "n": 814,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "china",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.0003999664884201807,
++    "conditional_bootstrap_95_interval": [
++      -3.9354475062170384e-05,
++      0.0008466487586402738
++    ],
++    "n": 814,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "japan",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -4.456213181177514e-05,
++    "conditional_bootstrap_95_interval": [
++      -0.00045656981311889414,
++      0.00036789154655398986
++    ],
++    "n": 1328,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "japan",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.0004140668240983354,
++    "conditional_bootstrap_95_interval": [
++      -7.410099880303801e-05,
++      0.0008645159882447088
++    ],
++    "n": 1328,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "southkorea",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": 0.000330693449279256,
++    "conditional_bootstrap_95_interval": [
++      -0.00029133096981802056,
++      0.0009853743603115044
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "southkorea",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -0.0015977080531633476,
++    "conditional_bootstrap_95_interval": [
++      -0.002402900362330787,
++      -0.0007861353879019075
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "china",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -0.0002502933997358643,
++    "conditional_bootstrap_95_interval": [
++      -0.0007392040232299722,
++      0.00023408453181646675
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "china",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.0004210424018889215,
++    "conditional_bootstrap_95_interval": [
++      -8.12226468140305e-05,
++      0.0009605456577549791
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "japan",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -0.00011038231524295586,
++    "conditional_bootstrap_95_interval": [
++      -0.0007061974119630511,
++      0.0005079291464060099
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "japan",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.0003734616547972586,
++    "conditional_bootstrap_95_interval": [
++      -0.0003507810276673774,
++      0.0010562581885547597
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "southkorea",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": 0.000330693449279256,
++    "conditional_bootstrap_95_interval": [
++      -0.00029133096981802056,
++      0.0009853743603115044
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "RandomForest",
++    "country_code": "southkorea",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -0.0015977080531633476,
++    "conditional_bootstrap_95_interval": [
++      -0.002402900362330787,
++      -0.0007861353879019075
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "china",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -0.004164511072252725,
++    "conditional_bootstrap_95_interval": [
++      -0.005167344214918263,
++      -0.0032165970453352094
++    ],
++    "n": 814,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "china",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -0.008455393684606053,
++    "conditional_bootstrap_95_interval": [
++      -0.009556650236713137,
++      -0.00732354036415523
++    ],
++    "n": 814,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "japan",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": 0.0045588950790573565,
++    "conditional_bootstrap_95_interval": [
++      0.003945261095573702,
++      0.005151530063637067
++    ],
++    "n": 1328,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "japan",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.008303393068941374,
++    "conditional_bootstrap_95_interval": [
++      0.007321162771844994,
++      0.009305940291087417
++    ],
++    "n": 1328,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "southkorea",
++    "sample": "full",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -0.002023420237331674,
++    "conditional_bootstrap_95_interval": [
++      -0.0033817242880625886,
++      -0.0007356035284319178
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "southkorea",
++    "sample": "full",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.0015146837256586824,
++    "conditional_bootstrap_95_interval": [
++      -0.00024452555549115036,
++      0.003203582496991077
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "china",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -0.004717998374521615,
++    "conditional_bootstrap_95_interval": [
++      -0.005874729164286323,
++      -0.0035427289843324465
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "china",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": -0.008729789397314069,
++    "conditional_bootstrap_95_interval": [
++      -0.010132521429009824,
++      -0.007419984561426846
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "japan",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": 0.004187784195809371,
++    "conditional_bootstrap_95_interval": [
++      0.0032852857143123933,
++      0.005105928147998518
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "japan",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.007773996009224708,
++    "conditional_bootstrap_95_interval": [
++      0.006269041879661828,
++      0.009299518927180884
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "southkorea",
++    "sample": "balanced",
++    "protocol": "joint_three_class",
++    "delta_brier_all_binary_minus_protocol": -0.002023420237331674,
++    "conditional_bootstrap_95_interval": [
++      -0.0033817242880625886,
++      -0.0007356035284319178
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  },
++  {
++    "architecture": "MLP",
++    "country_code": "southkorea",
++    "sample": "balanced",
++    "protocol": "hurdle",
++    "delta_brier_all_binary_minus_protocol": 0.0015146837256586824,
++    "conditional_bootstrap_95_interval": [
++      -0.00024452555549115036,
++      0.003203582496991077
++    ],
++    "n": 580,
++    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
++  }
++]
+\ No newline at end of file
+diff --git "a/8\354\260\250/\352\262\260\352\263\274/\350\251\225\344\276\241.json" "b/8\354\260\250/\352\262\260\352\263\274/\350\251\225\344\276\241.json"
+new file mode 100644
+index 0000000..322636a
+--- /dev/null
++++ "b/8\354\260\250/\352\262\260\352\263\274/\350\251\225\344\276\241.json"
+@@ -0,0 +1,1562 @@
++[
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.25270361435669375,
++    "log_loss": 0.698593028380584,
++    "mean_bias": -0.05225292547925772,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.44257466072763885
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.2527036143566997,
++    "log_loss": 0.6985930283805958,
++    "mean_bias": -0.0522529254793142,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4425746607275824
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.25270361435670624,
++    "log_loss": 0.6985930283806089,
++    "mean_bias": -0.05225292547937647,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4425746607275202
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.256838165440913,
++    "log_loss": 0.7069846845466353,
++    "mean_bias": 0.08285480858320796,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.5776823947901045
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 366,
++    "brier": 0.21188718255775263,
++    "log_loss": 0.6163487006073236,
++    "mean_bias": -0.20647061067437641,
++    "observed_rate": 0.7841530054644809,
++    "predicted_rate": 0.5776823947901046
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.2860315239177885,
++    "log_loss": 0.7655442676167594,
++    "mean_bias": -0.34243762428464625,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.4425746607276387
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.28603152391782716,
++    "log_loss": 0.7655442676168378,
++    "mean_bias": -0.34243762428470265,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.44257466072758234
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.2860315239178699,
++    "log_loss": 0.7655442676169242,
++    "mean_bias": -0.3424376242847649,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.4425746607275203
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.21175368077161746,
++    "log_loss": 0.6160795170440749,
++    "mean_bias": -0.20732989022218049,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.5776823947901046
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 806,
++    "brier": 0.21054312723832902,
++    "log_loss": 0.6136386424833117,
++    "mean_bias": -0.21512157543322055,
++    "observed_rate": 0.792803970223325,
++    "predicted_rate": 0.5776823947901046
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.21377450686845384,
++    "log_loss": 0.6203897440156245,
++    "mean_bias": 0.2867011667517351,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4425746607276388
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.21377450686842148,
++    "log_loss": 0.6203897440155586,
++    "mean_bias": 0.2867011667516787,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.44257466072758234
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.2137745068683858,
++    "log_loss": 0.6203897440154864,
++    "mean_bias": 0.2867011667516165,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4425746607275202
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.3094996966577319,
++    "log_loss": 0.8131676730252976,
++    "mean_bias": 0.42180890081420097,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.5776823947901046
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 860,
++    "brier": 0.29632100571193803,
++    "log_loss": 0.7865950923097912,
++    "mean_bias": 0.33698472037149985,
++    "observed_rate": 0.24069767441860465,
++    "predicted_rate": 0.5776823947901046
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.25270361435669375,
++    "log_loss": 0.698593028380584,
++    "mean_bias": -0.05225292547925772,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.44257466072763885
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2527036143566997,
++    "log_loss": 0.6985930283805958,
++    "mean_bias": -0.0522529254793142,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4425746607275824
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.25270361435670624,
++    "log_loss": 0.6985930283806089,
++    "mean_bias": -0.05225292547937647,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4425746607275202
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.256838165440913,
++    "log_loss": 0.7069846845466353,
++    "mean_bias": 0.08285480858320796,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.5776823947901045
++  },
++  {
++    "architecture": "Mean",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 366,
++    "brier": 0.21188718255775263,
++    "log_loss": 0.6163487006073236,
++    "mean_bias": -0.20647061067437641,
++    "observed_rate": 0.7841530054644809,
++    "predicted_rate": 0.5776823947901046
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2879508915652465,
++    "log_loss": 0.7694000162742494,
++    "mean_bias": -0.35914947720339563,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.44257466072763885
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2879508915652871,
++    "log_loss": 0.7694000162743316,
++    "mean_bias": -0.3591494772034521,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.4425746607275824
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2879508915653318,
++    "log_loss": 0.769400016274422,
++    "mean_bias": -0.35914947720351437,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.4425746607275202
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.20915724725940052,
++    "log_loss": 0.6108442520727957,
++    "mean_bias": -0.22404174314093003,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.5776823947901045
++  },
++  {
++    "architecture": "Mean",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 574,
++    "brier": 0.2078552294685535,
++    "log_loss": 0.6082189554494349,
++    "mean_bias": -0.23242213482662022,
++    "observed_rate": 0.8101045296167247,
++    "predicted_rate": 0.5776823947901045
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.21448606097888098,
++    "log_loss": 0.6218191594846434,
++    "mean_bias": 0.2805056952103975,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.44257466072763885
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.21448606097884934,
++    "log_loss": 0.6218191594845789,
++    "mean_bias": 0.280505695210341,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.4425746607275824
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.21448606097881442,
++    "log_loss": 0.6218191594845083,
++    "mean_bias": 0.2805056952102788,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.4425746607275202
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.3085371385253618,
++    "log_loss": 0.8112268388581579,
++    "mean_bias": 0.4156134292728631,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.5776823947901045
++  },
++  {
++    "architecture": "Mean",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 372,
++    "brier": 0.2944581045715602,
++    "log_loss": 0.7828388701537887,
++    "mean_bias": 0.3249942227470938,
++    "observed_rate": 0.25268817204301075,
++    "predicted_rate": 0.5776823947901046
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.264312602395697,
++    "log_loss": 0.723519617034267,
++    "mean_bias": -0.06759053367937036,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.42723705252752614
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.26435939518002166,
++    "log_loss": 0.72362953826586,
++    "mean_bias": -0.06752116641297654,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4273064197939201
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.26441368082422023,
++    "log_loss": 0.7238204091506126,
++    "mean_bias": -0.06797711133194534,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4268504748749512
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.2633621876620469,
++    "log_loss": 0.7210288101856696,
++    "mean_bias": 0.06440202227378068,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.5592296084806772
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 366,
++    "brier": 0.22879251895304012,
++    "log_loss": 0.6501488261106868,
++    "mean_bias": -0.2269138830665932,
++    "observed_rate": 0.7841530054644809,
++    "predicted_rate": 0.5572391223978876
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.2576407451355114,
++    "log_loss": 0.7086639035604041,
++    "mean_bias": -0.29383387475300954,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.4911784102592754
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.2576473207781563,
++    "log_loss": 0.7086813949931045,
++    "mean_bias": -0.2940160584457683,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.4909962265665168
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.25764076067554387,
++    "log_loss": 0.7086627697012452,
++    "mean_bias": -0.29386081065711167,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.49115147435517337
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.199666766904947,
++    "log_loss": 0.5901634177969894,
++    "mean_bias": -0.1717522400918273,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.6132600449204577
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 806,
++    "brier": 0.19805657041008137,
++    "log_loss": 0.5868624417242582,
++    "mean_bias": -0.17940828558839234,
++    "observed_rate": 0.792803970223325,
++    "predicted_rate": 0.6133956846349328
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.2037092509732542,
++    "log_loss": 0.5978898331158092,
++    "mean_bias": 0.2644496816935186,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4203231756694223
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.2037386862436554,
++    "log_loss": 0.5979433226742119,
++    "mean_bias": 0.2644477131956817,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4203212071715854
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.20352400457998734,
++    "log_loss": 0.5974820593605834,
++    "mean_bias": 0.2641110810105881,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4199845749864917
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.29407303625419584,
++    "log_loss": 0.7833662190939034,
++    "mean_bias": 0.40091496005651867,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.5567884540324223
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 860,
++    "brier": 0.28881652698437205,
++    "log_loss": 0.7726255181801431,
++    "mean_bias": 0.3218365006505964,
++    "observed_rate": 0.24069767441860465,
++    "predicted_rate": 0.562534175069201
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.264312602395697,
++    "log_loss": 0.723519617034267,
++    "mean_bias": -0.06759053367937036,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.42723705252752614
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.26435939518002166,
++    "log_loss": 0.72362953826586,
++    "mean_bias": -0.06752116641297654,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4273064197939201
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.26441368082422023,
++    "log_loss": 0.7238204091506126,
++    "mean_bias": -0.06797711133194534,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4268504748749512
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2633621876620469,
++    "log_loss": 0.7210288101856696,
++    "mean_bias": 0.06440202227378068,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.5592296084806772
++  },
++  {
++    "architecture": "Logistic",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 366,
++    "brier": 0.22879251895304012,
++    "log_loss": 0.6501488261106868,
++    "mean_bias": -0.2269138830665932,
++    "observed_rate": 0.7841530054644809,
++    "predicted_rate": 0.5572391223978876
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.25885221289067467,
++    "log_loss": 0.711148963909234,
++    "mean_bias": -0.3111776767677917,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.4905464611632428
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.25886932044724686,
++    "log_loss": 0.7111889690690828,
++    "mean_bias": -0.3113610055682821,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.4903631323627524
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.25881827790885914,
++    "log_loss": 0.7110791674702598,
++    "mean_bias": -0.31121891858102624,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.49050521935000824
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.1966518651898824,
++    "log_loss": 0.5839722205402726,
++    "mean_bias": -0.18920604670297844,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.612518091228056
++  },
++  {
++    "architecture": "Logistic",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 574,
++    "brier": 0.195174612283421,
++    "log_loss": 0.5809601553310516,
++    "mean_bias": -0.19724615846988847,
++    "observed_rate": 0.8101045296167247,
++    "predicted_rate": 0.6128583711468363
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.20300029601582764,
++    "log_loss": 0.5967232994548662,
++    "mean_bias": 0.259002568638669,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.42107153415591037
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2030453600816659,
++    "log_loss": 0.5968047527879151,
++    "mean_bias": 0.25904880574392286,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.4211177712611643
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.20281399014331974,
++    "log_loss": 0.5963244274208312,
++    "mean_bias": 0.2586992251906024,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.42076819070784377
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2920919248840679,
++    "log_loss": 0.7792637769946209,
++    "mean_bias": 0.3955002297655979,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.5575691952828393
++  },
++  {
++    "architecture": "Logistic",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 372,
++    "brier": 0.2865342885246411,
++    "log_loss": 0.7679811304979357,
++    "mean_bias": 0.31184913704782374,
++    "observed_rate": 0.25268817204301075,
++    "predicted_rate": 0.5645373090908345
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.2648222986754491,
++    "log_loss": 0.7245970326509659,
++    "mean_bias": -0.061214186600978694,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4336133996059178
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.2644916052261699,
++    "log_loss": 0.7238217565937275,
++    "mean_bias": -0.06045080603886372,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.43437678016803283
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.26642000672861244,
++    "log_loss": 0.7280597243125987,
++    "mean_bias": -0.06201709797155768,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.43281048823533885
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.2655472051272968,
++    "log_loss": 0.7254328749443318,
++    "mean_bias": 0.06767552053511965,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.5625031067420162
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 366,
++    "brier": 0.2303151252014307,
++    "log_loss": 0.6529390374420657,
++    "mean_bias": -0.22334080398397385,
++    "observed_rate": 0.7841530054644809,
++    "predicted_rate": 0.5608122014805069
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.2572648495721745,
++    "log_loss": 0.7079205010054548,
++    "mean_bias": -0.2997259722388577,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.4852863127734273
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.2574283662682554,
++    "log_loss": 0.7082500368070345,
++    "mean_bias": -0.30023355558037673,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.4847787294319083
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.2568648830837543,
++    "log_loss": 0.707089736396233,
++    "mean_bias": -0.2992145774804946,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.48579770753179036
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.19804430071617468,
++    "log_loss": 0.5868384520746754,
++    "mean_bias": -0.1751300752628953,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.6098822097493898
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 806,
++    "brier": 0.1963536626156299,
++    "log_loss": 0.5833659564933006,
++    "mean_bias": -0.182870315797035,
++    "observed_rate": 0.792803970223325,
++    "predicted_rate": 0.6099336544262901
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.21598327583496024,
++    "log_loss": 0.6230301278160206,
++    "mean_bias": 0.2787772609475693,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.43465075492347294
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.21602783796677197,
++    "log_loss": 0.6232040937018394,
++    "mean_bias": 0.28013405310162026,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4360075470775239
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.2155692090108619,
++    "log_loss": 0.6222216613144584,
++    "mean_bias": 0.27874416201192015,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4346176559878237
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.304888748639716,
++    "log_loss": 0.8061537297598506,
++    "mean_bias": 0.4099214171588096,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.5657949111347133
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 860,
++    "brier": 0.3054863139489543,
++    "log_loss": 0.8074620811817037,
++    "mean_bias": 0.33576472982700967,
++    "observed_rate": 0.24069767441860465,
++    "predicted_rate": 0.5764624042456143
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2648222986754491,
++    "log_loss": 0.7245970326509659,
++    "mean_bias": -0.061214186600978694,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4336133996059178
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2644916052261699,
++    "log_loss": 0.7238217565937275,
++    "mean_bias": -0.06045080603886372,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.43437678016803283
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.26642000672861244,
++    "log_loss": 0.7280597243125987,
++    "mean_bias": -0.06201709797155768,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.43281048823533885
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2655472051272968,
++    "log_loss": 0.7254328749443318,
++    "mean_bias": 0.06767552053511965,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.5625031067420162
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 366,
++    "brier": 0.2303151252014307,
++    "log_loss": 0.6529390374420657,
++    "mean_bias": -0.22334080398397385,
++    "observed_rate": 0.7841530054644809,
++    "predicted_rate": 0.5608122014805069
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2591183222188417,
++    "log_loss": 0.7116796256210989,
++    "mean_bias": -0.31782030433949415,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.4839038335915403
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.25936861561857744,
++    "log_loss": 0.7121842491151448,
++    "mean_bias": -0.3183629861217681,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.4833611518092664
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2586972798169528,
++    "log_loss": 0.7107944598342034,
++    "mean_bias": -0.3170982412728369,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.4846258966581976
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.1951245035800439,
++    "log_loss": 0.5808928294785374,
++    "mean_bias": -0.19312916018947515,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.6085949777415595
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 574,
++    "brier": 0.1934817646961951,
++    "log_loss": 0.5775263417292704,
++    "mean_bias": -0.20132799640834853,
++    "observed_rate": 0.8101045296167247,
++    "predicted_rate": 0.6087765332083761
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.215674694938512,
++    "log_loss": 0.6223639801591654,
++    "mean_bias": 0.2728304622719506,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.434899427789192
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.21578507725375495,
++    "log_loss": 0.6226682286716425,
++    "mean_bias": 0.27397724677799556,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.436046212295237
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.21530123328371473,
++    "log_loss": 0.6216703954120102,
++    "mean_bias": 0.2729182379861511,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.4349872035033925
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.3037448929994109,
++    "log_loss": 0.8038920646352843,
++    "mean_bias": 0.4046481634228754,
++    "observed_rate": 0.16206896551724137,
++    "predicted_rate": 0.5667171289401167
++  },
++  {
++    "architecture": "RandomForest",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 372,
++    "brier": 0.30261942182836277,
++    "log_loss": 0.801630234704814,
++    "mean_bias": 0.3244831075013517,
++    "observed_rate": 0.25268817204301075,
++    "predicted_rate": 0.5771712795443624
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.26449871092336097,
++    "log_loss": 0.7237121603701885,
++    "mean_bias": -0.049590178612867304,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.44523740759402924
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.2665221311606927,
++    "log_loss": 0.7283461648842992,
++    "mean_bias": -0.05985532378603928,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.43497226242085724
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.2629840271977023,
++    "log_loss": 0.7203784761501961,
++    "mean_bias": -0.06068864720088375,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4341389390060128
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 580,
++    "brier": 0.26438611465003103,
++    "log_loss": 0.7229008722368736,
++    "mean_bias": 0.07163540981545302,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.5664629960223495
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 366,
++    "brier": 0.22648827395965893,
++    "log_loss": 0.6452763589829507,
++    "mean_bias": -0.21950806257860955,
++    "observed_rate": 0.7841530054644809,
++    "predicted_rate": 0.5646449428858713
++  },
++  {
++    "architecture": "MLP",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.24832476892533212,
++    "log_loss": 0.6898430104137863,
++    "mean_bias": -0.2856575811132124,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.4993547038990726
++  },
++  {
++    "architecture": "MLP",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.25248927999758486,
++    "log_loss": 0.698233449286602,
++    "mean_bias": -0.2932635576659855,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.49174872734629954
++  },
++  {
++    "architecture": "MLP",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.25678016260993813,
++    "log_loss": 0.7068345559403606,
++    "mean_bias": -0.2981415552275959,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.48687072978468904
++  },
++  {
++    "architecture": "MLP",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 814,
++    "brier": 0.19723679245768735,
++    "log_loss": 0.5853841771932002,
++    "mean_bias": -0.17475320802942093,
++    "observed_rate": 0.785012285012285,
++    "predicted_rate": 0.6102590769828641
++  },
++  {
++    "architecture": "MLP",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 806,
++    "brier": 0.19551503436931467,
++    "log_loss": 0.5818572312185252,
++    "mean_bias": -0.18251534570735908,
++    "observed_rate": 0.792803970223325,
++    "predicted_rate": 0.610288624515966
++  },
++  {
++    "architecture": "MLP",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "all_binary",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.2198291401188727,
++    "log_loss": 0.6310629707318968,
++    "mean_bias": 0.2899638126985732,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4458373066744768
++  },
++  {
++    "architecture": "MLP",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "joint_three_class",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.21527024503981537,
++    "log_loss": 0.6215519565344898,
++    "mean_bias": 0.28119542959422844,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.43706892357013205
++  },
++  {
++    "architecture": "MLP",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "hurdle",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.21152574704993135,
++    "log_loss": 0.6145226237595797,
++    "mean_bias": 0.2785418935893703,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.4344153875652739
++  },
++  {
++    "architecture": "MLP",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_stress",
++    "sample": "full",
++    "n": 1328,
++    "brier": 0.3050850680574323,
++    "log_loss": 0.8059188582782117,
++    "mean_bias": 0.41410168015538507,
++    "observed_rate": 0.1558734939759036,
++    "predicted_rate": 0.5699751741312887
++  },
++  {
++    "architecture": "MLP",
++    "country": "일본",
++    "country_code": "japan",
++    "protocol": "conditional_users",
++    "sample": "full",
++    "n": 860,
++    "brier": 0.30132364049237675,
++    "log_loss": 0.7982986616192856,
++    "mean_bias": 0.33756694828363154,
++    "observed_rate": 0.24069767441860465,
++    "predicted_rate": 0.5782646227022362
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.26449871092336097,
++    "log_loss": 0.7237121603701885,
++    "mean_bias": -0.049590178612867304,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.44523740759402924
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2665221311606927,
++    "log_loss": 0.7283461648842992,
++    "mean_bias": -0.05985532378603928,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.43497226242085724
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "hurdle",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2629840271977023,
++    "log_loss": 0.7203784761501961,
++    "mean_bias": -0.06068864720088375,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.4341389390060128
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_stress",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.26438611465003103,
++    "log_loss": 0.7229008722368736,
++    "mean_bias": 0.07163540981545302,
++    "observed_rate": 0.49482758620689654,
++    "predicted_rate": 0.5664629960223495
++  },
++  {
++    "architecture": "MLP",
++    "country": "한국",
++    "country_code": "southkorea",
++    "protocol": "conditional_users",
++    "sample": "balanced",
++    "n": 366,
++    "brier": 0.22648827395965893,
++    "log_loss": 0.6452763589829507,
++    "mean_bias": -0.21950806257860955,
++    "observed_rate": 0.7841530054644809,
++    "predicted_rate": 0.5646449428858713
++  },
++  {
++    "architecture": "MLP",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "all_binary",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.24945873690520862,
++    "log_loss": 0.6921288607403984,
++    "mean_bias": -0.303323856830361,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.49840028110067336
++  },
++  {
++    "architecture": "MLP",
++    "country": "중국",
++    "country_code": "china",
++    "protocol": "joint_three_class",
++    "sample": "balanced",
++    "n": 580,
++    "brier": 0.2541767352797302,
++    "log_loss": 0.7016429504138539,
++    "mean_bias": -0.3108566900766443,
++    "observed_rate": 0.8017241379310345,
++    "predicted_rate": 0.4908674478543902
++  },
++  {
++    "architecture": "MLP",
++    "country": "중국",
++    "country_code": "chin

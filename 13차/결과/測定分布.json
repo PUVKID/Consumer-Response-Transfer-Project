@@ -1,0 +1,542 @@
+{
+  "summaries": [
+    {
+      "country": "China - CHN",
+      "n": 460,
+      "alpha": 0.9166454644034572,
+      "floor_n": 93,
+      "ceiling_n": 2,
+      "floor_percent": 20.217391304347824,
+      "ceiling_percent": 0.43478260869565216,
+      "mean_score": 2.8076086956521737
+    },
+    {
+      "country": "Japan - JPN",
+      "n": 1046,
+      "alpha": 0.9233566220114141,
+      "floor_n": 238,
+      "ceiling_n": 5,
+      "floor_percent": 22.753346080305928,
+      "ceiling_percent": 0.4780114722753346,
+      "mean_score": 2.648422562141491
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "n": 283,
+      "alpha": 0.9098089594471768,
+      "floor_n": 88,
+      "ceiling_n": 3,
+      "floor_percent": 31.09540636042403,
+      "ceiling_percent": 1.0600706713780919,
+      "mean_score": 2.5114840989399294
+    }
+  ],
+  "item_distributions": [
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_aggravating",
+      "score": 1,
+      "n": 127
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_aggravating",
+      "score": 2,
+      "n": 75
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_aggravating",
+      "score": 3,
+      "n": 99
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_aggravating",
+      "score": 4,
+      "n": 59
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_aggravating",
+      "score": 5,
+      "n": 64
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_aggravating",
+      "score": 6,
+      "n": 28
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_aggravating",
+      "score": 7,
+      "n": 8
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_intrusion",
+      "score": 1,
+      "n": 153
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_intrusion",
+      "score": 2,
+      "n": 91
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_intrusion",
+      "score": 3,
+      "n": 82
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_intrusion",
+      "score": 4,
+      "n": 54
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_intrusion",
+      "score": 5,
+      "n": 46
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_intrusion",
+      "score": 6,
+      "n": 23
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_intrusion",
+      "score": 7,
+      "n": 11
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_opposite",
+      "score": 1,
+      "n": 164
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_opposite",
+      "score": 2,
+      "n": 70
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_opposite",
+      "score": 3,
+      "n": 82
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_opposite",
+      "score": 4,
+      "n": 50
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_opposite",
+      "score": 5,
+      "n": 50
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_opposite",
+      "score": 6,
+      "n": 23
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_opposite",
+      "score": 7,
+      "n": 21
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_resist",
+      "score": 1,
+      "n": 149
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_resist",
+      "score": 2,
+      "n": 75
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_resist",
+      "score": 3,
+      "n": 94
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_resist",
+      "score": 4,
+      "n": 59
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_resist",
+      "score": 5,
+      "n": 44
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_resist",
+      "score": 6,
+      "n": 25
+    },
+    {
+      "country": "China - CHN",
+      "item": "C3_defy_resist",
+      "score": 7,
+      "n": 14
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_aggravating",
+      "score": 1,
+      "n": 386
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_aggravating",
+      "score": 2,
+      "n": 170
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_aggravating",
+      "score": 3,
+      "n": 151
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_aggravating",
+      "score": 4,
+      "n": 219
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_aggravating",
+      "score": 5,
+      "n": 73
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_aggravating",
+      "score": 6,
+      "n": 31
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_aggravating",
+      "score": 7,
+      "n": 16
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_intrusion",
+      "score": 1,
+      "n": 293
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_intrusion",
+      "score": 2,
+      "n": 185
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_intrusion",
+      "score": 3,
+      "n": 155
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_intrusion",
+      "score": 4,
+      "n": 248
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_intrusion",
+      "score": 5,
+      "n": 102
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_intrusion",
+      "score": 6,
+      "n": 45
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_intrusion",
+      "score": 7,
+      "n": 18
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_opposite",
+      "score": 1,
+      "n": 376
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_opposite",
+      "score": 2,
+      "n": 191
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_opposite",
+      "score": 3,
+      "n": 132
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_opposite",
+      "score": 4,
+      "n": 236
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_opposite",
+      "score": 5,
+      "n": 58
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_opposite",
+      "score": 6,
+      "n": 39
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_opposite",
+      "score": 7,
+      "n": 14
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_resist",
+      "score": 1,
+      "n": 410
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_resist",
+      "score": 2,
+      "n": 170
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_resist",
+      "score": 3,
+      "n": 153
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_resist",
+      "score": 4,
+      "n": 212
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_resist",
+      "score": 5,
+      "n": 61
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_resist",
+      "score": 6,
+      "n": 25
+    },
+    {
+      "country": "Japan - JPN",
+      "item": "C3_defy_resist",
+      "score": 7,
+      "n": 15
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_aggravating",
+      "score": 1,
+      "n": 122
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_aggravating",
+      "score": 2,
+      "n": 33
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_aggravating",
+      "score": 3,
+      "n": 25
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_aggravating",
+      "score": 4,
+      "n": 37
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_aggravating",
+      "score": 5,
+      "n": 41
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_aggravating",
+      "score": 6,
+      "n": 16
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_aggravating",
+      "score": 7,
+      "n": 9
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_intrusion",
+      "score": 1,
+      "n": 109
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_intrusion",
+      "score": 2,
+      "n": 44
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_intrusion",
+      "score": 3,
+      "n": 32
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_intrusion",
+      "score": 4,
+      "n": 33
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_intrusion",
+      "score": 5,
+      "n": 44
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_intrusion",
+      "score": 6,
+      "n": 11
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_intrusion",
+      "score": 7,
+      "n": 10
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_opposite",
+      "score": 1,
+      "n": 156
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_opposite",
+      "score": 2,
+      "n": 34
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_opposite",
+      "score": 3,
+      "n": 25
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_opposite",
+      "score": 4,
+      "n": 25
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_opposite",
+      "score": 5,
+      "n": 25
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_opposite",
+      "score": 6,
+      "n": 11
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_opposite",
+      "score": 7,
+      "n": 7
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_resist",
+      "score": 1,
+      "n": 145
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_resist",
+      "score": 2,
+      "n": 42
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_resist",
+      "score": 3,
+      "n": 27
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_resist",
+      "score": 4,
+      "n": 34
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_resist",
+      "score": 5,
+      "n": 16
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_resist",
+      "score": 6,
+      "n": 11
+    },
+    {
+      "country": "Korea (the Republic of) - KOR",
+      "item": "C3_defy_resist",
+      "score": 7,
+      "n": 8
+    }
+  ],
+  "formal_measurement_invariance_test": false,
+  "sampling_weights_applied": false
+}

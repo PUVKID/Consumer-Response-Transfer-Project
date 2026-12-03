@@ -1,0 +1,75 @@
+{
+  "source_sha256": "66f564b7867ae0ec081fabf290555a5b8b24c67c7857a257b5c2f57993b0550e",
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.5",
+  "fit_receipts": [
+    {
+      "model": "Mean",
+      "fit_completed_at": "2026-12-03T22:11:51.562329",
+      "elapsed_seconds": 0.09542298316955566,
+      "training_n": 16142,
+      "training_countries": 48,
+      "test_n": 1789,
+      "features": [
+        "age",
+        "gender",
+        "group"
+      ],
+      "iterations": null,
+      "warnings": [],
+      "sha256": "e1bfd577eac04567cf62ceff8410727f46ac8923876f4b7b328aa8995d60bf7e",
+      "out_of_scale_predictions": 0
+    },
+    {
+      "model": "Ridge",
+      "fit_completed_at": "2026-12-03T22:11:51.604409",
+      "elapsed_seconds": 0.03156137466430664,
+      "training_n": 16142,
+      "training_countries": 48,
+      "test_n": 1789,
+      "features": [
+        "age",
+        "gender",
+        "group"
+      ],
+      "iterations": null,
+      "warnings": [],
+      "sha256": "8162bf4e15cbb31e5277be7dad659bf92913377a3e4d7b69d3a9b5e67787ff10",
+      "out_of_scale_predictions": 0
+    },
+    {
+      "model": "RandomForest",
+      "fit_completed_at": "2026-12-03T22:11:51.900610",
+      "elapsed_seconds": 0.2906837463378906,
+      "training_n": 16142,
+      "training_countries": 48,
+      "test_n": 1789,
+      "features": [
+        "age",
+        "gender",
+        "group"
+      ],
+      "iterations": null,
+      "warnings": [],
+      "sha256": "fd8d987750cb17b2b298a07854013be8fd78ca735f0f6351a0d9fc80a77e3782",
+      "out_of_scale_predictions": 0
+    },
+    {
+      "model": "MLP",
+      "fit_completed_at": "2026-12-03T22:11:52.487451",
+      "elapsed_seconds": 0.5813369750976562,
+      "training_n": 16142,
+      "training_countries": 48,
+      "test_n": 1789,
+      "features": [
+        "age",
+        "gender",
+        "group"
+      ],
+      "iterations": 31,
+      "warnings": [],
+      "sha256": "92d0e4366026370e7b05ee01ce6596057737da0a6ff6ccfc896e10b5ad2bcd48",
+      "out_of_scale_predictions": 0
+    }
+  ]
+}

@@ -2,14 +2,26 @@
 
 [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
-[Project](../../README.md) · [Profile LEVEL 1](https://github.com/PUVKID/PUVKID/blob/main/en/docs/levels/level1.md) · [한국어](../../../docs/읽기안내/레벨1.md)
+[Project home](../../README.md) · [Profile LEVEL 1](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md) · [Korean project home](../../../README.md)
 
-**Will prediction learned elsewhere transfer?**
+[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-1)
 
-| Item | Method and condition | Interpretation |
+**Start with the research question and observed outcome.**
+
+| Round | Same-level detail | Focus |
 |---|---|---|
-| Question | Apply models trained on existing responses to held-out country-code groups. | This is different from recruiting new participants. |
-| Comparison | Evaluate mean predictions, machine learning and neural networks on identical held-out responses. | A more complex model need not perform better. |
-| Reading | Start with the question, sample and outcome, then inspect implementation and assumptions. | Observed group differences are not cultural or advertising causal effects. |
-
-[상세 / Details](../project-overview.md#reading-level-1)
+| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-1) | Can photograph format and participant characteristics predict purchase intention? |
+| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-1) | We assessed whether official reports support individual-level comparison across three locations. |
+| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-1) | We searched for public data suitable for comparing brand bias and advertising responses. |
+| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-1) | We tested whether round-1 prediction patterns also appear after permuting outcomes. |
+| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-1) | We evaluated whether models trained elsewhere predict task completion in Korean, Chinese and Japanese responses. |
+| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-1) | We examined whether small location-specific samples improve predictions through mean-offset calibration. |
+| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-1) | We checked whether blank sharing responses represent nonusers or genuine missingness across releases. |
+| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-1) | We compared the populations to which user-conditional sharing probabilities can be applied. |
+| 9 | [Advertising-response data suitability](../round9.md#reading-level-1) | We reviewed public respondent-level data needed for three-location advertising-response research. |
+| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-1) | We transcribed and recalculated published Korea–China–Japan TV-advertising aggregates. |
+| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-1) | Before prediction, we checked item direction and response denominators. |
+| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-1) | We evaluated reactance prediction on Korean, Chinese and Japanese responses using training data from other locations. |
+| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-1) | We checked sensitivity to a broader exclusion of training-location codes. |
+| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-1) | We checked whether four items support the same measurement structure across three locations. |
+| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-1) | We evaluated whether adding message framing improves prediction of self-reported interest in additional information; this is not an observed click or purchase. |

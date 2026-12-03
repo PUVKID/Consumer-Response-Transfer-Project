@@ -1,0 +1,14 @@
+{
+  "source_sha256_verified": true,
+  "numeric_cells_source_matched": 619277,
+  "all_selected_uid_item_keys_unique": true,
+  "country_measurement_rows_verified": {
+    "한국": 283,
+    "중국": 464,
+    "일본": 1057
+  },
+  "reverse_scoring_verified": true,
+  "age_and_final_training_eligibility_verified": false,
+  "model_fits": 0,
+  "independent_external_reviewer": false
+}

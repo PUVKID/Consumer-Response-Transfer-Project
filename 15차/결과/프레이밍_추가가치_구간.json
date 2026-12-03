@@ -1,0 +1,164 @@
+[
+  {
+    "model": "Logistic",
+    "country": "Japan - JPN",
+    "subset": "full",
+    "n": 1036,
+    "delta_brier_frame_minus_base": 6.253785429376202e-05,
+    "low": -0.00018798569901623842,
+    "high": 0.000329652705932966
+  },
+  {
+    "model": "RandomForest",
+    "country": "Japan - JPN",
+    "subset": "full",
+    "n": 1036,
+    "delta_brier_frame_minus_base": -0.00030121452306751487,
+    "low": -0.000982454567865323,
+    "high": 0.0003820694752748252
+  },
+  {
+    "model": "MLP",
+    "country": "Japan - JPN",
+    "subset": "full",
+    "n": 1036,
+    "delta_brier_frame_minus_base": -0.001299756117121999,
+    "low": -0.00356551946319902,
+    "high": 0.000992343734522819
+  },
+  {
+    "model": "Logistic",
+    "country": "China - CHN",
+    "subset": "full",
+    "n": 452,
+    "delta_brier_frame_minus_base": 0.0002924574270529668,
+    "low": -0.00015305305091845419,
+    "high": 0.0007766420193374688
+  },
+  {
+    "model": "RandomForest",
+    "country": "China - CHN",
+    "subset": "full",
+    "n": 452,
+    "delta_brier_frame_minus_base": -0.0008022520344395561,
+    "low": -0.0018737189734122747,
+    "high": 0.00034762028455243775
+  },
+  {
+    "model": "MLP",
+    "country": "China - CHN",
+    "subset": "full",
+    "n": 452,
+    "delta_brier_frame_minus_base": 0.000738741319928015,
+    "low": -0.002374835651420145,
+    "high": 0.0037246846282833856
+  },
+  {
+    "model": "Logistic",
+    "country": "Korea (the Republic of) - KOR",
+    "subset": "full",
+    "n": 282,
+    "delta_brier_frame_minus_base": -0.00011122437840550858,
+    "low": -0.0007482848758295832,
+    "high": 0.0005329071373259574
+  },
+  {
+    "model": "RandomForest",
+    "country": "Korea (the Republic of) - KOR",
+    "subset": "full",
+    "n": 282,
+    "delta_brier_frame_minus_base": -0.0005036892580466653,
+    "low": -0.0021458551169342846,
+    "high": 0.0011947430406597053
+  },
+  {
+    "model": "MLP",
+    "country": "Korea (the Republic of) - KOR",
+    "subset": "full",
+    "n": 282,
+    "delta_brier_frame_minus_base": 0.00605063983055245,
+    "low": 0.0014720473925856818,
+    "high": 0.010455384613761191
+  },
+  {
+    "model": "Logistic",
+    "country": "Japan - JPN",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": 0.00014439872317234935,
+    "low": -0.00034692491395850564,
+    "high": 0.0006599697826905166
+  },
+  {
+    "model": "RandomForest",
+    "country": "Japan - JPN",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": -0.0003181390921321508,
+    "low": -0.0015173019593335004,
+    "high": 0.0009052308242974124
+  },
+  {
+    "model": "MLP",
+    "country": "Japan - JPN",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": -0.0009651827598061142,
+    "low": -0.0046630465598707024,
+    "high": 0.002511157213343511
+  },
+  {
+    "model": "Logistic",
+    "country": "China - CHN",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": -6.765231783625087e-05,
+    "low": -0.0006684811320068139,
+    "high": 0.0005420370136641046
+  },
+  {
+    "model": "RandomForest",
+    "country": "China - CHN",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": -0.0004023421294986807,
+    "low": -0.001812079261080509,
+    "high": 0.0009577678963139918
+  },
+  {
+    "model": "MLP",
+    "country": "China - CHN",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": 0.002420343253552878,
+    "low": -0.0014000757625793683,
+    "high": 0.00612770269062182
+  },
+  {
+    "model": "Logistic",
+    "country": "Korea (the Republic of) - KOR",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": -0.00011122437840550858,
+    "low": -0.0007667581333340721,
+    "high": 0.0005034664614297743
+  },
+  {
+    "model": "RandomForest",
+    "country": "Korea (the Republic of) - KOR",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": -0.0005036892580466653,
+    "low": -0.0022305989808214027,
+    "high": 0.0011261763425000244
+  },
+  {
+    "model": "MLP",
+    "country": "Korea (the Republic of) - KOR",
+    "subset": "balanced",
+    "n": 282,
+    "delta_brier_frame_minus_base": 0.00605063983055245,
+    "low": 0.0013604148847107496,
+    "high": 0.010418542128542157
+  }
+]

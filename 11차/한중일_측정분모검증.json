@@ -1,0 +1,58 @@
+{
+  "source_total_participant_rows": 73223,
+  "global_study3_ids_in_numeric_file": 20035,
+  "country_samples": [
+    {
+      "country": "한국",
+      "study3_ids": 287,
+      "four_defiance_items_and_valid_group": 283,
+      "also_four_current_behavior_items": 282,
+      "by_condition": {
+        "1": 111,
+        "3": 85,
+        "2": 87
+      },
+      "duplicates_flag_distribution": {
+        "FALSE": 283
+      },
+      "descriptive_alpha": 0.9098089594471768
+    },
+    {
+      "country": "중국",
+      "study3_ids": 473,
+      "four_defiance_items_and_valid_group": 464,
+      "also_four_current_behavior_items": 459,
+      "by_condition": {
+        "2": 159,
+        "1": 150,
+        "3": 155
+      },
+      "duplicates_flag_distribution": {
+        "FALSE": 464
+      },
+      "descriptive_alpha": 0.9174630226837215
+    },
+    {
+      "country": "일본",
+      "study3_ids": 1069,
+      "four_defiance_items_and_valid_group": 1057,
+      "also_four_current_behavior_items": 1050,
+      "by_condition": {
+        "2": 370,
+        "3": 342,
+        "1": 345
+      },
+      "duplicates_flag_distribution": {
+        "FALSE": 1057
+      },
+      "descriptive_alpha": 0.9230408587195502
+    }
+  ],
+  "country_scope": "공식 country 필드: 설문을 응답한 위치를 자유응답으로 받고 독립 코더가 정제한 값. 국적·언어를 거주국으로 바꾸지 않음. 실거주 자체를 독립 확인한 것은 아님.",
+  "score_direction": "8 - mean(4 raw defiance items); raw1=strongly agree,raw7=strongly disagree",
+  "missing_policy": "4개 반발 문항과 조건 모두 유효한 응답만 측정 점검용에 포함. 모델 최종 제외 기준 확정 전.",
+  "age_check_complete": false,
+  "source_paper_exclusions_reproduced": false,
+  "new_model_fits": 0,
+  "distinct_from_published_25718": "gvw56 공식 PSA 데이터에는 fc9y7의 별도 SDT 추가모집 데이터가 포함되지 않으므로 두 표본 수를 동일하게 주장하지 않음."
+}

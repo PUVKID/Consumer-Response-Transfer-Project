@@ -1,0 +1,48 @@
+{
+  "official_metadata_chain": "work → expression → manifestation → item",
+  "checked_items": [
+    {
+      "work": "2026.72008",
+      "formats": [
+        "pdf"
+      ],
+      "mime_types": [
+        "application/pdf",
+        "image/jpeg"
+      ]
+    },
+    {
+      "work": "2026.72059",
+      "formats": [
+        "pdf"
+      ],
+      "mime_types": [
+        "application/pdf",
+        "image/jpeg"
+      ]
+    },
+    {
+      "work": "2026.72062",
+      "formats": [
+        "pdf"
+      ],
+      "mime_types": [
+        "application/pdf",
+        "image/jpeg"
+      ]
+    },
+    {
+      "work": "2026.72063",
+      "formats": [
+        "pdf"
+      ],
+      "mime_types": [
+        "application/pdf",
+        "image/jpeg"
+      ]
+    }
+  ],
+  "individual_response_files_confirmed": false,
+  "decision": "Do not train individual-level models from this source. Retain public report and country factsheets for descriptive comparison only.",
+  "scope_limit": "No public microdata found in the inspected official links; not proof that none exists anywhere."
+}

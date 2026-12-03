@@ -1,0 +1,1990 @@
+ | balanced | — | 283 | 1.2583648 | 1.53695468 | — |
++| RandomForest | Japan - JPN | balanced | — | 283 | 1.22764018 | 1.44697303 | — |
++| RandomForest | Korea (the Republic of) - KOR | balanced | — | 283 | 1.37514506 | 1.60787025 | — |
++| MLP | China - CHN | full | — | 460 | 1.29401132 | 1.56342423 | — |
++| MLP | Japan - JPN | full | — | 1046 | 1.21007664 | 1.39946353 | — |
++| MLP | Korea (the Republic of) - KOR | full | — | 283 | 1.35311732 | 1.58070794 | — |
++| MLP | China - CHN | balanced | — | 283 | 1.26647958 | 1.5410989 | — |
++| MLP | Japan - JPN | balanced | — | 283 | 1.20154059 | 1.41974105 | — |
++| MLP | Korea (the Republic of) - KOR | balanced | — | 283 | 1.35311732 | 1.58070794 | — |
+diff --git "a/12\354\260\250/prepare_data.py" "b/12\354\260\250/prepare_data.py"
+new file mode 100644
+index 0000000..dc56a2d
+--- /dev/null
++++ "b/12\354\260\250/prepare_data.py"
+@@ -0,0 +1,109 @@
++import collections
++import csv
++import datetime
++import hashlib
++import json
++import re
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++SOURCE = ROOT.parent / '11차'
++TARGETS = ['Korea (the Republic of) - KOR', 'China - CHN', 'Japan - JPN']
++ITEMS = ['C3_defy_aggravating', 'C3_defy_intrusion', 'C3_defy_opposite', 'C3_defy_resist']
++
++def read(name):
++    with (SOURCE / name).open(encoding='utf-8-sig', newline='') as stream:
++        return list(csv.DictReader(stream))
++
++people = {x['unique_id']: x for x in read('참가자_선택필드.csv')}
++general = collections.defaultdict(dict)
++conflicts = set()
++for row in read('一般설문_나이동의학력_선택필드.csv'):
++    name = row['item_name']
++    if name not in ['C0_age', 'C0_consent_form', 'C0_consent_form_ZPID']:
++        continue
++    uid, value = row['unique_id'], row['answer']
++    if name in general[uid] and general[uid][name] != value:
++        conflicts.add(uid)
++    general[uid][name] = value
++
++study = collections.defaultdict(dict)
++for row in read('研究3_수치응답_선택필드.csv'):
++    if row['answer_numeric']:
++        study[row['unique_id']][row['item_name']] = float(row['answer_numeric'])
++
++exclusions = collections.Counter()
++rows = []
++for uid, response in study.items():
++    person = people.get(uid)
++    if not person:
++        exclusions['participant_unmatched'] += 1
++        continue
++    if uid in conflicts:
++        exclusions['conflicting_age_or_consent'] += 1
++        continue
++    consent = [general[uid].get(k, '') for k in ['C0_consent_form', 'C0_consent_form_ZPID']]
++    if '1' not in consent or '2' in consent:
++        exclusions['explicit_consent_not_confirmed'] += 1
++        continue
++    try:
++        age = float(general[uid].get('C0_age', ''))
++    except ValueError:
++        exclusions['age_missing_or_invalid'] += 1
++        continue
++    if not 18 <= age <= 100:
++        exclusions['age_outside_18_100'] += 1
++        continue
++    if person['duplicates'] != 'FALSE':
++        exclusions['source_duplicate_flag'] += 1
++        continue
++    if not re.fullmatch(r'.+ - [A-Z]{3}', person['country']):
++        exclusions['country_missing_or_ambiguous'] += 1
++        continue
++    if response.get('C3_group') not in [1, 2, 3] or not all(response.get(k) in range(1, 8) for k in ITEMS):
++        exclusions['outcome_or_group_incomplete'] += 1
++        continue
++    rows.append({
++        'unique_id': uid, 'country': person['country'], 'age': age,
++        'gender': person['gender'] if person['gender'] not in ['', 'NA'] else 'missing',
++        'group': int(response['C3_group']),
++        'defiance': 8 - sum(response[k] for k in ITEMS) / 4,
++        **{k: int(response[k]) for k in ITEMS},
++    })
++
++country_n = collections.Counter(x['country'] for x in rows)
++train_countries = {c for c, n in country_n.items() if c not in TARGETS and n >= 30}
++eligible = [x for x in rows if x['country'] in train_countries or x['country'] in TARGETS]
++assert len({x['unique_id'] for x in eligible}) == len(eligible)
++for row in eligible:
++    row['split'] = 'target_test' if row['country'] in TARGETS else 'foreign_train'
++    row['balanced'] = False
++minima = {g: min(sum(x['country'] == c and x['group'] == g for x in eligible) for c in TARGETS) for g in [1, 2, 3]}
++for country in TARGETS:
++    for group, n in minima.items():
++        candidates = [x for x in eligible if x['country'] == country and x['group'] == group]
++        candidates.sort(key=lambda x: hashlib.sha256(('20261203:' + x['unique_id']).encode()).hexdigest())
++        for row in candidates[:n]:
++            row['balanced'] = True
++output = ROOT / '고정_학습평가자료.csv'
++with output.open('w', encoding='utf-8-sig', newline='') as stream:
++    writer = csv.DictWriter(stream, fieldnames=eligible[0])
++    writer.writeheader()
++    writer.writerows(eligible)
++receipt = {
++    'created_at': datetime.datetime.now().isoformat(),
++    'eligible_before_country_threshold': len(rows),
++    'train_n': sum(x['split'] == 'foreign_train' for x in eligible),
++    'train_countries': len(train_countries),
++    'target_n': {c: country_n[c] for c in TARGETS},
++    'balanced_each': sum(minima.values()), 'balanced_conditions': minima,
++    'sequential_exclusions': dict(exclusions),
++    'input_fields': ['age', 'gender', 'group'],
++    'consent': 'At least one consent-form variant equals 1 and none equals 2; Korean original questionnaire confirms both choice1=yes.',
++    'context_omitted': 'Questionnaire order is baseline-first but recorded shown-relative times did not establish consistent pre-exposure timing; omitted before fitting.',
++    'education_omitted': 'Cross-language harmonization not sufficiently verified.',
++    'dataset_sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
++    'new_model_fits': 0,
++}
++(ROOT / '학습전_자료분할검증.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding='utf-8')
++print(json.dumps(receipt, ensure_ascii=False))
+diff --git "a/12\354\260\250/train_transfer.py" "b/12\354\260\250/train_transfer.py"
+new file mode 100644
+index 0000000..fb72e03
+--- /dev/null
++++ "b/12\354\260\250/train_transfer.py"
+@@ -0,0 +1,89 @@
++import os
++os.environ['OMP_NUM_THREADS'] = '2'
++os.environ['MKL_NUM_THREADS'] = '2'
++import sys
++# Install dependencies from the public requirements or R package notes.
++import datetime
++import hashlib
++import json
++import time
++import warnings
++from pathlib import Path
++import joblib
++import numpy as np
++import pandas as pd
++import sklearn
++from sklearn.compose import ColumnTransformer
++from sklearn.dummy import DummyRegressor
++from sklearn.ensemble import RandomForestRegressor
++from sklearn.linear_model import Ridge
++from sklearn.neural_network import MLPRegressor
++from sklearn.pipeline import Pipeline
++from sklearn.preprocessing import OneHotEncoder, StandardScaler
++
++ROOT = Path(__file__).resolve().parent
++OUT = ROOT / '결과'
++OUT.mkdir(exist_ok=True)
++source = ROOT / '고정_학습평가자료.csv'
++data = pd.read_csv(source, dtype={'unique_id': str, 'gender': str, 'group': str})
++assert data.unique_id.is_unique
++train = data[data.split == 'foreign_train'].copy()
++test = data[data.split == 'target_test'].copy()
++assert set(train.country).isdisjoint(set(test.country))
++assert set(train.unique_id).isdisjoint(set(test.unique_id))
++assert len(train) == 16203 and len(test) == 1789
++features = ['age', 'gender', 'group']
++weights = train.country.map(len(train) / (train.country.nunique() * train.country.value_counts())).to_numpy()
++assert np.isclose(weights.mean(), 1)
++models = {
++    'Mean': DummyRegressor(strategy='mean'),
++    'Ridge': Ridge(alpha=10),
++    'RandomForest': RandomForestRegressor(n_estimators=100, max_depth=10, min_samples_leaf=50, random_state=20261203, n_jobs=2),
++    'MLP': MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1, learning_rate_init=.001, max_iter=300, early_stopping=True, n_iter_no_change=20, random_state=20261203),
++}
++receipts, metrics = [], []
++for name, estimator in models.items():
++    preprocessing = ColumnTransformer([
++        ('age', StandardScaler(), ['age']),
++        ('categories', OneHotEncoder(handle_unknown='ignore', sparse_output=False), ['gender', 'group']),
++    ])
++    pipeline = Pipeline([('preprocessing', preprocessing), ('model', estimator)])
++    start = time.time()
++    with warnings.catch_warnings(record=True) as captured:
++        warnings.simplefilter('always')
++        pipeline.fit(train[features], train.defiance, model__sample_weight=weights)
++    prediction = pipeline.predict(test[features])
++    assert np.isfinite(prediction).all()
++    prediction_frame = test[['unique_id', 'country', 'balanced', 'defiance']].copy()
++    prediction_frame['prediction'] = prediction
++    prediction_frame.to_csv(OUT / (name + '_predictions.csv'), index=False, encoding='utf-8-sig')
++    model_path = OUT / (name + '.joblib')
++    joblib.dump(pipeline, model_path)
++    receipts.append({
++        'model': name, 'fit_completed_at': datetime.datetime.now().isoformat(),
++        'elapsed_seconds': time.time() - start, 'training_n': len(train),
++        'training_countries': train.country.nunique(), 'test_n': len(test),
++        'features': features, 'iterations': getattr(estimator, 'n_iter_', None),
++        'warnings': [str(x.message) for x in captured],
++        'sha256': hashlib.sha256(model_path.read_bytes()).hexdigest(),
++        'out_of_scale_predictions': int(((prediction < 1) | (prediction > 7)).sum()),
++    })
++    for subset, frame in [('full', prediction_frame), ('balanced', prediction_frame[prediction_frame.balanced])]:
++        for country, group in frame.groupby('country'):
++            y, p = group.defiance.to_numpy(), group.prediction.to_numpy()
++            errors = p - y
++            sse = np.sum(errors ** 2)
++            denominator = np.sum((y - y.mean()) ** 2)
++            metrics.append({
++                'model': name, 'subset': subset, 'country': country, 'n': len(group),
++                'mae': float(np.abs(errors).mean()), 'rmse': float(np.sqrt(np.mean(errors**2))),
++                'r2': float(1 - sse / denominator), 'mean_bias': float(errors.mean()),
++                'observed_mean': float(y.mean()), 'predicted_mean': float(p.mean()),
++            })
++    (OUT / '進行.json').write_text(json.dumps({'stage': 'running', 'completed_fits': len(receipts), 'planned_fits': 4}, ensure_ascii=False, indent=2), encoding='utf-8')
++    print(json.dumps(receipts[-1], ensure_ascii=False), flush=True)
++payload = {'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'sklearn_version': sklearn.__version__, 'numpy_version': np.__version__, 'fit_receipts': receipts}
++(OUT / '適合記録.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
++(OUT / '評価.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding='utf-8')
++(OUT / '進行.json').write_text(json.dumps({'stage': 'complete', 'completed_fits': 4, 'planned_fits': 4, 'metric_rows': len(metrics)}, ensure_ascii=False, indent=2), encoding='utf-8')
++print(json.dumps(metrics, ensure_ascii=False), flush=True)
+diff --git "a/12\354\260\250/verify_transfer.py" "b/12\354\260\250/verify_transfer.py"
+new file mode 100644
+index 0000000..ce827d5
+--- /dev/null
++++ "b/12\354\260\250/verify_transfer.py"
+@@ -0,0 +1,81 @@
++import csv
++import hashlib
++import json
++import math
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++OUT = ROOT / '결과'
++def read(path):
++    with path.open(encoding='utf-8-sig', newline='') as stream:
++        return list(csv.DictReader(stream))
++
++source_path = ROOT / '고정_학습평가자료.csv'
++source = read(source_path)
++by_id = {r['unique_id']: r for r in source}
++assert len(by_id) == len(source)
++training = [r for r in source if r['split'] == 'foreign_train']
++target = [r for r in source if r['split'] == 'target_test']
++assert len(training) == 16203 and len(target) == 1789
++assert len({r['country'] for r in training}) == 49
++assert {r['country'] for r in training}.isdisjoint({r['country'] for r in target})
++assert {r['unique_id'] for r in training}.isdisjoint({r['unique_id'] for r in target})
++people = {r['unique_id']: r for r in read(ROOT.parent / '11차' / '참가자_선택필드.csv')}
++general = {}
++for row in read(ROOT.parent / '11차' / '一般설문_나이동의학력_선택필드.csv'):
++    if row['item_name'] in ['C0_age', 'C0_consent_form', 'C0_consent_form_ZPID']:
++        general.setdefault(row['unique_id'], {})[row['item_name']] = row['answer']
++for row in source:
++    uid = row['unique_id']
++    assert row['country'] == people[uid]['country']
++    assert people[uid]['duplicates'] == 'FALSE'
++    assert float(row['age']) == float(general[uid]['C0_age'])
++    assert 18 <= float(row['age']) <= 100
++    consent = [general[uid].get(k) for k in ['C0_consent_form', 'C0_consent_form_ZPID']]
++    assert '1' in consent and '2' not in consent
++
++receipt = json.loads((OUT / '適合記録.json').read_text(encoding='utf-8'))
++assert hashlib.sha256(source_path.read_bytes()).hexdigest() == receipt['source_sha256']
++predictions = {}
++for fit in receipt['fit_receipts']:
++    name = fit['model']
++    assert hashlib.sha256((OUT / (name + '.joblib')).read_bytes()).hexdigest() == fit['sha256']
++    rows = read(OUT / (name + '_predictions.csv'))
++    assert len(rows) == len(target)
++    assert {r['unique_id'] for r in rows} == {r['unique_id'] for r in target}
++    for row in rows:
++        assert row['country'] == by_id[row['unique_id']]['country']
++        assert float(row['defiance']) == float(by_id[row['unique_id']]['defiance'])
++        assert row['balanced'] == by_id[row['unique_id']]['balanced']
++    predictions[name] = rows
++
++metrics = json.loads((OUT / '評価.json').read_text(encoding='utf-8'))
++for metric in metrics:
++    rows = [r for r in predictions[metric['model']] if r['country'] == metric['country'] and (metric['subset'] == 'full' or r['balanced'] == 'True')]
++    assert len(rows) == metric['n']
++    y = [float(r['defiance']) for r in rows]
++    p = [float(r['prediction']) for r in rows]
++    mean_y, mean_p = sum(y) / len(y), sum(p) / len(p)
++    sse = sum((a-b)**2 for a,b in zip(y,p))
++    computed = {
++        'mae': sum(abs(a-b) for a,b in zip(y,p)) / len(y),
++        'rmse': math.sqrt(sse / len(y)),
++        'r2': 1 - sse / sum((a-mean_y)**2 for a in y),
++        'mean_bias': mean_p-mean_y,
++        'observed_mean': mean_y, 'predicted_mean': mean_p,
++    }
++    for key, value in computed.items():
++        assert abs(value-metric[key]) < 1e-11, (metric['model'], metric['country'], key)
++
++result = {
++    'metric_rows_recomputed_stdlib': len(metrics),
++    'models_hash_verified': len(receipt['fit_receipts']),
++    'source_matched_training_and_test_rows': len(source),
++    'target_country_training_rows': 0,
++    'prediction_rows_per_model': len(target),
++    'age_and_consent_source_matched': True,
++    'independent_external_reviewer': False,
++    'model_training_uncertainty_estimated': False,
++}
++(OUT / '再計算検証.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
++print(json.dumps(result, ensure_ascii=False))
+diff --git "a/12\354\260\250/\352\262\260\352\263\274/\344\277\235\345\255\230\346\250\241\345\236\213_\345\206\215\350\252\255\350\276\274\346\244\234\350\250\274.json" "b/12\354\260\250/\352\262\260\352\263\274/\344\277\235\345\255\230\346\250\241\345\236\213_\345\206\215\350\252\255\350\276\274\346\244\234\350\250\274.json"
+new file mode 100644
+index 0000000..8048f55
+--- /dev/null
++++ "b/12\354\260\250/\352\262\260\352\263\274/\344\277\235\345\255\230\346\250\241\345\236\213_\345\206\215\350\252\255\350\276\274\346\244\234\350\250\274.json"
+@@ -0,0 +1,11 @@
++{
++  "reloaded_models": [
++    "Mean",
++    "Ridge",
++    "RandomForest",
++    "MLP"
++  ],
++  "prediction_tolerance": 1e-12,
++  "age_scaler_training_mean_verified": true,
++  "country_equal_weight_mean_verified": true
++}
+\ No newline at end of file
+diff --git "a/12\354\260\250/\352\262\260\352\263\274/\345\206\215\350\250\210\347\256\227\346\244\234\350\250\274.json" "b/12\354\260\250/\352\262\260\352\263\274/\345\206\215\350\250\210\347\256\227\346\244\234\350\250\274.json"
+new file mode 100644
+index 0000000..bea56be
+--- /dev/null
++++ "b/12\354\260\250/\352\262\260\352\263\274/\345\206\215\350\250\210\347\256\227\346\244\234\350\250\274.json"
+@@ -0,0 +1,10 @@
++{
++  "metric_rows_recomputed_stdlib": 24,
++  "models_hash_verified": 4,
++  "source_matched_training_and_test_rows": 17992,
++  "target_country_training_rows": 0,
++  "prediction_rows_per_model": 1789,
++  "age_and_consent_source_matched": true,
++  "independent_external_reviewer": false,
++  "model_training_uncertainty_estimated": false
++}
+\ No newline at end of file
+diff --git "a/12\354\260\250/\352\262\260\352\263\274/\346\235\241\344\273\266\345\261\244\345\210\245_\345\267\256\345\210\206\345\214\272\351\226\223.json" "b/12\354\260\250/\352\262\260\352\263\274/\346\235\241\344\273\266\345\261\244\345\210\245_\345\267\256\345\210\206\345\214\272\351\226\223.json"
+new file mode 100644
+index 0000000..94ab3b0
+--- /dev/null
++++ "b/12\354\260\250/\352\262\260\352\263\274/\346\235\241\344\273\266\345\261\244\345\210\245_\345\267\256\345\210\206\345\214\272\351\226\223.json"
+@@ -0,0 +1,170 @@
++{
++  "replicates": 2000,
++  "method": "within-country assigned-condition stratified paired resampling, frozen fitted models",
++  "training_and_new_country_uncertainty_included": false,
++  "multiple_comparison_adjustment": false,
++  "rows": [
++    {
++      "model": "Ridge",
++      "subset": "full",
++      "country": "China - CHN",
++      "n": 460,
++      "delta_rmse_mean_minus_model": -0.018060776725034033,
++      "low": -0.03470960130089169,
++      "high": -0.00030480042488610176
++    },
++    {
++      "model": "RandomForest",
++      "subset": "full",
++      "country": "China - CHN",
++      "n": 460,
++      "delta_rmse_mean_minus_model": -0.030694712513490874,
++      "low": -0.057625890010684,
++      "high": -0.0029014729223703446
++    },
++    {
++      "model": "MLP",
++      "subset": "full",
++      "country": "China - CHN",
++      "n": 460,
++      "delta_rmse_mean_minus_model": -0.026308877938204356,
++      "low": -0.0429317878498925,
++      "high": -0.00879310091897956
++    },
++    {
++      "model": "Ridge",
++      "subset": "full",
++      "country": "Japan - JPN",
++      "n": 1046,
++      "delta_rmse_mean_minus_model": 0.01322674998604323,
++      "low": 0.001338176899279503,
++      "high": 0.02457228325437763
++    },
++    {
++      "model": "RandomForest",
++      "subset": "full",
++      "country": "Japan - JPN",
++      "n": 1046,
++      "delta_rmse_mean_minus_model": -0.005145281904325394,
++      "low": -0.02267782254253233,
++      "high": 0.015061820317844473
++    },
++    {
++      "model": "MLP",
++      "subset": "full",
++      "country": "Japan - JPN",
++      "n": 1046,
++      "delta_rmse_mean_minus_model": 0.01744828894434125,
++      "low": 0.007172296326574989,
++      "high": 0.02757541723830453
++    },
++    {
++      "model": "Ridge",
++      "subset": "full",
++      "country": "Korea (the Republic of) - KOR",
++      "n": 283,
++      "delta_rmse_mean_minus_model": -0.006171873363704838,
++      "low": -0.027989929039596816,
++      "high": 0.017136607791963493
++    },
++    {
++      "model": "RandomForest",
++      "subset": "full",
++      "country": "Korea (the Republic of) - KOR",
++      "n": 283,
++      "delta_rmse_mean_minus_model": -0.02512726795934772,
++      "low": -0.06215133743962447,
++      "high": 0.014551293589411228
++    },
++    {
++      "model": "MLP",
++      "subset": "full",
++      "country": "Korea (the Republic of) - KOR",
++      "n": 283,
++      "delta_rmse_mean_minus_model": 0.0020350397610311433,
++      "low": -0.02033569615920916,
++      "high": 0.024644278091714905
++    },
++    {
++      "model": "Ridge",
++      "subset": "balanced",
++      "country": "China - CHN",
++      "n": 283,
++      "delta_rmse_mean_minus_model": -0.008482740358582319,
++      "low": -0.032331271599872966,
++      "high": 0.015131411667905627
++    },
++    {
++      "model": "RandomForest",
++      "subset": "balanced",
++      "country": "China - CHN",
++      "n": 283,
++      "delta_rmse_mean_minus_model": -0.008483460134703691,
++      "low": -0.046417590402830694,
++      "high": 0.03013829312525594
++    },
++    {
++      "model": "MLP",
++      "subset": "balanced",
++      "country": "China - CHN",
++      "n": 283,
++      "delta_rmse_mean_minus_model": -0.012627678832130007,
++      "low": -0.03590848240578664,
++      "high": 0.01080697112080992
++    },
++    {
++      "model": "Ridge",
++      "subset": "balanced",
++      "country": "Japan - JPN",
++      "n": 283,
++      "delta_rmse_mean_minus_model": 0.016971288992838396,
++      "low": -0.004999039025762308,
++      "high": 0.03856150779338808
++    },
++    {
++      "model": "RandomForest",
++      "subset": "balanced",
++      "country": "Japan - JPN",
++      "n": 283,
++      "delta_rmse_mean_minus_model": -0.007216967810711239,
++      "low": -0.0416981418344829,
++      "high": 0.02749410231344587
++    },
++    {
++      "model": "MLP",
++      "subset": "balanced",
++      "country": "Japan - JPN",
++      "n": 283,
++      "delta_rmse_mean_minus_model": 0.020015007803912743,
++      "low": 0.0007960760204563323,
++      "high": 0.03868834106554498
++    },
++    {
++      "model": "Ridge",
++      "subset": "balanced",
++      "country": "Korea (the Republic of) - KOR",
++      "n": 283,
++      "delta_rmse_mean_minus_model": -0.006171873363704838,
++      "low": -0.02868023376782482,
++      "high": 0.016370441782172968
++    },
++    {
++      "model": "RandomForest",
++      "subset": "balanced",
++      "country": "Korea (the Republic of) - KOR",
++      "n": 283,
++      "delta_rmse_mean_minus_model": -0.02512726795934772,
++      "low": -0.06271800154081847,
++      "high": 0.013502466921831985
++    },
++    {
++      "model": "MLP",
++      "subset": "balanced",
++      "country": "Korea (the Republic of) - KOR",
++      "n": 283,
++      "delta_rmse_mean_minus_model": 0.0020350397610311433,
++      "low": -0.02040079332915659,
++      "high": 0.024319784521828928
++    }
++  ]
++}
+\ No newline at end of file
+diff --git "a/12\354\260\250/\352\262\260\352\263\274/\350\251\225\344\276\241.json" "b/12\354\260\250/\352\262\260\352\263\274/\350\251\225\344\276\241.json"
+new file mode 100644
+index 0000000..ff85b77
+--- /dev/null
++++ "b/12\354\260\250/\352\262\260\352\263\274/\350\251\225\344\276\241.json"
+@@ -0,0 +1,290 @@
++[
++  {
++    "model": "Mean",
++    "subset": "full",
++    "country": "China - CHN",
++    "n": 460,
++    "mae": 1.2808666919068252,
++    "rmse": 1.5371153550472216,
++    "r2": -0.007536216824665987,
++    "mean_bias": -0.13293912636729396,
++    "observed_mean": 2.8076086956521737,
++    "predicted_mean": 2.67466956928488
++  },
++  {
++    "model": "Mean",
++    "subset": "full",
++    "country": "Japan - JPN",
++    "n": 1046,
++    "mae": 1.2291938649822134,
++    "rmse": 1.4169118158650638,
++    "r2": -0.00034325983171612506,
++    "mean_bias": 0.026247007143388543,
++    "observed_mean": 2.648422562141491,
++    "predicted_mean": 2.67466956928488
++  },
++  {
++    "model": "Mean",
++    "subset": "full",
++    "country": "Korea (the Republic of) - KOR",
++    "n": 283,
++    "mae": 1.3694540798155759,
++    "rmse": 1.5827429834686177,
++    "r2": -0.01074443393179636,
++    "mean_bias": 0.16318547034495068,
++    "observed_mean": 2.5114840989399294,
++    "predicted_mean": 2.67466956928488
++  },
++  {
++    "model": "Mean",
++    "subset": "balanced",
++    "country": "China - CHN",
++    "n": 283,
++    "mae": 1.2665065910322746,
++    "rmse": 1.5284712238771492,
++    "r2": -0.0011356274926894727,
++    "mean_bias": -0.05147884060911299,
++    "observed_mean": 2.7261484098939928,
++    "predicted_mean": 2.67466956928488
++  },
++  {
++    "model": "Mean",
++    "subset": "balanced",
++    "country": "Japan - JPN",
++    "n": 283,
++    "mae": 1.226209894323506,
++    "rmse": 1.4397560574096497,
++    "r2": -0.0019405458878676285,
++    "mean_bias": 0.06336214879018028,
++    "observed_mean": 2.6113074204946995,
++    "predicted_mean": 2.67466956928488
++  },
++  {
++    "model": "Mean",
++    "subset": "balanced",
++    "country": "Korea (the Republic of) - KOR",
++    "n": 283,
++    "mae": 1.3694540798155759,
++    "rmse": 1.5827429834686177,
++    "r2": -0.01074443393179636,
++    "mean_bias": 0.16318547034495068,
++    "observed_mean": 2.5114840989399294,
++    "predicted_mean": 2.67466956928488
++  },
++  {
++    "model": "Ridge",
++    "subset": "full",
++    "country": "China - CHN",
++    "n": 460,
++    "mae": 1.295525312951544,
++    "rmse": 1.5551761317722557,
++    "r2": -0.03135198492279545,
++    "mean_bias": -0.11664394983309734,
++    "observed_mean": 2.8076086956521737,
++    "predicted_mean": 2.690964745819077
++  },
++  {
++    "model": "Ridge",
++    "subset": "full",
++    "country": "Japan - JPN",
++    "n": 1046,
++    "mae": 1.2159628164301073,
++    "rmse": 1.4036850658790205,
++    "r2": 0.018245806294096112,
++    "mean_bias": 0.06728464232767835,
++    "observed_mean": 2.648422562141491,
++    "predicted_mean": 2.7157072044691697
++  },
++  {
++    "model": "Ridge",
++    "subset": "full",
++    "country": "Korea (the Republic of) - KOR",
++    "n": 283,
++    "mae": 1.3684643280236024,
++    "rmse": 1.5889148568323226,
++    "r2": -0.0186425570688602,
++    "mean_bias": 0.1633865504215931,
++    "observed_mean": 2.5114840989399294,
++    "predicted_mean": 2.6748706493615226
++  },
++  {
++    "model": "Ridge",
++    "subset": "balanced",
++    "country": "China - CHN",
++    "n": 283,
++    "mae": 1.2690717684969888,
++    "rmse": 1.5369539642357315,
++    "r2": -0.012278708280404782,
++    "mean_bias": -0.05615989217453817,
++    "observed_mean": 2.7261484098939928,
++    "predicted_mean": 2.6699885177194544
++  },
++  {
++    "model": "Ridge",
++    "subset": "balanced",
++    "country": "Japan - JPN",
++    "n": 283,
++    "mae": 1.2069987153178119,
++    "rmse": 1.4227847684168113,
++    "r2": 0.021541213904697543,
++    "mean_bias": 0.1014561329506946,
++    "observed_mean": 2.6113074204946995,
++    "predicted_mean": 2.7127635534453938
++  },
++  {
++    "model": "Ridge",
++    "subset": "balanced",
++    "country": "Korea (the Republic of) - KOR",
++    "n": 283,
++    "mae": 1.3684643280236024,
++    "rmse": 1.5889148568323226,
++    "r2": -0.0186425570688602,
++    "mean_bias": 0.1633865504215931,
++    "observed_mean": 2.5114840989399294,
++    "predicted_mean": 2.6748706493615226
++  },
++  {
++    "model": "RandomForest",
++    "subset": "full",
++    "country": "China - CHN",
++    "n": 460,
++    "mae": 1.2926130688537134,
++    "rmse": 1.5678100675607125,
++    "r2": -0.048177039225823615,
++    "mean_bias": -0.11841106528567577,
++    "observed_mean": 2.8076086956521737,
++    "predicted_mean": 2.6891976303664977
++  },
++  {
++    "model": "RandomForest",
++    "subset": "full",
++    "country": "Japan - JPN",
++    "n": 1046,
++    "mae": 1.226196728040527,
++    "rmse": 1.4220570977693892,
++    "r2": -0.007621614552013822,
++    "mean_bias": 0.06475951867033476,
++    "observed_mean": 2.648422562141491,
++    "predicted_mean": 2.7131820808118263
++  },
++  {
++    "model": "RandomForest",
++    "subset": "full",
++    "country": "Korea (the Republic of) - KOR",
++    "n": 283,
++    "mae": 1.375145057740598,
++    "rmse": 1.6078702514279655,
++    "r2": -0.04309188004561948,
++    "mean_bias": 0.18848668836009155,
++    "observed_mean": 2.5114840989399294,
++    "predicted_mean": 2.6999707873000207
++  },
++  {
++    "model": "RandomForest",
++    "subset": "balanced",
++    "country": "China - CHN",
++    "n": 283,
++    "mae": 1.2583648039160484,
++    "rmse": 1.5369546840118529,
++    "r2": -0.012279656407974349,
++    "mean_bias": -0.052239668843404544,
++    "observed_mean": 2.7261484098939928,
++    "predicted_mean": 2.6739087410505884
++  },
++  {
++    "model": "RandomForest",
++    "subset": "balanced",
++    "country": "Japan - JPN",
++    "n": 283,
++    "mae": 1.227640178676955,
++    "rmse": 1.446973025220361,
++    "r2": -0.012010440345923579,
++    "mean_bias": 0.10507048475888647,
++    "observed_mean": 2.6113074204946995,
++    "predicted_mean": 2.7163779052535864
++  },
++  {
++    "model": "RandomForest",
++    "subset": "balanced",
++    "country": "Korea (the Republic of) - KOR",
++    "n": 283,
++    "mae": 1.375145057740598,
++    "rmse": 1.6078702514279655,
++    "r2": -0.04309188004561948,
++    "mean_bias": 0.18848668836009155,
++    "observed_mean": 2.5114840989399294,
++    "predicted_mean": 2.6999707873000207
++  },
++  {
++    "model": "MLP",
++    "subset": "full",
++    "country": "China - CHN",
++    "n": 460,
++    "mae": 1.294011324329815,
++    "rmse": 1.563424232985426,
++    "r2": -0.04232084385524493,
++    "mean_bias": -0.1821821507718209,
++    "observed_mean": 2.8076086956521737,
++    "predicted_mean": 2.625426544880353
++  },
++  {
++    "model": "MLP",
++    "subset": "full",
++    "country": "Japan - JPN",
++    "n": 1046,
++    "mae": 1.2100766361082114,
++    "rmse": 1.3994635269207225,
++    "r2": 0.024142116555253335,
++    "mean_bias": -0.0023307433373961892,
++    "observed_mean": 2.648422562141491,
++    "predicted_mean": 2.646091818804095
++  },
++  {
++    "model": "MLP",
++    "subset": "full",
++    "country": "Korea (the Republic of) - KOR",
++    "n": 283,
++    "mae": 1.3531173220391701,
++    "rmse": 1.5807079437075866,
++    "r2": -0.008146939857629931,
++    "mean_bias": 0.10637853643712951,
++    "observed_mean": 2.5114840989399294,
++    "predicted_mean": 2.617862635377059
++  },
++  {
++    "model": "MLP",
++    "subset": "balanced",
++    "country": "China - CHN",
++    "n": 283,
++    "mae": 1.2664795807510911,
++    "rmse": 1.5410989027092792,
++    "r2": -0.0177460037667172,
++    "mean_bias": -0.11816192519231426,
++    "observed_mean": 2.7261484098939928,
++    "predicted_mean": 2.6079864847016787
++  },
++  {
++    "model": "MLP",
++    "subset": "balanced",
++    "country": "Japan - JPN",
++    "n": 283,
++    "mae": 1.2015405884275276,
++    "rmse": 1.419741049605737,
++    "r2": 0.025723108375405812,
++    "mean_bias": 0.03247732906083439,
++    "observed_mean": 2.6113074204946995,
++    "predicted_mean": 2.6437847495555338
++  },
++  {
++    "model": "MLP",
++    "subset": "balanced",
++    "country": "Korea (the Republic of) - KOR",
++    "n": 283,
++    "mae": 1.3531173220391701,
++    "rmse": 1.5807079437075866,
++    "r2": -0.008146939857629931,
++    "mean_bias": 0.10637853643712951,
++    "observed_mean": 2.5114840989399294,
++    "predicted_mean": 2.617862635377059
++  }
++]
+\ No newline at end of file
+diff --git "a/12\354\260\250/\352\262\260\352\263\274/\351\201\251\345\220\210\350\250\230\351\214\262.json" "b/12\354\260\250/\352\262\260\352\263\274/\351\201\251\345\220\210\350\250\230\351\214\262.json"
+new file mode 100644
+index 0000000..18fbb8e
+--- /dev/null
++++ "b/12\354\260\250/\352\262\260\352\263\274/\351\201\251\345\220\210\350\250\230\351\214\262.json"
+@@ -0,0 +1,75 @@
++{
++  "source_sha256": "cbd5586283523f3032503fab1705d630a46a6c82cd074fa4a68fe4520ccbeb60",
++  "sklearn_version": "1.9.1",
++  "numpy_version": "2.5.5",
++  "fit_receipts": [
++    {
++      "model": "Mean",
++      "fit_completed_at": "2026-12-03T21:59:54.312740",
++      "elapsed_seconds": 0.149702787399292,
++      "training_n": 16203,
++      "training_countries": 49,
++      "test_n": 1789,
++      "features": [
++        "age",
++        "gender",
++        "group"
++      ],
++      "iterations": null,
++      "warnings": [],
++      "sha256": "b9aa41273b0a63b0d6a759bdbbfeef08236a9714553c1062da91b1f5fa356e41",
++      "out_of_scale_predictions": 0
++    },
++    {
++      "model": "Ridge",
++      "fit_completed_at": "2026-12-03T21:59:54.362835",
++      "elapsed_seconds": 0.03906369209289551,
++      "training_n": 16203,
++      "training_countries": 49,
++      "test_n": 1789,
++      "features": [
++        "age",
++        "gender",
++        "group"
++      ],
++      "iterations": null,
++      "warnings": [],
++      "sha256": "1e968e25484f51caf413be4470abd5954965cf76c0e0e1c9c38fb82ee3b5663d",
++      "out_of_scale_predictions": 0
++    },
++    {
++      "model": "RandomForest",
++      "fit_completed_at": "2026-12-03T21:59:54.747764",
++      "elapsed_seconds": 0.3779294490814209,
++      "training_n": 16203,
++      "training_countries": 49,
++      "test_n": 1789,
++      "features": [
++        "age",
++        "gender",
++        "group"
++      ],
++      "iterations": null,
++      "warnings": [],
++      "sha256": "5e38a1193351419513db8b84e8d65c69112b82cafe59c5e4debcb1c9710bd72d",
++      "out_of_scale_predictions": 0
++    },
++    {
++      "model": "MLP",
++      "fit_completed_at": "2026-12-03T21:59:56.670719",
++      "elapsed_seconds": 1.9154393672943115,
++      "training_n": 16203,
++      "training_countries": 49,
++      "test_n": 1789,
++      "features": [
++        "age",
++        "gender",
++        "group"
++      ],
++      "iterations": 73,
++      "warnings": [],
++      "sha256": "7b9cd6bdd66dc75c96a08c1a44a85ce5f64d4dddaa0cd282de08cd31f608d84a",
++      "out_of_scale_predictions": 0
++    }
++  ]
++}
+\ No newline at end of file
+diff --git "a/12\354\260\250/\355\221\234\353\263\270\353\262\224\354\234\204_\353\252\205\354\213\234.json" "b/12\354\260\250/\355\221\234\353\263\270\353\262\224\354\234\204_\353\252\205\354\213\234.json"
+new file mode 100644
+index 0000000..6b9cbb5
+--- /dev/null
++++ "b/12\354\260\250/\355\221\234\353\263\270\353\262\224\354\234\204_\353\252\205\354\213\234.json"
+@@ -0,0 +1 @@
++{"comparison_scope":"원자료의 KOR·CHN·JPN 응답 위치 코드","training_scope":"다른 49개 국가·지역 코드","training_contains_TWN_code_rows":61,"whole_sovereign_country_or_all_territories_holdout_claim":false,"nationality_or_language_as_country_proxy":false,"independently_verified_domestic_residence":false}
+\ No newline at end of file
+diff --git "a/12\354\260\250/\355\225\231\354\212\265\354\240\204_\352\263\240\354\240\225\354\204\244\352\263\204.json" "b/12\354\260\250/\355\225\231\354\212\265\354\240\204_\352\263\240\354\240\225\354\204\244\352\263\204.json"
+new file mode 100644
+index 0000000..5390122
+--- /dev/null
++++ "b/12\354\260\250/\355\225\231\354\212\265\354\240\204_\352\263\240\354\240\225\354\204\244\352\263\204.json"
+@@ -0,0 +1,85 @@
++{
++  "stage": "design_fixed_before_any_12th_round_fit",
++  "created_at": "2026-12-03T21:53:30.663605",
++  "topic_candidate": "압박적 공익 메시지에 대한 반발 예측의 국가 간 전이: 한중일 설문 응답 위치 표본을 이용한 외부 평가",
++  "source": "OSF gvw56, CC BY 4.0, participant + general + study3, official hashes",
++  "not_preregistered": true,
++  "source_data_and_item_distributions_already_inspected": true,
++  "no_performance_results_inspected": true,
++  "target": "8 - mean(C3_defy_aggravating, C3_defy_intrusion, C3_defy_opposite, C3_defy_resist); all 4 in 1..7 required",
++  "eligibility": [
++    "country is a single canonical country; exclude missing/multi-country",
++    "valid group 1,2,3",
++    "age 18..100 available from verified general survey field",
++    "source duplicate flag FALSE",
++    "exclude ambiguous or conflicting repeated uid-item answers"
++  ],
++  "holdout": [
++    "KOR",
++    "CHN",
++    "JPN"
++  ],
++  "training_country_min_eligible_n": 30,
++  "country_weighting": "equal total weight per eligible non-target country",
++  "input_sets": {
++    "demographic_message": [
++      "age",
++      "gender",
++      "education_if_verified_single_common_item",
++      "C3_group"
++    ],
++    "pre_message_context": [
++      "same demographic_message fields",
++      "C3_socdistc",
++      "C3_avoid_crowdsc",
++      "C3_avoid_friendsc",
++      "C3_avoid_shoppingc"
++    ]
++  },
++  "context_timing_gate": "verify questionnaire order or recorded relative display order before using current-behavior features; if unresolved omit context models and report reason",
++  "forbidden_inputs": [
++    "country",
++    "language",
++    "id",
++    "timestamps",
++    "post-message motivation",
++    "manipulation checks",
++    "other outcome responses"
++  ],
++  "preprocessing": "train-only numeric median+standardization; categorical training one-hot unknown-ignore",
++  "models": {
++    "Mean": "DummyRegressor mean",
++    "Ridge": "alpha=10",
++    "RandomForest": "100 estimators, max_depth=10, min_samples_leaf=50, n_jobs=2",
++    "MLP": "hidden=(32,16), alpha=1, learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20"
++  },
++  "seed": 20261203,
++  "primary_metrics": [
++    "MAE",
++    "RMSE",
++    "R2",
++    "mean_bias"
++  ],
++  "comparison": "each model vs same-input Mean on identical held-out rows; lower RMSE preferred descriptively, no target tuning",
++  "balanced_subset": "within each assigned condition select same smallest target-country n by SHA256(seed,uid); no replacement, preserve all-target evaluation too",
++  "no_confirmatory_claims": [
++    "national representativeness",
++    "culture causality",
++    "commercial advertising response",
++    "real-world behavior",
++    "publication readiness"
++  ],
++  "models_fit": 0,
++  "pre_fit_amendment": {
++    "time": "2026-12-03T21:59:03.791200",
++    "consent": "primary or ZPID form choice1=yes, no explicit no; source original Korean consent sheet verified before fitting",
++    "inputs": [
++      "age",
++      "gender",
++      "C3_group"
++    ],
++    "context_model_omitted": true,
++    "models_planned": 4,
++    "performance_results_seen": false
++  }
++}
+\ No newline at end of file
+diff --git "a/12\354\260\250/\355\225\231\354\212\265\354\240\204_\354\236\220\353\243\214\353\266\204\355\225\240\352\262\200\354\246\235.json" "b/12\354\260\250/\355\225\231\354\212\265\354\240\204_\354\236\220\353\243\214\353\266\204\355\225\240\352\262\200\354\246\235.json"
+new file mode 100644
+index 0000000..926c0cc
+--- /dev/null
++++ "b/12\354\260\250/\355\225\231\354\212\265\354\240\204_\354\236\220\353\243\214\353\266\204\355\225\240\352\262\200\354\246\235.json"
+@@ -0,0 +1,36 @@
++{
++  "created_at": "2026-12-03T21:59:06.350177",
++  "eligible_before_country_threshold": 18169,
++  "train_n": 16203,
++  "train_countries": 49,
++  "target_n": {
++    "Korea (the Republic of) - KOR": 283,
++    "China - CHN": 460,
++    "Japan - JPN": 1046
++  },
++  "balanced_each": 283,
++  "balanced_conditions": {
++    "1": 111,
++    "2": 87,
++    "3": 85
++  },
++  "sequential_exclusions": {
++    "country_missing_or_ambiguous": 401,
++    "outcome_or_group_incomplete": 817,
++    "age_missing_or_invalid": 292,
++    "age_outside_18_100": 141,
++    "explicit_consent_not_confirmed": 213,
++    "conflicting_age_or_consent": 1,
++    "participant_unmatched": 1
++  },
++  "input_fields": [
++    "age",
++    "gender",
++    "group"
++  ],
++  "consent": "At least one consent-form variant equals 1 and none equals 2; Korean original questionnaire confirms both choice1=yes.",
++  "context_omitted": "Questionnaire order is baseline-first but recorded shown-relative times did not establish consistent pre-exposure timing; omitted before fitting.",
++  "education_omitted": "Cross-language harmonization not sufficiently verified.",
++  "dataset_sha256": "cbd5586283523f3032503fab1705d630a46a6c82cd074fa4a68fe4520ccbeb60",
++  "new_model_fits": 0
++}
+\ No newline at end of file
+diff --git "a/13\354\260\250/README.md" "b/13\354\260\250/README.md"
+new file mode 100644
+index 0000000..a881486
+--- /dev/null
++++ "b/13\354\260\250/README.md"
+@@ -0,0 +1,13 @@
++# 13차 · 학습 위치 제외 범위 민감도
++
++[English](../en/docs/round13.md)
++
++| 읽기 수준 | 이 차수에서 읽을 내용 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/차수설명.md#reading-level-1) | 질문과 결과 |
++| [LEVEL 2 - Explorer](docs/차수설명.md#reading-level-2) | 표본·입력·처리 순서 |
++| [LEVEL 3 - Practitioner](docs/차수설명.md#reading-level-3) | 실제 모듈·설정·실행 전제 |
++| [LEVEL 4 - Advanced](docs/차수설명.md#reading-level-4) | 관련 차수와 차이·실패 해석 |
++| [LEVEL 5 - Expert](docs/차수설명.md#reading-level-5) | 원 집계·정밀 수치·추론 한계 |
++
++[코드·파일 구조](docs/code-map.md) · [차수 비교](docs/차수비교.md)
+diff --git "a/13\354\260\250/docs/code-map.md" "b/13\354\260\250/docs/code-map.md"
+new file mode 100644
+index 0000000..3ce1765
+--- /dev/null
++++ "b/13\354\260\250/docs/code-map.md"
+@@ -0,0 +1,17 @@
++# 13차 코드·파일 구조
++
++| 파일 | 역할 | 바이트·SHA-256 |
++|---|---|---|
++| [measure_and_compare.py](../measure_and_compare.py) | 실행·검증 코드 | 2852 / `4817bc01066f327a61e93ad101293373caa145009089ac045e1e787e68d8cc19` |
++| [train_transfer.py](../train_transfer.py) | 실행·검증 코드 | 4964 / `5fefcf898b2c668e108229b321c475b370a5c5519301aa8c9f32746d15f04a00` |
++| [verify_transfer.py](../verify_transfer.py) | 실행·검증 코드 | 3867 / `b88faccfaa9264eb9f2610d6633eefa4e9e1e2034138e7adbfa4bee9c1f3327d` |
++| [설계시점_명시.json](../설계시점_명시.json) | 설계·집계·산술 검증 | 273 / `51f5ad426ba6a888056b15c43eeb9f0b4ae27d8a8f2714faefbd0a435a49f58b` |
++| [학습전_고정설계.json](../학습전_고정설계.json) | 설계·집계·산술 검증 | 833 / `01725b35aeb68256d5256ccc64f4596281e70ec09253dc17a0ec5f6d82e385fb` |
++| [결과/再計算検証.json](../결과/再計算検証.json) | 설계·집계·산술 검증 | 336 / `53e0d10c1388fa62108bf40715845d26588d2778829bb95bc1edd52dd93c4c25` |
++| [결과/測定分布.json](../결과/測定分布.json) | 설계·집계·산술 검증 | 11386 / `a5958768a256beaf43303631c2b4261f097be7438e64997ef8e353cbdbe3181b` |
++| [결과/評価.json](../결과/評価.json) | 설계·집계·산술 검증 | 7983 / `67d777d563c72df69e10106930db2b25fac359365c1c90f70f2755f0f718e240` |
++| [결과/適合記録.json](../결과/適合記録.json) | 설계·집계·산술 검증 | 2109 / `d49823cdba128a5fea90b84a3da367ba51c7dc8434fdbdd6fd07dd3d459e9e2a` |
++| [결과/除外範囲_比較.json](../결과/除外範囲_比較.json) | 설계·집계·산술 검증 | 6803 / `3347504ef63439bab13725681d7e699b8b483fc009651d95055196300704a08a` |
++| [결과/측정과차이_교차검증.json](../결과/측정과차이_교차검증.json) | 설계·집계·산술 검증 | 319 / `7725dada2cbb36d579ae88da2fa2c8f548446abf8a5a0fe35da8f381f9f0c69c` |
++
++[수준별 설명](차수설명.md)
+diff --git "a/13\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md" "b/13\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+new file mode 100644
+index 0000000..aee35c3
+--- /dev/null
++++ "b/13\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+@@ -0,0 +1,12 @@
++# 13차 변경 비교
++
++| 항목 | 이 차수 |
++|---|---|
++| 연결 | 12차와 평가 표본을 고정한 채 학습에서 TWN61행을 제외한 차이를 비교합니다. |
++| 입력 | HKG·MAC·TWN·PRK를 추가 제외하며 실제 제거61행, 학습16,142행·48위치입니다. 평가는12차와 같은1,789행·균형849행입니다. |
++| 계산·결과 | 네 모델 적합·평가표24행·직전 차이24개입니다. 새 참여자는 0명입니다. |
++| 해석 경계 | 12차 결과를 본 뒤의 민감도 분석입니다. 코드 제외 범위를 정치적 국가 정의나 확증적 사전등록으로 해석하지 않습니다. |
++
++[전체 파일 추가·수정 비교](../../docs/changes/consumer1-15-full.md) · [상세 설명](차수설명.md)
++
++공개 저장소에는 앞 차수의 산출물을 이 폴더에 복제하지 않고, 이 차수의 코드·집계와 설명만 넣었습니다.
+diff --git "a/13\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/13\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..1957f8d
+--- /dev/null
++++ "b/13\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+@@ -0,0 +1,183 @@
++# 차수 13 · 학습 위치 제외 범위 민감도
++
++[English](../../en/docs/round13.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[프로젝트](../../docs/읽기안내/레벨1.md) · [이전: 12](../../12차/docs/차수설명.md#reading-level-1) · [다음: 14](../../14차/docs/차수설명.md#reading-level-1)
++
++| 질문 | 확인한 결과 |
++|---|---|
++| 학습 위치의 제외 범위를 넓혀도 결과가 유지되는지 확인했습니다. | 네 모델 적합·평가표24행·직전 차이24개입니다. 새 참여자는 0명입니다. |
++
++**해석.** 12차 결과를 본 뒤의 민감도 분석입니다. 코드 제외 범위를 정치적 국가 정의나 확증적 사전등록으로 해석하지 않습니다.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[프로젝트](../../docs/읽기안내/레벨2.md) · [이전: 12](../../12차/docs/차수설명.md#reading-level-2) · [다음: 14](../../14차/docs/차수설명.md#reading-level-2)
++
++| 구성 | 집계·사용 범위 |
++|---|---|
++| 자료 | HKG·MAC·TWN·PRK를 추가 제외하며 실제 제거61행, 학습16,142행·48위치입니다. 평가는12차와 같은1,789행·균형849행입니다. |
++| 입력·처리 | 기존 입력과 평가 절차를 유지하고 학습 제외 범위를 바꿉니다. |
++| 출력 | 네 모델 적합·평가표24행·직전 차이24개입니다. 새 참여자는 0명입니다. |
++
++**순서:** 적격 입력 확인 → 이 차수의 고정 절차 적용 → 산출물 계산·대조입니다. GitHub 정리 과정에서 실험을 새로 실행했다는 뜻은 아닙니다.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[프로젝트](../../docs/읽기안내/레벨3.md) · [이전: 12](../../12차/docs/차수설명.md#reading-level-3) · [다음: 14](../../14차/docs/차수설명.md#reading-level-3)
++
++| 구현 | 세부 설정 |
++|---|---|
++| 설정 | 척도 alpha K=.910/C=.917/J=.923은 내적 일관성 지표이며 측정동일성 검정이 아닙니다. |
++| 입력 계약 | 기존 입력과 평가 절차를 유지하고 학습 제외 범위를 바꿉니다. |
++
++| 모듈 | 함수·소스 행 | 공개 복사본 |
++|---|---|---|
++| [measure_and_compare.py](../measure_and_compare.py) | `read` L10–12 | 원바이트 동일 |
++| [train_transfer.py](../train_transfer.py) | 최상위 실행 코드: 점검 목적으로 import하지 않습니다. | 공개용 경로·원고 생성 분리 |
++| [verify_transfer.py](../verify_transfer.py) | `read` L9–11 | 원바이트 동일 |
++
++**실행 전제.** [환경·입력 계약](../../docs/REPRODUCIBILITY.md)을 먼저 확인합니다. 응답자별 자료·개별 예측·적합 모델은 포함하지 않았으며 일부 검증에는 원래 실행 메타데이터도 필요합니다. 의존성 설치만으로 실험이 재현되지는 않습니다.
++
++### 실제 소스 설정
++
++| 모듈 | 행 | 실제 생성자·seed |
++|---|---|---|
++| train_transfer.py | L39–39 | DummyRegressor(strategy='mean') |
++| train_transfer.py | L40–40 | Ridge(alpha=10) |
++| train_transfer.py | L41–41 | RandomForestRegressor(n_estimators=100, max_depth=10, min_samples_leaf=50, random_state=20261203, n_jobs=2) |
++| train_transfer.py | L42–42 | MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1, learning_rate_init=.001, max_iter=300, early_stopping=True, n_iter_no_change=20, random_state=20261203) |
++
++<details>
++<summary>고정 설계의 전체 필드</summary>
++
++| 파일 | 필드 | 원 값 |
++|---|---|---|
++| 학습전_고정설계.json | created_at | "2026-12-03T22:11:47.473868" |
++| 학습전_고정설계.json | purpose | "학습 제외 위치 코드 범위 확대 민감도; 원자료의 정치적·행정적 분류를 재정의하지 않음" |
++| 학습전_고정설계.json | source_round | 12 |
++| 학습전_고정설계.json | source_sha256 | "cbd5586283523f3032503fab1705d630a46a6c82cd074fa4a68fe4520ccbeb60" |
++| 학습전_고정설계.json | excluded_training_location_codes | ["KOR", "JPN", "CHN", "HKG", "MAC", "TWN", "PRK"] |
++| 학습전_고정설계.json | newly_removed_rows | 61 |
++| 학습전_고정설계.json | new_target_participants | 0 |
++| 학습전_고정설계.json | training_n | 16142 |
++| 학습전_고정설계.json | training_location_codes | 48 |
++| 학습전_고정설계.json | evaluation_n | 1789 |
++| 학습전_고정설계.json | target_rows_and_balanced_flags_unchanged | true |
++| 학습전_고정설계.json | settings_and_seed_unchanged_from_round12 | true |
++| 학습전_고정설계.json | model_fits_planned | 4 |
++| 학습전_고정설계.json | performance_seen_before_design | false |
++| 학습전_고정설계.json | national_representativeness_or_measurement_invariance_not_established | true |
++
++</details>
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[프로젝트](../../docs/읽기안내/레벨4.md) · [이전: 12](../../12차/docs/차수설명.md#reading-level-4) · [다음: 14](../../14차/docs/차수설명.md#reading-level-4)
++
++| 구분 | 이 차수의 내용 |
++|---|---|
++| 직전·관련 차수와 차이 | 12차와 평가 표본을 고정한 채 학습에서 TWN61행을 제외한 차이를 비교합니다. |
++| 결과 근거 | 네 모델 적합·평가표24행·직전 차이24개입니다. 새 참여자는 0명입니다. |
++| 실패·해석 경계 | 12차 결과를 본 뒤의 민감도 분석입니다. 코드 제외 범위를 정치적 국가 정의나 확증적 사전등록으로 해석하지 않습니다. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[프로젝트](../../docs/읽기안내/레벨5.md) · [이전: 12](../../12차/docs/차수설명.md#reading-level-5) · [다음: 14](../../14차/docs/차수설명.md#reading-level-5)
++
++| 기술 판단 | 근거·경계 |
++|---|---|
++| 관측 단위 | HKG·MAC·TWN·PRK를 추가 제외하며 실제 제거61행, 학습16,142행·48위치입니다. 평가는12차와 같은1,789행·균형849행입니다. |
++| 수치·설정 | 척도 alpha K=.910/C=.917/J=.923은 내적 일관성 지표이며 측정동일성 검정이 아닙니다. |
++| 추론 범위 | 12차 결과를 본 뒤의 민감도 분석입니다. 코드 제외 범위를 정치적 국가 정의나 확증적 사전등록으로 해석하지 않습니다. |
++
++### 원본 집계 산출물
++
++| 산출물 | 바이트 | SHA-256 |
++|---|---|---|
++| [설계시점_명시.json](../설계시점_명시.json) | 273 | `51f5ad426ba6a888056b15c43eeb9f0b4ae27d8a8f2714faefbd0a435a49f58b` |
++| [학습전_고정설계.json](../학습전_고정설계.json) | 833 | `01725b35aeb68256d5256ccc64f4596281e70ec09253dc17a0ec5f6d82e385fb` |
++| [결과/再計算検証.json](../결과/再計算検証.json) | 336 | `53e0d10c1388fa62108bf40715845d26588d2778829bb95bc1edd52dd93c4c25` |
++| [결과/測定分布.json](../결과/測定分布.json) | 11386 | `a5958768a256beaf43303631c2b4261f097be7438e64997ef8e353cbdbe3181b` |
++| [결과/評価.json](../결과/評価.json) | 7983 | `67d777d563c72df69e10106930db2b25fac359365c1c90f70f2755f0f718e240` |
++| [결과/適合記録.json](../결과/適合記録.json) | 2109 | `d49823cdba128a5fea90b84a3da367ba51c7dc8434fdbdd6fd07dd3d459e9e2a` |
++| [결과/除外範囲_比較.json](../결과/除外範囲_比較.json) | 6803 | `3347504ef63439bab13725681d7e699b8b483fc009651d95055196300704a08a` |
++| [결과/측정과차이_교차검증.json](../결과/측정과차이_교차검증.json) | 319 | `7725dada2cbb36d579ae88da2fa2c8f548446abf8a5a0fe35da8f381f9f0c69c` |
++
++위 집계 파일은 선정한 로컬 원본과 바이트 단위로 같습니다. 반올림한 설명 대신 링크된 파일에서 전체 정밀도를 확인할 수 있습니다. 이번 게시 검증은 소스 일치·산술·문서 대조이며 새 과학 실험의 실행 검증을 대신하지 않습니다.
++
++### 실제 소스 설정
++
++| 모듈 | 행 | 실제 생성자·seed |
++|---|---|---|
++| train_transfer.py | L39–39 | DummyRegressor(strategy='mean') |
++| train_transfer.py | L40–40 | Ridge(alpha=10) |
++| train_transfer.py | L41–41 | RandomForestRegressor(n_estimators=100, max_depth=10, min_samples_leaf=50, random_state=20261203, n_jobs=2) |
++| train_transfer.py | L42–42 | MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1, learning_rate_init=.001, max_iter=300, early_stopping=True, n_iter_no_change=20, random_state=20261203) |
++
++<details>
++<summary>고정 설계의 전체 필드</summary>
++
++| 파일 | 필드 | 원 값 |
++|---|---|---|
++| 학습전_고정설계.json | created_at | "2026-12-03T22:11:47.473868" |
++| 학습전_고정설계.json | purpose | "학습 제외 위치 코드 범위 확대 민감도; 원자료의 정치적·행정적 분류를 재정의하지 않음" |
++| 학습전_고정설계.json | source_round | 12 |
++| 학습전_고정설계.json | source_sha256 | "cbd5586283523f3032503fab1705d630a46a6c82cd074fa4a68fe4520ccbeb60" |
++| 학습전_고정설계.json | excluded_training_location_codes | ["KOR", "JPN", "CHN", "HKG", "MAC", "TWN", "PRK"] |
++| 학습전_고정설계.json | newly_removed_rows | 61 |
++| 학습전_고정설계.json | new_target_participants | 0 |
++| 학습전_고정설계.json | training_n | 16142 |
++| 학습전_고정설계.json | training_location_codes | 48 |
++| 학습전_고정설계.json | evaluation_n | 1789 |
++| 학습전_고정설계.json | target_rows_and_balanced_flags_unchanged | true |
++| 학습전_고정설계.json | settings_and_seed_unchanged_from_round12 | true |
++| 학습전_고정설계.json | model_fits_planned | 4 |
++| 학습전_고정설계.json | performance_seen_before_design | false |
++| 학습전_고정설계.json | national_representativeness_or_measurement_invariance_not_established | true |
++
++</details>
++
++### 실제 평가 지표
++
++**MAE·RMSE·Brier는 낮을수록 좋습니다.** 아래 값은 반올림했으며 원 JSON에 전체 정밀도를 보존합니다. 분모·프로토콜별 행을 구분해야 하며, 특히 8차의 conditional_users와 conditional_stress는 추정 대상이 다릅니다.
++
++| Model | Location / dataset | Sample | Protocol / variant | n | MAE | RMSE | Brier |
++|---|---|---|---|---|---|---|---|
++| Mean | China - CHN | full | — | 460 | 1.28090576 | 1.53673331 | — |
++| Mean | Japan - JPN | full | — | 1046 | 1.22936567 | 1.41700216 | — |
++| Mean | Korea (the Republic of) - KOR | full | — | 283 | 1.37039074 | 1.58321251 | — |
++| Mean | China - CHN | balanced | — | 283 | 1.26668122 | 1.5283265 | — |
++| Mean | Japan - JPN | balanced | — | 283 | 1.22657503 | 1.43996078 | — |
++| Mean | Korea (the Republic of) - KOR | balanced | — | 283 | 1.37039074 | 1.58321251 | — |
++| Ridge | China - CHN | full | — | 460 | 1.29600592 | 1.55570866 | — |
++| Ridge | Japan - JPN | full | — | 1046 | 1.21567247 | 1.40382576 | — |
++| Ridge | Korea (the Republic of) - KOR | full | — | 283 | 1.36882463 | 1.58984867 | — |
++| Ridge | China - CHN | balanced | — | 283 | 1.26994898 | 1.538151 | — |
++| Ridge | Japan - JPN | balanced | — | 283 | 1.20669644 | 1.42308666 | — |
++| Ridge | Korea (the Republic of) - KOR | balanced | — | 283 | 1.36882463 | 1.58984867 | — |
++| RandomForest | China - CHN | full | — | 460 | 1.29442414 | 1.56953671 | — |
++| RandomForest | Japan - JPN | full | — | 1046 | 1.22472973 | 1.42137671 | — |
++| RandomForest | Korea (the Republic of) - KOR | full | — | 283 | 1.37394703 | 1.60633365 | — |
++| RandomForest | China - CHN | balanced | — | 283 | 1.25959853 | 1.53924617 | — |
++| RandomForest | Japan - JPN | balanced | — | 283 | 1.22151567 | 1.44326701 | — |
++| RandomForest | Korea (the Republic of) - KOR | balanced | — | 283 | 1.37394703 | 1.60633365 | — |
++| MLP | China - CHN | full | — | 460 | 1.30140772 | 1.55657145 | — |
++| MLP | Japan - JPN | full | — | 1046 | 1.21691445 | 1.40335752 | — |
++| MLP | Korea (the Republic of) - KOR | full | — | 283 | 1.3802318 | 1.59315333 | — |
++| MLP | China - CHN | balanced | — | 283 | 1.2774627 | 1.53947978 | — |
++| MLP | Japan - JPN | balanced | — | 283 | 1.21590237 | 1.42891964 | — |
++| MLP | Korea (the Republic of) - KOR | balanced | — | 283 | 1.3802318 | 1.59315333 | — |
+diff --git "a/13\354\260\250/measure_and_compare.py" "b/13\354\260\250/measure_and_compare.py"
+new file mode 100644
+index 0000000..c6b7e5b
+--- /dev/null
++++ "b/13\354\260\250/measure_and_compare.py"
+@@ -0,0 +1,58 @@
++import csv
++import json
++import statistics
++from collections import Counter
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++PREV = ROOT.parent / '12차'
++OUT = ROOT / '결과'
++def read(path):
++    with path.open(encoding='utf-8-sig', newline='') as stream:
++        return list(csv.DictReader(stream))
++
++old = read(PREV / '고정_학습평가자료.csv')
++new = read(ROOT / '고정_학습평가자료.csv')
++old_target = [r for r in old if r['split'] == 'target_test']
++target = [r for r in new if r['split'] == 'target_test']
++assert target == old_target
++items = ['C3_defy_aggravating', 'C3_defy_intrusion', 'C3_defy_opposite', 'C3_defy_resist']
++summary, distribution = [], []
++for country in sorted({r['country'] for r in target}):
++    rows = [r for r in target if r['country'] == country]
++    scores = [float(r['defiance']) for r in rows]
++    totals = [sum(8 - int(r[k]) for k in items) for r in rows]
++    for row, total in zip(rows, totals):
++        assert abs(float(row['defiance']) - total/4) < 1e-12
++    alpha = 4/3 * (1 - sum(statistics.variance(8-int(r[k]) for r in rows) for k in items) / statistics.variance(totals))
++    summary.append({
++        'country': country, 'n': len(rows), 'alpha': alpha,
++        'floor_n': sum(s == 1 for s in scores),
++        'ceiling_n': sum(s == 7 for s in scores),
++        'floor_percent': 100*sum(s == 1 for s in scores)/len(rows),
++        'ceiling_percent': 100*sum(s == 7 for s in scores)/len(rows),
++        'mean_score': statistics.mean(scores),
++    })
++    for item in items:
++        counts = Counter(8-int(r[item]) for r in rows)
++        for value in range(1, 8):
++            distribution.append({'country':country,'item':item,'score':value,'n':counts[value]})
++
++previous = json.loads((PREV / '결과/評価.json').read_text(encoding='utf-8'))
++current = json.loads((OUT / '評価.json').read_text(encoding='utf-8'))
++index = {(r['model'],r['country'],r['subset']):r for r in previous}
++comparisons = []
++for row in current:
++    earlier = index[row['model'], row['country'], row['subset']]
++    assert row['n'] == earlier['n']
++    comparisons.append({
++        'model':row['model'],'country':row['country'],'subset':row['subset'],'n':row['n'],
++        'round12_rmse':earlier['rmse'],'round13_rmse':row['rmse'],
++        'delta_13_minus_12':row['rmse']-earlier['rmse'],
++        'round13_r2':row['r2'],
++    })
++
++(OUT / '測定分布.json').write_text(json.dumps({'summaries':summary,'item_distributions':distribution,'formal_measurement_invariance_test':False,'sampling_weights_applied':False},ensure_ascii=False,indent=2),encoding='utf-8')
++(OUT / '除外範囲_比較.json').write_text(json.dumps(comparisons,ensure_ascii=False,indent=2),encoding='utf-8')
++print(json.dumps(summary,ensure_ascii=False))
++print(json.dumps([r for r in comparisons if r['subset']=='full' and r['model']=='MLP'],ensure_ascii=False))
+diff --git "a/13\354\260\250/train_transfer.py" "b/13\354\260\250/train_transfer.py"
+new file mode 100644
+index 0000000..b52b177
+--- /dev/null
++++ "b/13\354\260\250/train_transfer.py"
+@@ -0,0 +1,89 @@
++import os
++os.environ['OMP_NUM_THREADS'] = '2'
++os.environ['MKL_NUM_THREADS'] = '2'
++import sys
++# Install dependencies from the public requirements or R package notes.
++import datetime
++import hashlib
++import json
++import time
++import warnings
++from pathlib import Path
++import joblib
++import numpy as np
++import pandas as pd
++import sklearn
++from sklearn.compose import ColumnTransformer
++from sklearn.dummy import DummyRegressor
++from sklearn.ensemble import RandomForestRegressor
++from sklearn.linear_model import Ridge
++from sklearn.neural_network import MLPRegressor
++from sklearn.pipeline import Pipeline
++from sklearn.preprocessing import OneHotEncoder, StandardScaler
++
++ROOT = Path(__file__).resolve().parent
++OUT = ROOT / '결과'
++OUT.mkdir(exist_ok=True)
++source = ROOT / '고정_학습평가자료.csv'
++data = pd.read_csv(source, dtype={'unique_id': str, 'gender': str, 'group': str})
++assert data.unique_id.is_unique
++train = data[data.split == 'foreign_train'].copy()
++test = data[data.split == 'target_test'].copy()
++assert set(train.country).isdisjoint(set(test.country))
++assert set(train.unique_id).isdisjoint(set(test.unique_id))
++assert len(train) == 16142 and len(test) == 1789
++features = ['age', 'gender', 'group']
++weights = train.country.map(len(train) / (train.country.nunique() * train.country.value_counts())).to_numpy()
++assert np.isclose(weights.mean(), 1)
++models = {
++    'Mean': DummyRegressor(strategy='mean'),
++    'Ridge': Ridge(alpha=10),
++    'RandomForest': RandomForestRegressor(n_estimators=100, max_depth=10, min_samples_leaf=50, random_state=20261203, n_jobs=2),
++    'MLP': MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1, learning_rate_init=.001, max_iter=300, early_stopping=True, n_iter_no_change=20, random_state=20261203),
++}
++receipts, metrics = [], []
++for name, estimator in models.items():
++    preprocessing = ColumnTransformer([
++        ('age', StandardScaler(), ['age']),
++        ('categories', OneHotEncoder(handle_unknown='ignore', sparse_output=False), ['gender', 'group']),
++    ])
++    pipeline = Pipeline([('preprocessing', preprocessing), ('model', estimator)])
++    start = time.time()
++    with warnings.catch_warnings(record=True) as captured:
++        warnings.simplefilter('always')
++        pipeline.fit(train[features], train.defiance, model__sample_weight=weights)
++    prediction = pipeline.predict(test[features])
++    assert np.isfinite(prediction).all()
++    prediction_frame = test[['unique_id', 'country', 'balanced', 'defiance']].copy()
++    prediction_frame['prediction'] = prediction
++    prediction_frame.to_csv(OUT / (name + '_predictions.csv'), index=False, encoding='utf-8-sig')
++    model_path = OUT / (name + '.joblib')
++    joblib.dump(pipeline, model_path)
++    receipts.append({
++        'model': name, 'fit_completed_at': datetime.datetime.now().isoformat(),
++        'elapsed_seconds': time.time() - start, 'training_n': len(train),
++        'training_countries': train.country.nunique(), 'test_n': len(test),
++        'features': features, 'iterations': getattr(estimator, 'n_iter_', None),
++        'warnings': [str(x.message) for x in captured],
++        'sha256': hashlib.sha256(model_path.read_bytes()).hexdigest(),
++        'out_of_scale_predictions': int(((prediction < 1) | (prediction > 7)).sum()),
++    })
++    for subset, frame in [('full', prediction_frame), ('balanced', prediction_frame[prediction_frame.balanced])]:
++        for country, group in frame.groupby('country'):
++            y, p = group.defiance.to_numpy(), group.prediction.to_numpy()
++            errors = p - y
++            sse = np.sum(errors ** 2)
++            denominator = np.sum((y - y.mean()) ** 2)
++            metrics.append({
++                'model': name, 'subset': subset, 'country': country, 'n': len(group),
++                'mae': float(np.abs(errors).mean()), 'rmse': float(np.sqrt(np.mean(errors**2))),
++                'r2': float(1 - sse / denominator), 'mean_bias': float(errors.mean()),
++                'observed_mean': float(y.mean()), 'predicted_mean': float(p.mean()),
++            })
++    (OUT / '進行.json').write_text(json.dumps({'stage': 'running', 'completed_fits': len(receipts), 'planned_fits': 4}, ensure_ascii=False, indent=2), encoding='utf-8')
++    print(json.dumps(receipts[-1], ensure_ascii=False), flush=True)
++payload = {'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'sklearn_version': sklearn.__version__, 'numpy_version': np.__version__, 'fit_receipts': receipts}
++(OUT / '適合記録.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
++(OUT / '評価.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding='utf-8')
++(OUT / '進行.json').write_text(json.dumps({'stage': 'complete', 'completed_fits': 4, 'planned_fits': 4, 'metric_rows': len(metrics)}, ensure_ascii=False, indent=2), encoding='utf-8')
++print(json.dumps(metrics, ensure_ascii=False), flush=True)
+diff --git "a/13\354\260\250/verify_transfer.py" "b/13\354\260\250/verify_transfer.py"
+new file mode 100644
+index 0000000..d7ee3b5
+--- /dev/null
++++ "b/13\354\260\250/verify_transfer.py"
+@@ -0,0 +1,81 @@
++import csv
++import hashlib
++import json
++import math
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++OUT = ROOT / '결과'
++def read(path):
++    with path.open(encoding='utf-8-sig', newline='') as stream:
++        return list(csv.DictReader(stream))
++
++source_path = ROOT / '고정_학습평가자료.csv'
++source = read(source_path)
++by_id = {r['unique_id']: r for r in source}
++assert len(by_id) == len(source)
++training = [r for r in source if r['split'] == 'foreign_train']
++target = [r for r in source if r['split'] == 'target_test']
++assert len(training) == 16142 and len(target) == 1789
++assert len({r['country'] for r in training}) == 48
++assert {r['country'] for r in training}.isdisjoint({r['country'] for r in target})
++assert {r['unique_id'] for r in training}.isdisjoint({r['unique_id'] for r in target})
++people = {r['unique_id']: r for r in read(ROOT.parent / '11차' / '참가자_선택필드.csv')}
++general = {}
++for row in read(ROOT.parent / '11차' / '一般설문_나이동의학력_선택필드.csv'):
++    if row['item_name'] in ['C0_age', 'C0_consent_form', 'C0_consent_form_ZPID']:
++        general.setdefault(row['unique_id'], {})[row['item_name']] = row['answer']
++for row in source:
++    uid = row['unique_id']
++    assert row['country'] == people[uid]['country']
++    assert people[uid]['duplicates'] == 'FALSE'
++    assert float(row['age']) == float(general[uid]['C0_age'])
++    assert 18 <= float(row['age']) <= 100
++    consent = [general[uid].get(k) for k in ['C0_consent_form', 'C0_consent_form_ZPID']]
++    assert '1' in consent and '2' not in consent
++
++receipt = json.loads((OUT / '適合記録.json').read_text(encoding='utf-8'))
++assert hashlib.sha256(source_path.read_bytes()).hexdigest() == receipt['source_sha256']
++predictions = {}
++for fit in receipt['fit_receipts']:
++    name = fit['model']
++    assert hashlib.sha256((OUT / (name + '.joblib')).read_bytes()).hexdigest() == fit['sha256']
++    rows = read(OUT / (name + '_predictions.csv'))
++    assert len(rows) == len(target)
++    assert {r['unique_id'] for r in rows} == {r['unique_id'] for r in target}
++    for row in rows:
++        assert row['country'] == by_id[row['unique_id']]['country']
++        assert float(row['defiance']) == float(by_id[row['unique_id']]['defiance'])
++        assert row['balanced'] == by_id[row['unique_id']]['balanced']
++    predictions[name] = rows
++
++metrics = json.loads((OUT / '評価.json').read_text(encoding='utf-8'))
++for metric in metrics:
++    rows = [r for r in predictions[metric['model']] if r['country'] == metric['country'] and (metric['subset'] == 'full' or r['balanced'] == 'True')]
++    assert len(rows) == metric['n']
++    y = [float(r['defiance']) for r in rows]
++    p = [float(r['prediction']) for r in rows]
++    mean_y, mean_p = sum(y) / len(y), sum(p) / len(p)
++    sse = sum((a-b)**2 for a,b in zip(y,p))
++    computed = {
++        'mae': sum(abs(a-b) for a,b in zip(y,p)) / len(y),
++        'rmse': math.sqrt(sse / len(y)),
++        'r2': 1 - sse / sum((a-mean_y)**2 for a in y),
++        'mean_bias': mean_p-mean_y,
++        'observed_mean': mean_y, 'predicted_mean': mean_p,
++    }
++    for key, value in computed.items():
++        assert abs(value-metric[key]) < 1e-11, (metric['model'], metric['country'], key)
++
++result = {
++    'metric_rows_recomputed_stdlib': len(metrics),
++    'models_hash_verified': len(receipt['fit_receipts']),
++    'source_matched_training_and_test_rows': len(source),
++    'target_country_training_rows': 0,
++    'prediction_rows_per_model': len(target),
++    'age_and_consent_source_matched': True,
++    'independent_external_reviewer': False,
++    'model_training_uncertainty_estimated': False,
++}
++(OUT / '再計算検証.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
++print(json.dumps(result, ensure_ascii=False))
+diff --git "a/13\354\260\250/\352\262\260\352\263\274/\345\206\215\350\250\210\347\256\227\346\244\234\350\250\274.json" "b/13\354\260\250/\352\262\260\352\263\274/\345\206\215\350\250\210\347\256\227\346\244\234\350\250\274.json"
+new file mode 100644
+index 0000000..a7749cf
+--- /dev/null
++++ "b/13\354\260\250/\352\262\260\352\263\274/\345\206\215\350\250\210\347\256\227\346\244\234\350\250\274.json"
+@@ -0,0 +1,10 @@
++{
++  "metric_rows_recomputed_stdlib": 24,
++  "models_hash_verified": 4,
++  "source_matched_training_and_test_rows": 17931,
++  "target_country_training_rows": 0,
++  "prediction_rows_per_model": 1789,
++  "age_and_consent_source_matched": true,
++  "independent_external_reviewer": false,
++  "model_training_uncertainty_estimated": false
++}
+\ No newline at end of file
+diff --git "a/13\354\260\250/\352\262\260\352\263\274/\346\270\254\345\256\232\345\210\206\345\270\203.json" "b/13\354\260\250/\352\262\260\352\263\274/\346\270\254\345\256\232\345\210\206\345\270\203.json"
+new file mode 100644
+index 0000000..9b9d5d6
+--- /dev/null
++++ "b/13\354\260\250/\352\262\260\352\263\274/\346\270\254\345\256\232\345\210\206\345\270\203.json"
+@@ -0,0 +1,542 @@
++{
++  "summaries": [
++    {
++      "country": "China - CHN",
++      "n": 460,
++      "alpha": 0.9166454644034572,
++      "floor_n": 93,
++      "ceiling_n": 2,
++      "floor_percent": 20.217391304347824,
++      "ceiling_percent": 0.43478260869565216,
++      "mean_score": 2.8076086956521737
++    },
++    {
++      "country": "Japan - JPN",
++      "n": 1046,
++      "alpha": 0.9233566220114141,
++      "floor_n": 238,
++      "ceiling_n": 5,
++      "floor_percent": 22.753346080305928,
++      "ceiling_percent": 0.4780114722753346,
++      "mean_score": 2.648422562141491
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "n": 283,
++      "alpha": 0.9098089594471768,
++      "floor_n": 88,
++      "ceiling_n": 3,
++      "floor_percent": 31.09540636042403,
++      "ceiling_percent": 1.0600706713780919,
++      "mean_score": 2.5114840989399294
++    }
++  ],
++  "item_distributions": [
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_aggravating",
++      "score": 1,
++      "n": 127
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_aggravating",
++      "score": 2,
++      "n": 75
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_aggravating",
++      "score": 3,
++      "n": 99
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_aggravating",
++      "score": 4,
++      "n": 59
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_aggravating",
++      "score": 5,
++      "n": 64
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_aggravating",
++      "score": 6,
++      "n": 28
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_aggravating",
++      "score": 7,
++      "n": 8
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_intrusion",
++      "score": 1,
++      "n": 153
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_intrusion",
++      "score": 2,
++      "n": 91
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_intrusion",
++      "score": 3,
++      "n": 82
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_intrusion",
++      "score": 4,
++      "n": 54
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_intrusion",
++      "score": 5,
++      "n": 46
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_intrusion",
++      "score": 6,
++      "n": 23
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_intrusion",
++      "score": 7,
++      "n": 11
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_opposite",
++      "score": 1,
++      "n": 164
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_opposite",
++      "score": 2,
++      "n": 70
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_opposite",
++      "score": 3,
++      "n": 82
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_opposite",
++      "score": 4,
++      "n": 50
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_opposite",
++      "score": 5,
++      "n": 50
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_opposite",
++      "score": 6,
++      "n": 23
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_opposite",
++      "score": 7,
++      "n": 21
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_resist",
++      "score": 1,
++      "n": 149
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_resist",
++      "score": 2,
++      "n": 75
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_resist",
++      "score": 3,
++      "n": 94
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_resist",
++      "score": 4,
++      "n": 59
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_resist",
++      "score": 5,
++      "n": 44
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_resist",
++      "score": 6,
++      "n": 25
++    },
++    {
++      "country": "China - CHN",
++      "item": "C3_defy_resist",
++      "score": 7,
++      "n": 14
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_aggravating",
++      "score": 1,
++      "n": 386
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_aggravating",
++      "score": 2,
++      "n": 170
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_aggravating",
++      "score": 3,
++      "n": 151
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_aggravating",
++      "score": 4,
++      "n": 219
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_aggravating",
++      "score": 5,
++      "n": 73
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_aggravating",
++      "score": 6,
++      "n": 31
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_aggravating",
++      "score": 7,
++      "n": 16
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_intrusion",
++      "score": 1,
++      "n": 293
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_intrusion",
++      "score": 2,
++      "n": 185
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_intrusion",
++      "score": 3,
++      "n": 155
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_intrusion",
++      "score": 4,
++      "n": 248
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_intrusion",
++      "score": 5,
++      "n": 102
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_intrusion",
++      "score": 6,
++      "n": 45
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_intrusion",
++      "score": 7,
++      "n": 18
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_opposite",
++      "score": 1,
++      "n": 376
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_opposite",
++      "score": 2,
++      "n": 191
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_opposite",
++      "score": 3,
++      "n": 132
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_opposite",
++      "score": 4,
++      "n": 236
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_opposite",
++      "score": 5,
++      "n": 58
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_opposite",
++      "score": 6,
++      "n": 39
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_opposite",
++      "score": 7,
++      "n": 14
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_resist",
++      "score": 1,
++      "n": 410
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_resist",
++      "score": 2,
++      "n": 170
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_resist",
++      "score": 3,
++      "n": 153
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_resist",
++      "score": 4,
++      "n": 212
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_resist",
++      "score": 5,
++      "n": 61
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_resist",
++      "score": 6,
++      "n": 25
++    },
++    {
++      "country": "Japan - JPN",
++      "item": "C3_defy_resist",
++      "score": 7,
++      "n": 15
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_aggravating",
++      "score": 1,
++      "n": 122
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_aggravating",
++      "score": 2,
++      "n": 33
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_aggravating",
++      "score": 3,
++      "n": 25
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_aggravating",
++      "score": 4,
++      "n": 37
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_aggravating",
++      "score": 5,
++      "n": 41
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_aggravating",
++      "score": 6,
++      "n": 16
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_aggravating",
++      "score": 7,
++      "n": 9
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_intrusion",
++      "score": 1,
++      "n": 109
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_intrusion",
++      "score": 2,
++      "n": 44
++    },
++    {
++      "country": "Korea (the Republic of) - KOR",
++      "item": "C3_defy_intrusion",
++      "score": 3,
++      "n": 32
++    },
++    {
++  

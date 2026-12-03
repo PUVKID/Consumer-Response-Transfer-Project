@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://huggingface.co/api/datasets/3RAIN/brand-bias-evaluations",
+    "final": "https://huggingface.co/api/datasets/3RAIN/brand-bias-evaluations",
+    "file": "brand_bias_metadata.json",
+    "bytes": 2114,
+    "sha256": "4a49b91f2a055afcabec867ae95603dadf87d43aca4cf57c3ef2d65330c4f382"
+  },
+  {
+    "url": "https://huggingface.co/datasets/3RAIN/brand-bias-evaluations/raw/main/README.md",
+    "final": "https://huggingface.co/datasets/3RAIN/brand-bias-evaluations/raw/main/README.md",
+    "file": "brand_bias_README.md",
+    "bytes": 15462,
+    "sha256": "347583b88fc4082850752ceb78f2af3673c64cee617c47374ddf89bd745ace8a"
+  },
+  {
+    "url": "https://www.cigionline.org/cigi-ipsos-global-survey-internet-security-and-trust/",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

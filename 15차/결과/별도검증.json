@@ -1,0 +1,12 @@
+{
+  "state": "verified",
+  "source_numeric_rows_compared": 34505,
+  "eligible_rows_source_checked": 15768,
+  "metrics_standard_library_recomputed": 42,
+  "model_hash_reload_prediction_checks": 7,
+  "paired_brier_point_differences_recomputed": 18,
+  "bootstrap_intervals_independently_recomputed": false,
+  "target_training_overlap": 0,
+  "external_researcher_review": false,
+  "sample_sha256": "f4b8415bd30d716782dbcb4b6c0c97150720754b4494e507f62f4482c6e7b5e9"
+}
