@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "PUVKID/Consumer-Response-Transfer-Project",
+  "entries": [
+    {
+      "id": "consumer-response-rounds1-15",
+      "date": "2026-12-05",
+      "not_before": "2026-12-05T09:00:00+09:00",
+      "payload_commit": "aa1b5485aeca6707e1fa02b8faf7f2c42f9b781b",
+      "payload_sha256": "b4b444657d1e596dab9916308b6de96dd607aad05bee50ada9828ddb11e8589c"
+    }
+  ]
+}
