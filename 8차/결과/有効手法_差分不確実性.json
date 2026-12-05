@@ -1,0 +1,626 @@
+[
+  {
+    "architecture": "Mean",
+    "country_code": "china",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -3.8719027983802334e-14,
+    "conditional_bootstrap_95_interval": [
+      -4.177561074847347e-14,
+      -3.552713678800501e-14
+    ],
+    "n": 814,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "china",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -8.138906556626531e-14,
+    "conditional_bootstrap_95_interval": [
+      -8.781539940343753e-14,
+      -7.467825157058038e-14
+    ],
+    "n": 814,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "japan",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": 3.235175681565373e-14,
+    "conditional_bootstrap_95_interval": [
+      3.0140088885197515e-14,
+      3.447836059493855e-14
+    ],
+    "n": 1328,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "japan",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 6.803420360546577e-14,
+    "conditional_bootstrap_95_interval": [
+      6.338426687796852e-14,
+      7.250529661267467e-14
+    ],
+    "n": 1328,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "southkorea",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -5.938257548523089e-15,
+    "conditional_bootstrap_95_interval": [
+      -1.0223144170287595e-14,
+      -1.458603353042016e-15
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "southkorea",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -1.246890521867699e-14,
+    "conditional_bootstrap_95_interval": [
+      -2.1477695101340103e-14,
+      -3.050624886801917e-15
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "china",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -4.0606885670072263e-14,
+    "conditional_bootstrap_95_interval": [
+      -4.430746957068707e-14,
+      -3.709620015383115e-14
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "china",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -8.535820517840581e-14,
+    "conditional_bootstrap_95_interval": [
+      -9.313852371343304e-14,
+      -7.797713983136029e-14
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "japan",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": 3.1651884178774616e-14,
+    "conditional_bootstrap_95_interval": [
+      2.834083542559295e-14,
+      3.496293293195628e-14
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "japan",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 6.656275147923123e-14,
+    "conditional_bootstrap_95_interval": [
+      5.960141384262791e-14,
+      7.352408911583454e-14
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "southkorea",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -5.938257548523089e-15,
+    "conditional_bootstrap_95_interval": [
+      -1.0223144170287595e-14,
+      -1.458603353042016e-15
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Mean",
+    "country_code": "southkorea",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -1.246890521867699e-14,
+    "conditional_bootstrap_95_interval": [
+      -2.1477695101340103e-14,
+      -3.050624886801917e-15
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "china",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -6.575642644833264e-06,
+    "conditional_bootstrap_95_interval": [
+      -0.00010332090660457363,
+      8.467885485420297e-05
+    ],
+    "n": 814,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "china",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -1.5540032467367388e-08,
+    "conditional_bootstrap_95_interval": [
+      -0.0001273263145750524,
+      0.00013631790289232482
+    ],
+    "n": 814,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "japan",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -2.94352704011781e-05,
+    "conditional_bootstrap_95_interval": [
+      -9.520626482617059e-05,
+      4.269521930807262e-05
+    ],
+    "n": 1328,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "japan",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.0001852463932668708,
+    "conditional_bootstrap_95_interval": [
+      8.478642025530611e-05,
+      0.0002904936257087089
+    ],
+    "n": 1328,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "southkorea",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -4.679278432467883e-05,
+    "conditional_bootstrap_95_interval": [
+      -0.000159380130025603,
+      5.568622025213876e-05
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "southkorea",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -0.00010107842852326814,
+    "conditional_bootstrap_95_interval": [
+      -0.00029770398567761106,
+      8.684307692200041e-05
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "china",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -1.71075565721349e-05,
+    "conditional_bootstrap_95_interval": [
+      -0.0001349458824049256,
+      9.709899579433361e-05
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "china",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 3.3934981815557854e-05,
+    "conditional_bootstrap_95_interval": [
+      -0.00012116504806847095,
+      0.00018410550233217114
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "japan",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -4.506406583824527e-05,
+    "conditional_bootstrap_95_interval": [
+      -0.0001222883968329306,
+      3.264176123516579e-05
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "japan",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.00018630587250787712,
+    "conditional_bootstrap_95_interval": [
+      6.336996426223223e-05,
+      0.0003113519947321332
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "southkorea",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -4.679278432467883e-05,
+    "conditional_bootstrap_95_interval": [
+      -0.000159380130025603,
+      5.568622025213876e-05
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "Logistic",
+    "country_code": "southkorea",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -0.00010107842852326814,
+    "conditional_bootstrap_95_interval": [
+      -0.00029770398567761106,
+      8.684307692200041e-05
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "china",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -0.00016351669608088477,
+    "conditional_bootstrap_95_interval": [
+      -0.000568040488879761,
+      0.0002316685852135838
+    ],
+    "n": 814,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "china",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.0003999664884201807,
+    "conditional_bootstrap_95_interval": [
+      -3.9354475062170384e-05,
+      0.0008466487586402738
+    ],
+    "n": 814,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "japan",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -4.456213181177514e-05,
+    "conditional_bootstrap_95_interval": [
+      -0.00045656981311889414,
+      0.00036789154655398986
+    ],
+    "n": 1328,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "japan",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.0004140668240983354,
+    "conditional_bootstrap_95_interval": [
+      -7.410099880303801e-05,
+      0.0008645159882447088
+    ],
+    "n": 1328,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "southkorea",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": 0.000330693449279256,
+    "conditional_bootstrap_95_interval": [
+      -0.00029133096981802056,
+      0.0009853743603115044
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "southkorea",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -0.0015977080531633476,
+    "conditional_bootstrap_95_interval": [
+      -0.002402900362330787,
+      -0.0007861353879019075
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "china",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -0.0002502933997358643,
+    "conditional_bootstrap_95_interval": [
+      -0.0007392040232299722,
+      0.00023408453181646675
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "china",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.0004210424018889215,
+    "conditional_bootstrap_95_interval": [
+      -8.12226468140305e-05,
+      0.0009605456577549791
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "japan",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -0.00011038231524295586,
+    "conditional_bootstrap_95_interval": [
+      -0.0007061974119630511,
+      0.0005079291464060099
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "japan",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.0003734616547972586,
+    "conditional_bootstrap_95_interval": [
+      -0.0003507810276673774,
+      0.0010562581885547597
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "southkorea",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": 0.000330693449279256,
+    "conditional_bootstrap_95_interval": [
+      -0.00029133096981802056,
+      0.0009853743603115044
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "RandomForest",
+    "country_code": "southkorea",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -0.0015977080531633476,
+    "conditional_bootstrap_95_interval": [
+      -0.002402900362330787,
+      -0.0007861353879019075
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "china",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -0.004164511072252725,
+    "conditional_bootstrap_95_interval": [
+      -0.005167344214918263,
+      -0.0032165970453352094
+    ],
+    "n": 814,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "china",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -0.008455393684606053,
+    "conditional_bootstrap_95_interval": [
+      -0.009556650236713137,
+      -0.00732354036415523
+    ],
+    "n": 814,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "japan",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": 0.0045588950790573565,
+    "conditional_bootstrap_95_interval": [
+      0.003945261095573702,
+      0.005151530063637067
+    ],
+    "n": 1328,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "japan",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.008303393068941374,
+    "conditional_bootstrap_95_interval": [
+      0.007321162771844994,
+      0.009305940291087417
+    ],
+    "n": 1328,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "southkorea",
+    "sample": "full",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -0.002023420237331674,
+    "conditional_bootstrap_95_interval": [
+      -0.0033817242880625886,
+      -0.0007356035284319178
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "southkorea",
+    "sample": "full",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.0015146837256586824,
+    "conditional_bootstrap_95_interval": [
+      -0.00024452555549115036,
+      0.003203582496991077
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "china",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -0.004717998374521615,
+    "conditional_bootstrap_95_interval": [
+      -0.005874729164286323,
+      -0.0035427289843324465
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "china",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": -0.008729789397314069,
+    "conditional_bootstrap_95_interval": [
+      -0.010132521429009824,
+      -0.007419984561426846
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "japan",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": 0.004187784195809371,
+    "conditional_bootstrap_95_interval": [
+      0.0032852857143123933,
+      0.005105928147998518
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "japan",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.007773996009224708,
+    "conditional_bootstrap_95_interval": [
+      0.006269041879661828,
+      0.009299518927180884
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "southkorea",
+    "sample": "balanced",
+    "protocol": "joint_three_class",
+    "delta_brier_all_binary_minus_protocol": -0.002023420237331674,
+    "conditional_bootstrap_95_interval": [
+      -0.0033817242880625886,
+      -0.0007356035284319178
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  },
+  {
+    "architecture": "MLP",
+    "country_code": "southkorea",
+    "sample": "balanced",
+    "protocol": "hurdle",
+    "delta_brier_all_binary_minus_protocol": 0.0015146837256586824,
+    "conditional_bootstrap_95_interval": [
+      -0.00024452555549115036,
+      0.003203582496991077
+    ],
+    "n": 580,
+    "scope": "condition-stratified paired resampling; frozen fitted models and selected test sample; no multiplicity correction or new-country inference"
+  }
+]

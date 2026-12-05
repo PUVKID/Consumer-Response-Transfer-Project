@@ -1,0 +1,10 @@
+{
+  "metric_rows_recomputed_stdlib": 24,
+  "models_hash_verified": 4,
+  "source_matched_training_and_test_rows": 17992,
+  "target_country_training_rows": 0,
+  "prediction_rows_per_model": 1789,
+  "age_and_consent_source_matched": true,
+  "independent_external_reviewer": false,
+  "model_training_uncertainty_estimated": false
+}

@@ -1,0 +1,10 @@
+{
+  "covariance_alphas_verified": 3,
+  "floor_ceiling_counts_verified": 6,
+  "model_reloads_verified": 4,
+  "metric_difference_rows_verified": 24,
+  "formal_measurement_invariance_test": false,
+  "regional_removal_causal_effect_claim": false,
+  "new_participants": 0,
+  "independent_external_reviewer": false
+}

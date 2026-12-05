@@ -1,0 +1,17 @@
+{
+  "seed": 20261206,
+  "base_models": "unchanged 5차 models; no model retraining or selection",
+  "base_training_rows": 51022,
+  "base_training_countries": 60,
+  "sample": "5차 existing condition-matched subset, 582 rows per country",
+  "split": "within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation",
+  "adaptation": "one offset per model and country = calibration mean(observed - frozen_prediction); no clipping",
+  "bootstrap": {
+    "draws": 2000,
+    "strata": "country × condition; calibration and test independently resampled",
+    "includes": "calibration offset and test-sample uncertainty",
+    "excludes": "global model refitting, new split or new country draws"
+  },
+  "scope": "exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim",
+  "stop_rule": "one fixed split and 12 mean offsets; no optimize-until-positive loop"
+}

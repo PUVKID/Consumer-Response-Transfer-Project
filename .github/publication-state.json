@@ -1,0 +1,11 @@
+{
+  "published": {
+    "consumer-response-rounds1-15": {
+      "published_at": "2026-12-05T06:23:47.814166+00:00",
+      "allocated_date": "2026-12-05",
+      "payload_commit": "aa1b5485aeca6707e1fa02b8faf7f2c42f9b781b",
+      "files": 216,
+      "source_parent": "cc0aaa4bf0e31005237e2f281db79c16b57a9b7d"
+    }
+  }
+}

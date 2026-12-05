@@ -1,0 +1,26 @@
+[
+  {
+    "task": "all_binary",
+    "training_rows": 50868,
+    "sha256": "1329b5f3b3b99a5098acee81a5d2615da534c868b494cc8bda812da18c344e99",
+    "warnings": []
+  },
+  {
+    "task": "joint_three_class",
+    "training_rows": 50868,
+    "sha256": "8fa1531f7a60156bda0439d9e3dfde43f22a317062e6836ee35bbdf5920f776a",
+    "warnings": []
+  },
+  {
+    "task": "user_gate",
+    "training_rows": 50868,
+    "sha256": "3af909375c1c152d22b136ddbd5eb7f5356eee2cb10cd2d1c1d859f1bc398d88",
+    "warnings": []
+  },
+  {
+    "task": "conditional_users",
+    "training_rows": 37885,
+    "sha256": "269159e7cbb67addd44051d34a1b6a45971150ddd3be62fa467818f6ff58f772",
+    "warnings": []
+  }
+]

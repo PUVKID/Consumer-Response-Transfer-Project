@@ -1,0 +1,1203 @@
+bserved outcome |
++|---|---|
++| We evaluated whether adding message framing improves prediction of self-reported interest in additional information; this is not an observed click or purchase. | Seven fits comprise one Mean model plus Logistic/RF/MLP with and without framing; 42 evaluation rows and 18 difference intervals. Both MLPs ran 22 iterations. |
++
++**Meaning.** There are 2,000 conditional bootstrap resamples with fixed models. Eight of nine full-sample and 16 of 18 full/balanced intervals include zero; refitting uncertainty, multiplicity adjustment and causal effects are not covered.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[Project](levels/level2.md) · [Previous: 14](round14.md#reading-level-2)
++
++| Component | What is counted / used |
++|---|---|
++| Data | Separate Study1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (K282/C452/J1036); balanced 846 (282 each). |
++| Inputs and processing | Inputs are age, gender and version, with/without framing. Location, language, ID and post-outcome fields are excluded; training locations receive equal total weight. |
++| Output | Seven fits comprise one Mean model plus Logistic/RF/MLP with and without framing; 42 evaluation rows and 18 difference intervals. Both MLPs ran 22 iterations. |
++
++**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[Project](levels/level3.md) · [Previous: 14](round14.md#reading-level-3)
++
++| Implementation | Details |
++|---|---|
++| Configuration | Full-evaluation Brier scores (Mean / MLP base / MLP frame) are K .143152/.147063/.153113, C .127816/.133055/.133793 and J .109374/.120232/.118932. Lower is better; both MLPs are worse than Mean in all three locations. |
++| Input contract | Inputs are age, gender and version, with/without framing. Location, language, ID and post-outcome fields are excluded; training locations receive equal total weight. |
++
++| Module | Functions / source lines | Copy status |
++|---|---|---|
++| [extract_study1.py](../../15차/extract_study1.py) | Top-level program; do not import for inspection. | Byte-identical |
++| [prepare_framing.py](../../15차/prepare_framing.py) | `read` L5–6 | Byte-identical |
++| [train_framing.py](../../15차/train_framing.py) | `save` L17–17, `metrics` L18–20, `main` L21–80 | Public portability adaptation |
++| [verify_bootstrap.py](../../15차/verify_bootstrap.py) | `quantile` L8–10 | Byte-identical |
++| [verify_framing.py](../../15차/verify_framing.py) | `read` L8–9, `load` L10–10, `calc` L52–59 | Public portability adaptation |
++
++**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
++
++### Exact source settings
++
++| Module | Line | Constructor / seed |
++|---|---|---|
++| train_framing.py | L16 | SEED=20261215 |
++| train_framing.py | L47–47 | DummyClassifier(strategy='prior') |
++| train_framing.py | L51–51 | LogisticRegression(C=1,max_iter=1000) |
++| train_framing.py | L51–51 | RandomForestClassifier(n_estimators=100,max_depth=10,min_samples_leaf=100,n_jobs=2,random_state=SEED) |
++| train_framing.py | L51–51 | MLPClassifier(hidden_layer_sizes=(32,16),alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 학습전_고정설계.json | seed | 20261215 |
++| 학습전_고정설계.json | fixed_before_first_fit | true |
++| 학습전_고정설계.json | preregistered | false |
++| 학습전_고정설계.json | outcome_counts_seen | true |
++| 학습전_고정설계.json | prior_round_results_seen | true |
++| 학습전_고정설계.json | question | "Does message framing add predictive value beyond age, gender and wording version in country-code holdout samples?" |
++| 학습전_고정설계.json | outcome | "C1_infoseeking == 1 (yes to a question about wanting information at study end), not observed click or purchase" |
++| 학습전_고정설계.json | features.base | ["age", "gender", "version"] |
++| 학습전_고정설계.json | features.frame | ["age", "gender", "version", "frame"] |
++| 학습전_고정설계.json | models | "one shared Mean prior plus Logistic, RandomForest, MLP each with base and added-frame inputs; exactly7 fits" |
++| 학습전_고정설계.json | settings.Logistic.C | 1 |
++| 학습전_고정설계.json | settings.Logistic.max_iter | 1000 |
++| 학습전_고정설계.json | settings.RandomForest.n_estimators | 100 |
++| 학습전_고정설계.json | settings.RandomForest.max_depth | 10 |
++| 학습전_고정설계.json | settings.RandomForest.min_samples_leaf | 100 |
++| 학습전_고정설계.json | settings.RandomForest.n_jobs | 2 |
++| 학습전_고정설계.json | settings.MLP.hidden_layer_sizes | [32, 16] |
++| 학습전_고정설계.json | settings.MLP.alpha | 1 |
++| 학습전_고정설계.json | settings.MLP.learning_rate_init | 0.001 |
++| 학습전_고정설계.json | settings.MLP.max_iter | 300 |
++| 학습전_고정설계.json | settings.MLP.early_stopping | true |
++| 학습전_고정설계.json | settings.MLP.n_iter_no_change | 20 |
++| 학습전_고정설계.json | weights | "equal total training weight per foreign country/region code; standardization and categories fitted on training only" |
++| 학습전_고정설계.json | holdout_codes | ["KOR", "JPN", "CHN", "HKG", "MAC", "TWN", "PRK"] |
++| 학습전_고정설계.json | sample_sha256 | "f4b8415bd30d716782dbcb4b6c0c97150720754b4494e507f62f4482c6e7b5e9" |
++| 학습전_고정설계.json | metrics | ["Brier score", "log loss", "mean prediction bias"] |
++| 학습전_고정설계.json | evaluations | "full and six-randomized-group-balanced existing subsets, each country separately" |
++| 학습전_고정설계.json | uncertainty | "paired added-frame minus base Brier difference, 2000 within-six-group bootstrap replicates, fixed trained models, no multiplicity adjustment" |
++| 학습전_고정설계.json | stop_rule | "no target tuning, no extra seeds or architecture search, no stopping by favorable target score" |
++| 학습전_고정설계.json | limitations | ["respondent country position not representative domestic market", "binary self-report not validated behavior", "demographic/version inputs limited", "differences between fitted models not causal framing effects", "do not assert novelty from absence in a short search"] |
++| 학습전_분할검증.json | created_at | "2026-12-03T22:41:10.505014+09:00" |
++| 학습전_분할검증.json | eligible_before_country_threshold | 16019 |
++| 학습전_분할검증.json | train_n | 13998 |
++| 학습전_분할검증.json | train_country_codes | 47 |
++| 학습전_분할검증.json | target_n.Korea (the Republic of) - KOR | 282 |
++| 학습전_분할검증.json | target_n.China - CHN | 452 |
++| 학습전_분할검증.json | target_n.Japan - JPN | 1036 |
++| 학습전_분할검증.json | balanced_each | 282 |
++| 학습전_분할검증.json | balanced_six_groups.1 | 57 |
++| 학습전_분할검증.json | balanced_six_groups.2 | 47 |
++| 학습전_분할검증.json | balanced_six_groups.3 | 45 |
++| 학습전_분할검증.json | balanced_six_groups.4 | 41 |
++| 학습전_분할검증.json | balanced_six_groups.5 | 55 |
++| 학습전_분할검증.json | balanced_six_groups.6 | 37 |
++| 학습전_분할검증.json | exclusions.group_or_outcome_invalid | 823 |
++| 학습전_분할검증.json | exclusions.age_invalid | 267 |
++| 학습전_분할검증.json | exclusions.age_range | 133 |
++| 학습전_분할검증.json | exclusions.country_missing_or_ambiguous | 356 |
++| 학습전_분할검증.json | exclusions.consent_not_confirmed | 83 |
++| 학습전_분할검증.json | exclusions.repeated_or_conflicting_records | 2 |
++| 학습전_분할검증.json | exclusions.source_duplicate_flag | 1 |
++| 학습전_분할검증.json | exclusions.participant_unmatched | 1 |
++| 학습전_분할검증.json | sample_sha256 | "f4b8415bd30d716782dbcb4b6c0c97150720754b4494e507f62f4482c6e7b5e9" |
++| 학습전_분할검증.json | response_people_not_in_round13 | 499 |
++| 학습전_분할검증.json | overlap_with_round13 | 15269 |
++| 학습전_분할검증.json | newly_recruited_participants | 0 |
++| 학습전_분할검증.json | target_language_counts.Korea (the Republic of) - KOR.korean | 279 |
++| 학습전_분할검증.json | target_language_counts.Korea (the Republic of) - KOR.english | 2 |
++| 학습전_분할검증.json | target_language_counts.Korea (the Republic of) - KOR.german | 1 |
++| 학습전_분할검증.json | target_language_counts.China - CHN.chinesesimple | 444 |
++| 학습전_분할검증.json | target_language_counts.China - CHN.chinesetraditional | 2 |
++| 학습전_분할검증.json | target_language_counts.China - CHN.english | 6 |
++| 학습전_분할검증.json | target_language_counts.Japan - JPN.japanese | 1035 |
++| 학습전_분할검증.json | target_language_counts.Japan - JPN.norwegian | 1 |
++| 학습전_분할검증.json | country_position_not_residence_verification | true |
++
++</details>
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[Project](levels/level4.md) · [Previous: 14](round14.md#reading-level-4)
++
++| Aspect | This round |
++|---|---|
++| Change | This is a separate Study1, not a repair of round-14 measurement failure. There are 15,269 overlaps with earlier samples; the additional 499 are existing public respondents, not new recruits. |
++| Evidence | Seven fits comprise one Mean model plus Logistic/RF/MLP with and without framing; 42 evaluation rows and 18 difference intervals. Both MLPs ran 22 iterations. |
++| Failure / limit | There are 2,000 conditional bootstrap resamples with fixed models. Eight of nine full-sample and 16 of 18 full/balanced intervals include zero; refitting uncertainty, multiplicity adjustment and causal effects are not covered. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[Project](levels/level5.md) · [Previous: 14](round14.md#reading-level-5)
++
++| Technical decision | Evidence / boundary |
++|---|---|
++| Data unit | Separate Study1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (K282/C452/J1036); balanced 846 (282 each). |
++| Exact settings | Full-evaluation Brier scores (Mean / MLP base / MLP frame) are K .143152/.147063/.153113, C .127816/.133055/.133793 and J .109374/.120232/.118932. Lower is better; both MLPs are worse than Mean in all three locations. |
++| Inference | There are 2,000 conditional bootstrap resamples with fixed models. Eight of nine full-sample and 16 of 18 full/balanced intervals include zero; refitting uncertainty, multiplicity adjustment and causal effects are not covered. |
++
++### Original aggregate artifacts
++
++| Artifact | Bytes | SHA-256 |
++|---|---|---|
++| [연구1_항목점검.json](../../15차/연구1_항목점검.json) | 5220 | `b275fac855068d1a598b92b64d7ed3df0a93cef407d74e2a872702760ec728a6` |
++| [원자료_다운로드검증.json](../../15차/원자료_다운로드검증.json) | 383 | `e451b8abfee53e15681865667eb3a4ce0c813ed53637abcdd06736b9cf44179f` |
++| [추출검증.json](../../15차/추출검증.json) | 1195 | `bee6b8885fdbcb8a138c7a31654938865f7bcc03b8a479a24dfb0de894e0d466` |
++| [학습전_고정설계.json](../../15차/학습전_고정설계.json) | 2286 | `f266e05c54e87e1a47a1fe8062e65165ea085c2aee4157a52ab798dcdb56aeb6` |
++| [학습전_분할검증.json](../../15차/학습전_분할검증.json) | 1299 | `008c5e101d6da7412ec0d42636668ecad9a5f813b76b5e725c17bbb5349b0276` |
++| [결과/구간_별도산술검증.json](../../15차/결과/구간_별도산술검증.json) | 302 | `747f0ebca81f18363b429afc8574dd45b59342018b492b5166c6f10faaadbcf9` |
++| [결과/별도검증.json](../../15차/결과/별도검증.json) | 473 | `88dc4f5e06fae98018e75feed18be051b9f43118ce74bc73c2a7bedd2767dbd6` |
++| [결과/평가.json](../../15차/결과/평가.json) | 15232 | `4f17ecc5eb990541a02a0f95849a0c4b3897aca4998cdab9eaa0066e68dad2ae` |
++| [결과/프레이밍_추가가치_구간.json](../../15차/결과/프레이밍_추가가치_구간.json) | 4408 | `bc2383832fd1fe2c30945b15230c84d4e568a8bee4ad0d6be63515be5ea3e46d` |
++| [결과/학습영수증.json](../../15차/결과/학습영수증.json) | 1747 | `c7feca5a4c547d37be80c930eb71ec4be9d63fc4fa3b3d88fdbf84a723d05a9a` |
++
++Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
++
++### Exact source settings
++
++| Module | Line | Constructor / seed |
++|---|---|---|
++| train_framing.py | L16 | SEED=20261215 |
++| train_framing.py | L47–47 | DummyClassifier(strategy='prior') |
++| train_framing.py | L51–51 | LogisticRegression(C=1,max_iter=1000) |
++| train_framing.py | L51–51 | RandomForestClassifier(n_estimators=100,max_depth=10,min_samples_leaf=100,n_jobs=2,random_state=SEED) |
++| train_framing.py | L51–51 | MLPClassifier(hidden_layer_sizes=(32,16),alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 학습전_고정설계.json | seed | 20261215 |
++| 학습전_고정설계.json | fixed_before_first_fit | true |
++| 학습전_고정설계.json | preregistered | false |
++| 학습전_고정설계.json | outcome_counts_seen | true |
++| 학습전_고정설계.json | prior_round_results_seen | true |
++| 학습전_고정설계.json | question | "Does message framing add predictive value beyond age, gender and wording version in country-code holdout samples?" |
++| 학습전_고정설계.json | outcome | "C1_infoseeking == 1 (yes to a question about wanting information at study end), not observed click or purchase" |
++| 학습전_고정설계.json | features.base | ["age", "gender", "version"] |
++| 학습전_고정설계.json | features.frame | ["age", "gender", "version", "frame"] |
++| 학습전_고정설계.json | models | "one shared Mean prior plus Logistic, RandomForest, MLP each with base and added-frame inputs; exactly7 fits" |
++| 학습전_고정설계.json | settings.Logistic.C | 1 |
++| 학습전_고정설계.json | settings.Logistic.max_iter | 1000 |
++| 학습전_고정설계.json | settings.RandomForest.n_estimators | 100 |
++| 학습전_고정설계.json | settings.RandomForest.max_depth | 10 |
++| 학습전_고정설계.json | settings.RandomForest.min_samples_leaf | 100 |
++| 학습전_고정설계.json | settings.RandomForest.n_jobs | 2 |
++| 학습전_고정설계.json | settings.MLP.hidden_layer_sizes | [32, 16] |
++| 학습전_고정설계.json | settings.MLP.alpha | 1 |
++| 학습전_고정설계.json | settings.MLP.learning_rate_init | 0.001 |
++| 학습전_고정설계.json | settings.MLP.max_iter | 300 |
++| 학습전_고정설계.json | settings.MLP.early_stopping | true |
++| 학습전_고정설계.json | settings.MLP.n_iter_no_change | 20 |
++| 학습전_고정설계.json | weights | "equal total training weight per foreign country/region code; standardization and categories fitted on training only" |
++| 학습전_고정설계.json | holdout_codes | ["KOR", "JPN", "CHN", "HKG", "MAC", "TWN", "PRK"] |
++| 학습전_고정설계.json | sample_sha256 | "f4b8415bd30d716782dbcb4b6c0c97150720754b4494e507f62f4482c6e7b5e9" |
++| 학습전_고정설계.json | metrics | ["Brier score", "log loss", "mean prediction bias"] |
++| 학습전_고정설계.json | evaluations | "full and six-randomized-group-balanced existing subsets, each country separately" |
++| 학습전_고정설계.json | uncertainty | "paired added-frame minus base Brier difference, 2000 within-six-group bootstrap replicates, fixed trained models, no multiplicity adjustment" |
++| 학습전_고정설계.json | stop_rule | "no target tuning, no extra seeds or architecture search, no stopping by favorable target score" |
++| 학습전_고정설계.json | limitations | ["respondent country position not representative domestic market", "binary self-report not validated behavior", "demographic/version inputs limited", "differences between fitted models not causal framing effects", "do not assert novelty from absence in a short search"] |
++| 학습전_분할검증.json | created_at | "2026-12-03T22:41:10.505014+09:00" |
++| 학습전_분할검증.json | eligible_before_country_threshold | 16019 |
++| 학습전_분할검증.json | train_n | 13998 |
++| 학습전_분할검증.json | train_country_codes | 47 |
++| 학습전_분할검증.json | target_n.Korea (the Republic of) - KOR | 282 |
++| 학습전_분할검증.json | target_n.China - CHN | 452 |
++| 학습전_분할검증.json | target_n.Japan - JPN | 1036 |
++| 학습전_분할검증.json | balanced_each | 282 |
++| 학습전_분할검증.json | balanced_six_groups.1 | 57 |
++| 학습전_분할검증.json | balanced_six_groups.2 | 47 |
++| 학습전_분할검증.json | balanced_six_groups.3 | 45 |
++| 학습전_분할검증.json | balanced_six_groups.4 | 41 |
++| 학습전_분할검증.json | balanced_six_groups.5 | 55 |
++| 학습전_분할검증.json | balanced_six_groups.6 | 37 |
++| 학습전_분할검증.json | exclusions.group_or_outcome_invalid | 823 |
++| 학습전_분할검증.json | exclusions.age_invalid | 267 |
++| 학습전_분할검증.json | exclusions.age_range | 133 |
++| 학습전_분할검증.json | exclusions.country_missing_or_ambiguous | 356 |
++| 학습전_분할검증.json | exclusions.consent_not_confirmed | 83 |
++| 학습전_분할검증.json | exclusions.repeated_or_conflicting_records | 2 |
++| 학습전_분할검증.json | exclusions.source_duplicate_flag | 1 |
++| 학습전_분할검증.json | exclusions.participant_unmatched | 1 |
++| 학습전_분할검증.json | sample_sha256 | "f4b8415bd30d716782dbcb4b6c0c97150720754b4494e507f62f4482c6e7b5e9" |
++| 학습전_분할검증.json | response_people_not_in_round13 | 499 |
++| 학습전_분할검증.json | overlap_with_round13 | 15269 |
++| 학습전_분할검증.json | newly_recruited_participants | 0 |
++| 학습전_분할검증.json | target_language_counts.Korea (the Republic of) - KOR.korean | 279 |
++| 학습전_분할검증.json | target_language_counts.Korea (the Republic of) - KOR.english | 2 |
++| 학습전_분할검증.json | target_language_counts.Korea (the Republic of) - KOR.german | 1 |
++| 학습전_분할검증.json | target_language_counts.China - CHN.chinesesimple | 444 |
++| 학습전_분할검증.json | target_language_counts.China - CHN.chinesetraditional | 2 |
++| 학습전_분할검증.json | target_language_counts.China - CHN.english | 6 |
++| 학습전_분할검증.json | target_language_counts.Japan - JPN.japanese | 1035 |
++| 학습전_분할검증.json | target_language_counts.Japan - JPN.norwegian | 1 |
++| 학습전_분할검증.json | country_position_not_residence_verification | true |
++
++</details>
++
++### Recorded evaluation metrics
++
++**Lower MAE/RMSE/Brier is better.** Rows are protocol- and denominator-specific; rounded values below retain original full precision in the linked JSON. Especially in round 8, conditional_users and conditional_stress are different estimands.
++
++| Model | Location / dataset | Sample | Protocol / variant | n | MAE | RMSE | Brier |
++|---|---|---|---|---|---|---|---|
++| Mean | Japan - JPN | full | shared | 1036 | — | — | 0.109373721 |
++| Mean | China - CHN | full | shared | 452 | — | — | 0.127815731 |
++| Mean | Korea (the Republic of) - KOR | full | shared | 282 | — | — | 0.143152207 |
++| Mean | Japan - JPN | balanced | shared | 282 | — | — | 0.111832537 |
++| Mean | China - CHN | balanced | shared | 282 | — | — | 0.124012408 |
++| Mean | Korea (the Republic of) - KOR | balanced | shared | 282 | — | — | 0.143152207 |
++| Logistic | Japan - JPN | full | base | 1036 | — | — | 0.0940085355 |
++| Logistic | China - CHN | full | base | 452 | — | — | 0.134433549 |
++| Logistic | Korea (the Republic of) - KOR | full | base | 282 | — | — | 0.135767606 |
++| Logistic | Japan - JPN | balanced | base | 282 | — | — | 0.0971990516 |
++| Logistic | China - CHN | balanced | base | 282 | — | — | 0.127503973 |
++| Logistic | Korea (the Republic of) - KOR | balanced | base | 282 | — | — | 0.135767606 |
++| Logistic | Japan - JPN | full | frame | 1036 | — | — | 0.0940710733 |
++| Logistic | China - CHN | full | frame | 452 | — | — | 0.134726007 |
++| Logistic | Korea (the Republic of) - KOR | full | frame | 282 | — | — | 0.135656381 |
++| Logistic | Japan - JPN | balanced | frame | 282 | — | — | 0.0973434504 |
++| Logistic | China - CHN | balanced | frame | 282 | — | — | 0.127436321 |
++| Logistic | Korea (the Republic of) - KOR | balanced | frame | 282 | — | — | 0.135656381 |
++| RandomForest | Japan - JPN | full | base | 1036 | — | — | 0.0969016148 |
++| RandomForest | China - CHN | full | base | 452 | — | — | 0.133573453 |
++| RandomForest | Korea (the Republic of) - KOR | full | base | 282 | — | — | 0.137012103 |
++| RandomForest | Japan - JPN | balanced | base | 282 | — | — | 0.100157073 |
++| RandomForest | China - CHN | balanced | base | 282 | — | — | 0.12650226 |
++| RandomForest | Korea (the Republic of) - KOR | balanced | base | 282 | — | — | 0.137012103 |
++| RandomForest | Japan - JPN | full | frame | 1036 | — | — | 0.0966004003 |
++| RandomForest | China - CHN | full | frame | 452 | — | — | 0.132771201 |
++| RandomForest | Korea (the Republic of) - KOR | full | frame | 282 | — | — | 0.136508413 |
++| RandomForest | Japan - JPN | balanced | frame | 282 | — | — | 0.0998389339 |
++| RandomForest | China - CHN | balanced | frame | 282 | — | — | 0.126099918 |
++| RandomForest | Korea (the Republic of) - KOR | balanced | frame | 282 | — | — | 0.136508413 |
++| MLP | Japan - JPN | full | base | 1036 | — | — | 0.120232204 |
++| MLP | China - CHN | full | base | 452 | — | — | 0.133054542 |
++| MLP | Korea (the Republic of) - KOR | full | base | 282 | — | — | 0.147062754 |
++| MLP | Japan - JPN | balanced | base | 282 | — | — | 0.122606561 |
++| MLP | China - CHN | balanced | base | 282 | — | — | 0.129910239 |
++| MLP | Korea (the Republic of) - KOR | balanced | base | 282 | — | — | 0.147062754 |
++| MLP | Japan - JPN | full | frame | 1036 | — | — | 0.118932448 |
++| MLP | China - CHN | full | frame | 452 | — | — | 0.133793283 |
++| MLP | Korea (the Republic of) - KOR | full | frame | 282 | — | — | 0.153113394 |
++| MLP | Japan - JPN | balanced | frame | 282 | — | — | 0.121641379 |
++| MLP | China - CHN | balanced | frame | 282 | — | — | 0.132330582 |
++| MLP | Korea (the Republic of) - KOR | balanced | frame | 282 | — | — | 0.153113394 |
+diff --git a/en/docs/round2.md b/en/docs/round2.md
+new file mode 100644
+index 0000000..fdac7a6
+--- /dev/null
++++ b/en/docs/round2.md
+@@ -0,0 +1,79 @@
++# Round 2 · Official Korea–China–Japan survey review
++
++[한국어](../../2차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[Project](levels/level1.md) · [Previous: 1](round1.md#reading-level-1) · [Next: 3](round3.md#reading-level-1)
++
++| Question | Observed outcome |
++|---|---|
++| We assessed whether official reports support individual-level comparison across three locations. | No new models were fitted. Report aggregates were distinguished from individual-level training data. |
++
++**Meaning.** Reported survey sizes cannot be pooled into a respondent-level training sample or used as predictive-performance evidence.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[Project](levels/level2.md) · [Previous: 1](round1.md#reading-level-2) · [Next: 3](round3.md#reading-level-2)
++
++| Component | What is counted / used |
++|---|---|
++| Data | Reported survey sizes are Korea 1,002, China 1,029 and Japan 1,005. These are report-level survey counts, not downloaded respondent records. |
++| Inputs and processing | Public PDF/JPEG report material and the source-selection conclusion were reviewed. Harmonized individual responses were not obtained. |
++| Output | No new models were fitted. Report aggregates were distinguished from individual-level training data. |
++
++**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[Project](levels/level3.md) · [Previous: 1](round1.md#reading-level-3) · [Next: 3](round3.md#reading-level-3)
++
++| Implementation | Details |
++|---|---|
++| Configuration | The valid selection-conclusion JSON is included. The original 828-byte country-comparison JSON contains only NUL bytes and is excluded; no values are claimed to have been recovered. |
++| Input contract | Public PDF/JPEG report material and the source-selection conclusion were reviewed. Harmonized individual responses were not obtained. |
++
++| Module | Functions / source lines | Copy status |
++|---|---|---|
++| — | No model-training code in this source-feasibility round. | — |
++
++**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[Project](levels/level4.md) · [Previous: 1](round1.md#reading-level-4) · [Next: 3](round3.md#reading-level-4)
++
++| Aspect | This round |
++|---|---|
++| Change | Unlike round 1, this is a source-feasibility review rather than a prediction experiment. |
++| Evidence | No new models were fitted. Report aggregates were distinguished from individual-level training data. |
++| Failure / limit | Reported survey sizes cannot be pooled into a respondent-level training sample or used as predictive-performance evidence. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[Project](levels/level5.md) · [Previous: 1](round1.md#reading-level-5) · [Next: 3](round3.md#reading-level-5)
++
++| Technical decision | Evidence / boundary |
++|---|---|
++| Data unit | Reported survey sizes are Korea 1,002, China 1,029 and Japan 1,005. These are report-level survey counts, not downloaded respondent records. |
++| Exact settings | The valid selection-conclusion JSON is included. The original 828-byte country-comparison JSON contains only NUL bytes and is excluded; no values are claimed to have been recovered. |
++| Inference | Reported survey sizes cannot be pooled into a respondent-level training sample or used as predictive-performance evidence. |
++
++### Original aggregate artifacts
++
++| Artifact | Bytes | SHA-256 |
++|---|---|---|
++| [2차_자료선정결론.json](../../2차/2차_자료선정결론.json) | 1110 | `b38d0093a01df4f74223936200cc793a39fc20d59e38b591bf00fe6787a85bb7` |
++
++Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
+diff --git a/en/docs/round3.md b/en/docs/round3.md
+new file mode 100644
+index 0000000..39d6605
+--- /dev/null
++++ b/en/docs/round3.md
+@@ -0,0 +1,79 @@
++# Round 3 · Brand and advertising data feasibility
++
++[한국어](../../3차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[Project](levels/level1.md) · [Previous: 2](round2.md#reading-level-1) · [Next: 4](round4.md#reading-level-1)
++
++| Question | Observed outcome |
++|---|---|
++| We searched for public data suitable for comparing brand bias and advertising responses. | No new models were fitted. A candidate listing is not treated as successful acquisition of usable data. |
++
++**Meaning.** Response language is not used as nationality, and no analysis result is invented for inaccessible data.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[Project](levels/level2.md) · [Previous: 2](round2.md#reading-level-2) · [Next: 4](round4.md#reading-level-2)
++
++| Component | What is counted / used |
++|---|---|
++| Data | Official metadata and access conditions were examined. No harmonized three-location response dataset was selected. |
++| Inputs and processing | Language, response location and sampling unit were separated; licensing, denied access and missing country fields were checked. |
++| Output | No new models were fitted. A candidate listing is not treated as successful acquisition of usable data. |
++
++**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[Project](levels/level3.md) · [Previous: 2](round2.md#reading-level-3) · [Next: 4](round4.md#reading-level-3)
++
++| Implementation | Details |
++|---|---|
++| Configuration | Candidate-specific status is recorded in the official-metadata verification JSON. HTTP 403 is not counted as successful acquisition. |
++| Input contract | Language, response location and sampling unit were separated; licensing, denied access and missing country fields were checked. |
++
++| Module | Functions / source lines | Copy status |
++|---|---|---|
++| — | No model-training code in this source-feasibility round. | — |
++
++**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[Project](levels/level4.md) · [Previous: 2](round2.md#reading-level-4) · [Next: 4](round4.md#reading-level-4)
++
++| Aspect | This round |
++|---|---|
++| Change | The scope moves from official survey reports in round 2 to brand and advertising data candidates. |
++| Evidence | No new models were fitted. A candidate listing is not treated as successful acquisition of usable data. |
++| Failure / limit | Response language is not used as nationality, and no analysis result is invented for inaccessible data. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[Project](levels/level5.md) · [Previous: 2](round2.md#reading-level-5) · [Next: 4](round4.md#reading-level-5)
++
++| Technical decision | Evidence / boundary |
++|---|---|
++| Data unit | Official metadata and access conditions were examined. No harmonized three-location response dataset was selected. |
++| Exact settings | Candidate-specific status is recorded in the official-metadata verification JSON. HTTP 403 is not counted as successful acquisition. |
++| Inference | Response language is not used as nationality, and no analysis result is invented for inaccessible data. |
++
++### Original aggregate artifacts
++
++| Artifact | Bytes | SHA-256 |
++|---|---|---|
++| [추가후보_공식메타데이터검증.json](../../3차/추가후보_공식메타데이터검증.json) | 811 | `8b88e75059788dfe296e510a778fab8711f60774da3ff5c2b972ba537d476ad8` |
++
++Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
+diff --git a/en/docs/round4.md b/en/docs/round4.md
+new file mode 100644
+index 0000000..b2b5ded
+--- /dev/null
++++ b/en/docs/round4.md
+@@ -0,0 +1,117 @@
++# Round 4 · Purchase-intention permutation controls
++
++[한국어](../../4차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[Project](levels/level1.md) · [Previous: 3](round3.md#reading-level-1) · [Next: 5](round5.md#reading-level-1)
++
++| Question | Observed outcome |
++|---|---|
++| We tested whether round-1 prediction patterns also appear after permuting outcomes. | There are 57×4×5=1,140 fits, nine aggregate comparisons and 171 permutation RMSE differences. |
++
++**Meaning.** Interpretation depends on exchangeability and fixed folds; this is not a multiplicity-adjusted confirmatory causal or country-difference test.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[Project](levels/level2.md) · [Previous: 3](round3.md#reading-level-2) · [Next: 5](round5.md#reading-level-2)
++
++| Component | What is counted / used |
++|---|---|
++| Data | Nineteen outcome permutations were applied to each of the three round-1 datasets, giving 57 permuted datasets. |
++| Inputs and processing | Predictors and fold assignments remain fixed while outcomes are permuted; four methods are refitted across five folds. |
++| Output | There are 57×4×5=1,140 fits, nine aggregate comparisons and 171 permutation RMSE differences. |
++
++**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[Project](levels/level3.md) · [Previous: 3](round3.md#reading-level-3) · [Next: 5](round5.md#reading-level-3)
++
++| Implementation | Details |
++|---|---|
++| Configuration | With 19 permutations, the smallest exploratory rank-based tail probability is 1/20=.05. |
++| Input contract | Predictors and fold assignments remain fixed while outcomes are permuted; four methods are refitted across five folds. |
++
++| Module | Functions / source lines | Copy status |
++|---|---|---|
++| [permutation_control.py](../../4차/permutation_control.py) | `save` L13–14, `main` L16–67 | Byte-identical |
++
++**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
++
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 결과/固定設定.json | purpose | "target-shuffle sanity check of prior exploratory benchmark, not hypothesis confirmation" |
++| 결과/固定設定.json | permutations | 19 |
++| 결과/固定設定.json | permutation_seed | 20261204 |
++| 결과/固定設定.json | fold_seed | 20261203 |
++| 결과/固定設定.json | models | "unchanged four models from 1차/analyze.py; no tuning or best-seed selection" |
++| 결과/固定設定.json | statistic | "OOF RMSE(mean baseline) minus OOF RMSE(model); larger is better" |
++| 결과/固定設定.json | limits | "unrestricted row permutations assume exchangeability, fixed folds, only 19 permutations (minimum tail rank .05), no multiplicity correction; not a causal or confirmatory test" |
++| 결과/固定設定.json | stop_rule | "exactly 19 permutations per experiment, regardless of outcome" |
++| 결과/固定設定.json | base_source_sha256 | "a228d8a3d650a7129ea137ea068ffeb8189c63d3a602feecb68a855769307b30" |
++
++</details>
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[Project](levels/level4.md) · [Previous: 3](round3.md#reading-level-4) · [Next: 5](round5.md#reading-level-4)
++
++| Aspect | This round |
++|---|---|
++| Change | This adds permutation controls to round 1, without pooling new responses from the round-2/3 source reviews. |
++| Evidence | There are 57×4×5=1,140 fits, nine aggregate comparisons and 171 permutation RMSE differences. |
++| Failure / limit | Interpretation depends on exchangeability and fixed folds; this is not a multiplicity-adjusted confirmatory causal or country-difference test. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[Project](levels/level5.md) · [Previous: 3](round3.md#reading-level-5) · [Next: 5](round5.md#reading-level-5)
++
++| Technical decision | Evidence / boundary |
++|---|---|
++| Data unit | Nineteen outcome permutations were applied to each of the three round-1 datasets, giving 57 permuted datasets. |
++| Exact settings | With 19 permutations, the smallest exploratory rank-based tail probability is 1/20=.05. |
++| Inference | Interpretation depends on exchangeability and fixed folds; this is not a multiplicity-adjusted confirmatory causal or country-difference test. |
++
++### Original aggregate artifacts
++
++| Artifact | Bytes | SHA-256 |
++|---|---|---|
++| [결과/固定設定.json](../../4차/결과/固定設定.json) | 731 | `993a322a0e34481a6726b827bdb5fc07555cd00488fd1345320434c0d9b97089` |
++| [결과/評価.json](../../4차/결과/評価.json) | 8076 | `409505a35419bed0c0750d4baf979f4844ab22d121f03a4702f01ee5b4cc7569` |
++| [결과/재계산검증.json](../../4차/결과/재계산검증.json) | 9432 | `bee36ffe2aaff71701db53c9804a77dfc17708524574ac5da560ea17daaf8405` |
++
++Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
++
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 결과/固定設定.json | purpose | "target-shuffle sanity check of prior exploratory benchmark, not hypothesis confirmation" |
++| 결과/固定設定.json | permutations | 19 |
++| 결과/固定設定.json | permutation_seed | 20261204 |
++| 결과/固定設定.json | fold_seed | 20261203 |
++| 결과/固定設定.json | models | "unchanged four models from 1차/analyze.py; no tuning or best-seed selection" |
++| 결과/固定設定.json | statistic | "OOF RMSE(mean baseline) minus OOF RMSE(model); larger is better" |
++| 결과/固定設定.json | limits | "unrestricted row permutations assume exchangeability, fixed folds, only 19 permutations (minimum tail rank .05), no multiplicity correction; not a causal or confirmatory test" |
++| 결과/固定設定.json | stop_rule | "exactly 19 permutations per experiment, regardless of outcome" |
++| 결과/固定設定.json | base_source_sha256 | "a228d8a3d650a7129ea137ea068ffeb8189c63d3a602feecb68a855769307b30" |
++
++</details>
+diff --git a/en/docs/round5.md b/en/docs/round5.md
+new file mode 100644
+index 0000000..0afa6f8
+--- /dev/null
++++ b/en/docs/round5.md
+@@ -0,0 +1,176 @@
++# Round 5 · Cross-location climate-task prediction
++
++[한국어](../../5차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[Project](levels/level1.md) · [Previous: 4](round4.md#reading-level-1) · [Next: 6](round6.md#reading-level-1)
++
++| Question | Observed outcome |
++|---|---|
++| We evaluated whether models trained elsewhere predict task completion in Korean, Chinese and Japanese responses. | Four models—Mean, Ridge, Random Forest and MLP—were fitted, producing 24 full/balanced evaluation rows. |
++
++**Meaning.** Location codes do not establish nationality or national-market representativeness. Results concern prediction in this sample and task.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[Project](levels/level2.md) · [Previous: 4](round4.md#reading-level-2) · [Next: 6](round6.md#reading-level-2)
++
++| Component | What is counted / used |
++|---|---|
++| Data | From 59,440 source records: 51,022 training rows across 60 location codes; 2,730 evaluation rows (K582/C820/J1328); balanced evaluation 1,746 (582 each). |
++| Inputs and processing | The target is WEPTcc task completion on a 0–8 scale, distinct from purchase intention. At this stage, 185 Taiwan records remain in training. |
++| Output | Four models—Mean, Ridge, Random Forest and MLP—were fitted, producing 24 full/balanced evaluation rows. |
++
++**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[Project](levels/level3.md) · [Previous: 4](round4.md#reading-level-3) · [Next: 6](round6.md#reading-level-3)
++
++| Implementation | Details |
++|---|---|
++| Configuration | Official full-source counts K639/C896/J1455 are distinguished from eligible evaluation counts K582/C820/J1328. |
++| Input contract | The target is WEPTcc task completion on a 0–8 scale, distinct from purchase intention. At this stage, 185 Taiwan records remain in training. |
++
++| Module | Functions / source lines | Copy status |
++|---|---|---|
++| [audit_source.py](../../5차/audit_source.py) | `main` L5–45 | Byte-identical |
++| [transfer_analysis.py](../../5차/transfer_analysis.py) | `save` L19–20, `prep` L21–22, `models` L23–24, `main` L25–61 | Public portability adaptation |
++| [verify_transfer.py](../../5차/verify_transfer.py) | `main` L5–36 | Byte-identical |
++
++**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
++
++### Exact source settings
++
++| Module | Line | Constructor / seed |
++|---|---|---|
++| transfer_analysis.py | L18 | SEED=20261205 |
++| transfer_analysis.py | L24–24 | DummyRegressor(strategy='mean') |
++| transfer_analysis.py | L24–24 | Ridge(alpha=10) |
++| transfer_analysis.py | L24–24 | RandomForestRegressor(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2) |
++| transfer_analysis.py | L24–24 | MLPRegressor(hidden_layer_sizes=(32,16),activation='relu',alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 전이분석/固定分析設定.json | seed | 20261205 |
++| 전이분석/固定分析設定.json | target | "WEPTcc, 0–8 completed effort-task pages, not purchase" |
++| 전이분석/固定分析設定.json | features | ["Age", "Gender", "Edu", "condName"] |
++| 전이분석/固定分析設定.json | excluded | ["all target countries from training", "SystemJust condition globally", "missing IDs", "missing condition", "invalid target", "political orientation", "income", "SES", "all attitude/outcome columns", "timers", "ResponseId as feature", "Country as feature"] |
++| 전이분석/固定分析設定.json | weight | "training countries equal total weight; all training rows retained within country" |
++| 전이분석/固定分析設定.json | models | "Mean; Ridge alpha10; RF100 max_depth10 min_leaf100; MLP32,16 alpha1 max_iter300 early_stopping20" |
++| 전이분석/固定分析設定.json | evaluation | "all three country codes completely held out; full data and fixed condition-matched subsample; no tuning on these results" |
++| 전이분석/固定分析設定.json | scope | "exploratory, already inspected outcome distributions; not preregistered or independent external study; Country provenance inconsistency remains" |
++| 전이분석/固定分析設定.json | stop_rule | "one frozen run, no optimize-until-positive" |
++
++</details>
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[Project](levels/level4.md) · [Previous: 4](round4.md#reading-level-4) · [Next: 6](round6.md#reading-level-4)
++
++| Aspect | This round |
++|---|---|
++| Change | Following brand-data feasibility constraints, transfer prediction begins with accessible public climate-response data. |
++| Evidence | Four models—Mean, Ridge, Random Forest and MLP—were fitted, producing 24 full/balanced evaluation rows. |
++| Failure / limit | Location codes do not establish nationality or national-market representativeness. Results concern prediction in this sample and task. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[Project](levels/level5.md) · [Previous: 4](round4.md#reading-level-5) · [Next: 6](round6.md#reading-level-5)
++
++| Technical decision | Evidence / boundary |
++|---|---|
++| Data unit | From 59,440 source records: 51,022 training rows across 60 location codes; 2,730 evaluation rows (K582/C820/J1328); balanced evaluation 1,746 (582 each). |
++| Exact settings | Official full-source counts K639/C896/J1455 are distinguished from eligible evaluation counts K582/C820/J1328. |
++| Inference | Location codes do not establish nationality or national-market representativeness. Results concern prediction in this sample and task. |
++
++### Original aggregate artifacts
++
++| Artifact | Bytes | SHA-256 |
++|---|---|---|
++| [다운로드검증.json](../../5차/다운로드검증.json) | 396 | `0476a6da29f415015a8dd20d75fc91079827db84d526487b925212c7d437b15b` |
++| [자료품질검증.json](../../5차/자료품질검증.json) | 3655 | `4da712e14e397a95a006adc91cc51aa266f925c91a258f0bdc324e4451ac7428` |
++| [필드와국가점검.json](../../5차/필드와국가점검.json) | 2088 | `02af2baf87a69ee83d1f5c9370bc7658e8022f26f447150815b3e4d4e82a057b` |
++| [전이분석/Mean_fit_receipt.json](../../5차/전이분석/Mean_fit_receipt.json) | 128 | `91a86eb1b874838db0c09507e0f17b767add862f69a429ef0f8f1faf0d89caf9` |
++| [전이분석/MLP_fit_receipt.json](../../5차/전이분석/MLP_fit_receipt.json) | 126 | `013da910a6c3dff4398a877b79a019a7c0b19a950c9c02008e3150e116d1927b` |
++| [전이분석/RandomForest_fit_receipt.json](../../5차/전이분석/RandomForest_fit_receipt.json) | 128 | `3b0c349811433ff6e8ec2e6e175cfbd46b810df414033e0d45591d9669761846` |
++| [전이분석/Ridge_fit_receipt.json](../../5차/전이분석/Ridge_fit_receipt.json) | 128 | `2b46a7df4767e86bab23d26eddd9be123734bcd53c27afd3e174c01a0e0ebeb9` |
++| [전이분석/固定分析設定.json](../../5차/전이분석/固定分析設定.json) | 1084 | `7baf76a28ca91f670ffb5d58639ce5a75b983887afcc34d794333900d879a5ee` |
++| [전이분석/評価.json](../../5차/전이분석/評価.json) | 6988 | `b1d24d0f0183ab84fde31b19ea4188550300788bbb8c5a38d3197acbf744eafa` |
++| [전이분석/資料分割.json](../../5차/전이분석/資料分割.json) | 1670 | `1c2332bc482bd816c7d1bbb60bc7ed3f0ea3e192b8742da6bac65e942189bd49` |
++| [전이분석/재계산검증.json](../../5차/전이분석/재계산검증.json) | 734 | `9651c47fb0a04d0fb8874676ee3e6bd7d321df3186400d9cbcab034f3c2b1cb2` |
++
++Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
++
++### Exact source settings
++
++| Module | Line | Constructor / seed |
++|---|---|---|
++| transfer_analysis.py | L18 | SEED=20261205 |
++| transfer_analysis.py | L24–24 | DummyRegressor(strategy='mean') |
++| transfer_analysis.py | L24–24 | Ridge(alpha=10) |
++| transfer_analysis.py | L24–24 | RandomForestRegressor(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2) |
++| transfer_analysis.py | L24–24 | MLPRegressor(hidden_layer_sizes=(32,16),activation='relu',alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 전이분석/固定分析設定.json | seed | 20261205 |
++| 전이분석/固定分析設定.json | target | "WEPTcc, 0–8 completed effort-task pages, not purchase" |
++| 전이분석/固定分析設定.json | features | ["Age", "Gender", "Edu", "condName"] |
++| 전이분석/固定分析設定.json | excluded | ["all target countries from training", "SystemJust condition globally", "missing IDs", "missing condition", "invalid target", "political orientation", "income", "SES", "all attitude/outcome columns", "timers", "ResponseId as feature", "Country as feature"] |
++| 전이분석/固定分析設定.json | weight | "training countries equal total weight; all training rows retained within country" |
++| 전이분석/固定分析設定.json | models | "Mean; Ridge alpha10; RF100 max_depth10 min_leaf100; MLP32,16 alpha1 max_iter300 early_stopping20" |
++| 전이분석/固定分析設定.json | evaluation | "all three country codes completely held out; full data and fixed condition-matched subsample; no tuning on these results" |
++| 전이분석/固定分析設定.json | scope | "exploratory, already inspected outcome distributions; not preregistered or independent external study; Country provenance inconsistency remains" |
++| 전이분석/固定分析設定.json | stop_rule | "one frozen run, no optimize-until-positive" |
++
++</details>
++
++### Recorded evaluation metrics
++
++**Lower MAE/RMSE/Brier is better.** Rows are protocol- and denominator-specific; rounded values below retain original full precision in the linked JSON. Especially in round 8, conditional_users and conditional_stress are different estimands.
++
++| Model | Location / dataset | Sample | Protocol / variant | n | MAE | RMSE | Brier |
++|---|---|---|---|---|---|---|---|
++| Mean | 한국 | full | — | 582 | 3.30670942 | 3.41523974 | — |
++| Mean | 중국 | full | — | 820 | 3.0845286 | 3.21941657 | — |
++| Mean | 일본 | full | — | 1328 | 3.40707876 | 3.51895138 | — |
++| Mean | 한국 | balanced | — | 582 | 3.30670942 | 3.41523974 | — |
++| Mean | 중국 | balanced | — | 582 | 3.10029704 | 3.22865255 | — |
++| Mean | 일본 | balanced | — | 582 | 3.37480856 | 3.48841596 | — |
++| Ridge | 한국 | full | — | 582 | 3.03279046 | 3.24151734 | — |
++| Ridge | 중국 | full | — | 820 | 3.08561434 | 3.25844491 | — |
++| Ridge | 일본 | full | — | 1328 | 3.27706333 | 3.47810312 | — |
++| Ridge | 한국 | balanced | — | 582 | 3.03279046 | 3.24151734 | — |
++| Ridge | 중국 | balanced | — | 582 | 3.10387609 | 3.27273505 | — |
++| Ridge | 일본 | balanced | — | 582 | 3.24760086 | 3.45054215 | — |
++| RandomForest | 한국 | full | — | 582 | 3.06706174 | 3.27595356 | — |
++| RandomForest | 중국 | full | — | 820 | 3.08605523 | 3.27072631 | — |
++| RandomForest | 일본 | full | — | 1328 | 3.28422878 | 3.48856781 | — |
++| RandomForest | 한국 | balanced | — | 582 | 3.06706174 | 3.27595356 | — |
++| RandomForest | 중국 | balanced | — | 582 | 3.10028932 | 3.28387356 | — |
++| RandomForest | 일본 | balanced | — | 582 | 3.26099459 | 3.46754987 | — |
++| MLP | 한국 | full | — | 582 | 3.03453463 | 3.24203813 | — |
++| MLP | 중국 | full | — | 820 | 3.06279903 | 3.240066 | — |
++| MLP | 일본 | full | — | 1328 | 3.27687468 | 3.48837395 | — |
++| MLP | 한국 | balanced | — | 582 | 3.03453463 | 3.24203813 | — |
++| MLP | 중국 | balanced | — | 582 | 3.07986307 | 3.25438287 | — |
++| MLP | 일본 | balanced | — | 582 | 3.24944287 | 3.46213563 | — |
+diff --git a/en/docs/round6.md b/en/docs/round6.md
+new file mode 100644
+index 0000000..be4c060
+--- /dev/null
++++ b/en/docs/round6.md
+@@ -0,0 +1,169 @@
++# Round 6 · Small-sample calibration and held-out evaluation
++
++[한국어](../../6차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[Project](levels/level1.md) · [Previous: 5](round5.md#reading-level-1) · [Next: 7](round7.md#reading-level-1)
++
++| Question | Observed outcome |
++|---|---|
++| We examined whether small location-specific samples improve predictions through mean-offset calibration. | Twelve offsets and 24 evaluation rows were compared. All 12 conditional difference intervals include zero. |
++
++**Meaning.** This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[Project](levels/level2.md) · [Previous: 5](round5.md#reading-level-2) · [Next: 7](round7.md#reading-level-2)
++
++| Component | What is counted / used |
++|---|---|
++| Data | Each location contributes 582 rows split into 116 calibration and 466 evaluation rows: 348 calibration and 1,398 evaluation rows overall. |
++| Inputs and processing | Location-specific mean-error offsets are added to four fixed round-5 models; no new global models are fitted. |
++| Output | Twelve offsets and 24 evaluation rows were compared. All 12 conditional difference intervals include zero. |
++
++**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[Project](levels/level3.md) · [Previous: 5](round5.md#reading-level-3) · [Next: 7](round7.md#reading-level-3)
++
++| Implementation | Details |
++|---|---|
++| Configuration | Calibration and evaluation rows are disjoint. Intervals are conditional on saved predictions. |
++| Input contract | Location-specific mean-error offsets are added to four fixed round-5 models; no new global models are fitted. |
++
++| Module | Functions / source lines | Copy status |
++|---|---|---|
++| [calibrate.py](../../6차/calibrate.py) | `save` L10–11, `main` L12–50 | Public portability adaptation |
++| [verify_calibration.py](../../6차/verify_calibration.py) | `main` L4–27 | Byte-identical |
++
++**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
++
++### Exact source settings
++
++| Module | Line | Constructor / seed |
++|---|---|---|
++| calibrate.py | L9 | SEED=20261206 |
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 결과/固定設定.json | seed | 20261206 |
++| 결과/固定設定.json | base_models | "unchanged 5차 models; no model retraining or selection" |
++| 결과/固定設定.json | base_training_rows | 51022 |
++| 결과/固定設定.json | base_training_countries | 60 |
++| 결과/固定設定.json | sample | "5차 existing condition-matched subset, 582 rows per country" |
++| 결과/固定設定.json | split | "within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation" |
++| 결과/固定設定.json | adaptation | "one offset per model and country = calibration mean(observed - frozen_prediction); no clipping" |
++| 결과/固定設定.json | bootstrap.draws | 2000 |
++| 결과/固定設定.json | bootstrap.strata | "country × condition; calibration and test independently resampled" |
++| 결과/固定設定.json | bootstrap.includes | "calibration offset and test-sample uncertainty" |
++| 결과/固定設定.json | bootstrap.excludes | "global model refitting, new split or new country draws" |
++| 결과/固定設定.json | scope | "exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim" |
++| 결과/固定設定.json | stop_rule | "one fixed split and 12 mean offsets; no optimize-until-positive loop" |
++
++</details>
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[Project](levels/level4.md) · [Previous: 5](round5.md#reading-level-4) · [Next: 7](round7.md#reading-level-4)
++
++| Aspect | This round |
++|---|---|
++| Change | This adds calibration to round-5 transfer predictions by assigning separate roles to the existing sample. |
++| Evidence | Twelve offsets and 24 evaluation rows were compared. All 12 conditional difference intervals include zero. |
++| Failure / limit | This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[Project](levels/level5.md) · [Previous: 5](round5.md#reading-level-5) · [Next: 7](round7.md#reading-level-5)
++
++| Technical decision | Evidence / boundary |
++|---|---|
++| Data unit | Each location contributes 582 rows split into 116 calibration and 466 evaluation rows: 348 calibration and 1,398 evaluation rows overall. |
++| Exact settings | Calibration and evaluation rows are disjoint. Intervals are conditional on saved predictions. |
++| Inference | This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5. |
++
++### Original aggregate artifacts
++
++| Artifact | Bytes | SHA-256 |
++|---|---|---|
++| [결과/固定設定.json](../../6차/결과/固定設定.json) | 1010 | `ffb4bef3f1f5d3c51eb76e3e36cc08336372bb2859d7d9b1ae830f4d2073f601` |
++| [결과/差分不確実性.json](../../6차/결과/差分不確実性.json) | 4811 | `631a10ee0fbc57faae61ca8d42c37cbfae220d00555d5c1b0da9e53e2fd1075d` |
++| [결과/補正値.json](../../6차/결과/補正値.json) | 2090 | `d14b80dffefeb7680590d4697e336c72f10adaad600baf3ab1426f8a7f7a59f7` |
++| [결과/評価.json](../../6차/결과/評価.json) | 6998 | `e4b3cb48b42d9a4f6f15ff3225de223319188f39ebfc5a11a4861f6b7bc5481b` |
++| [결과/재계산검증.json](../../6차/결과/재계산검증.json) | 653 | `de5f1b28d6e8e9b21c1457a9a40f84a72448b9be02a286751dcb677809d148a7` |
++
++Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
++
++### Exact source settings
++
++| Module | Line | Constructor / seed |
++|---|---|---|
++| calibrate.py | L9 | SEED=20261206 |
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 결과/固定設定.json | seed | 20261206 |
++| 결과/固定設定.json | base_models | "unchanged 5차 models; no model retraining or selection" |
++| 결과/固定設定.json | base_training_rows | 51022 |
++| 결과/固定設定.json | base_training_countries | 60 |
++| 결과/固定設定.json | sample | "5차 existing condition-matched subset, 582 rows per country" |
++| 결과/固定設定.json | split | "within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation" |
++| 결과/固定設定.json | adaptation | "one offset per model and country = calibration mean(observed - frozen_prediction); no clipping" |
++| 결과/固定設定.json | bootstrap.draws | 2000 |
++| 결과/固定設定.json | bootstrap.strata | "country × condition; calibration and test independently resampled" |
++| 결과/固定設定.json | bootstrap.includes | "calibration offset and test-sample uncertainty" |
++| 결과/固定設定.json | bootstrap.excludes | "global model refitting, new split or new country draws" |
++| 결과/固定設定.json | scope | "exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim" |
++| 결과/固定設定.json | stop_rule | "one fixed split and 12 mean offsets; no optimize-until-positive loop" |
++
++</details>
++
++### Recorded evaluation metrics
++
++**Lower MAE/RMSE/Brier is better.** Rows are protocol- and denominator-specific; rounded values below retain original full precision in the linked JSON. Especially in round 8, conditional_users and conditional_stress are different estimands.
++
++| Model | Location / dataset | Sample | Protocol / variant | n | MAE | RMSE | Brier |
++|---|---|---|---|---|---|---|---|
++| Mean | 한국 | held-out test | frozen | 466 | 3.34940286 | 3.45492905 | — |
++| Mean | 한국 | held-out test | mean_offset | 466 | 2.91327512 | 3.41286259 | — |
++| Ridge | 한국 | held-out test | frozen | 466 | 3.08712839 | 3.29196592 | — |
++| Ridge | 한국 | held-out test | mean_offset | 466 | 2.75325849 | 3.31774555 | — |
++| RandomForest | 한국 | held-out test | frozen | 466 | 3.11724178 | 3.3231189 | — |
++| RandomForest | 한국 | held-out test | mean_offset | 466 | 2.79255877 | 3.34573988 | — |
++| MLP | 한국 | held-out test | frozen | 466 | 3.090346 | 3.29637455 | — |
++| MLP | 한국 | held-out test | mean_offset | 466 | 2.77117477 | 3.32581826 | — |
++| Mean | 중국 | held-out test | frozen | 466 | 3.09874068 | 3.23262048 | — |
++| Mean | 중국 | held-out test | mean_offset | 466 | 2.81200977 | 3.13107315 | — |
++| Ridge | 중국 | held-out test | frozen | 466 | 3.0984528 | 3.27187326 | — |
++| Ridge | 중국 | held-out test | mean_offset | 466 | 2.75476484 | 3.10418591 | — |
++| RandomForest | 중국 | held-out test | frozen | 466 | 3.10356349 | 3.29315489 | — |
++| RandomForest | 중국 | held-out test | mean_offset | 466 | 2.77480103 | 3.13527681 | — |
++| MLP | 중국 | held-out test | frozen | 466 | 3.08187736 | 3.26016279 | — |
++| MLP | 중국 | held-out test | mean_offset | 466 | 2.76249243 | 3.11376674 | — |
++| Mean | 일본 | held-out test | frozen | 466 | 3.38586943 | 3.49904314 | — |
++| Mean | 일본 | held-out test | mean_offset | 466 | 3.36813675 | 3.48976904 | — |
++| Ridge | 일본 | held-out test | frozen | 466 | 3.25809284 | 3.45939461 | — |
++| Ridge | 일본 | held-out test | mean_offset | 466 | 3.29192026 | 3.46716476 | — |
++| RandomForest | 일본 | held-out test | frozen | 466 | 3.27214918 | 3.47507679 | — |
++| RandomForest | 일본 | held-out test | mean_offset | 466 | 3.31896152 | 3.48579707 | — |
++| MLP | 일본 | held-out test | frozen | 466 | 3.25664427 | 3.46781688 | — |
++| MLP | 일본 | held-out test | mean_offset | 466 | 3.30877691 | 3.47667426 | — |
+diff --git a/en/docs/round7.md b/en/docs/round7.md
+new file mode 100644
+index 0000000..72c20a0
+--- /dev/null
++++ b/en/docs/round7.md
+@@ -0,0 +1,82 @@
++# Round 7 · Sharing-response release and denominator audit
++
++[한국어](../../7차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[Project](levels/level1.md) · [Previous: 6](round6.md#reading-level-1) · [Next: 8](round8.md#reading-level-1)
++
++| Question | Observed outcome |
++|---|---|
++| We checked whether blank sharing responses represent nonusers or genuine missingness across releases. | No new models were fitted. User-only, known-response and all-response denominators are distinguished. |
++
++**Meaning.** Nonusers are neither refusal-to-share responses nor missing values. Releases are not pooled.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[Project](levels/level2.md) · [Previous: 6](round6.md#reading-level-2) · [Next: 8](round8.md#reading-level-2)
++
++| Component | What is counted / used |
++|---|---|
++| Data | The cleaned release contains 59,508 rows and 19 fields; 2,990 target-location IDs/tasks match. The former 770 NAs comprise 762 nonusers and eight genuine missing values. |
++| Inputs and processing | IDs, task completion and user status are compared between releases; a 68-record UK release difference is tracked separately. |
++| Output | No new models were fitted. User-only, known-response and all-response denominators are distinguished. |
++
++**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[Project](levels/level3.md) · [Previous: 6](round6.md#reading-level-3) · [Next: 8](round8.md#reading-level-3)
++
++| Implementation | Details |
++|---|---|
++| Configuration | Numeric verification code is included; only the embedded unpublished-manuscript generator block is removed from the public copy. |
++| Input contract | IDs, task completion and user status are compared between releases; a 68-record UK release difference is tracked separately. |
++
++| Module | Functions / source lines | Copy status |
++|---|---|---|
++| [inspect_sharing.py](../../7차/inspect_sharing.py) | `save` L9–9, `main` L10–43 | Public portability adaptation |
++| [verify_and_report.py](../../7차/verify_and_report.py) | `main` L5–27 | Public portability adaptation |
++
++**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[Project](levels/level4.md) · [Previous: 6](round6.md#reading-level-4) · [Next: 8](round8.md#reading-level-4)
++
++| Aspect | This round |
++|---|---|
++| Change | Separate from calibration, this audits response meaning and denominators before sharing prediction. |
++| Evidence | No new models were fitted. User-only, known-response and all-response denominators are distinguished. |
++| Failure / limit | Nonusers are neither refusal-to-share responses nor missing values. Releases are not pooled. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[Project](levels/level5.md) · [Previous: 6](round6.md#reading-level-5) · [Next: 8](round8.md#reading-level-5)
++
++| Technical decision | Evidence / boundary |
++|---|---|
++| Data unit | The cleaned release contains 59,508 rows and 19 fields; 2,990 target-location IDs/tasks match. The former 770 NAs comprise 762 nonusers and eight genuine missing values. |
++| Exact settings | Numeric verification code is included; only the embedded unpublished-manuscript generator block is removed from the public copy. |
++| Inference | Nonusers are neither refusal-to-share responses nor missing values. Releases are not pooled. |
++
++### Original aggregate artifacts
++
++| Artifact | Bytes | SHA-256 |
++|---|---|---|
++| [共有項目_版間照合.json](../../7차/共有項目_版間照合.json) | 3800 | `f6fd09da375b22fac2afefaae4aa6ec2d795e347dcba2b076661d6522e8f5dd7` |
++| [다운로드와선택필드검증.json](../../7차/다운로드와선택필드검증.json) | 1120 | `11e842d5e47f278653e9a7a487f943930c912afd6e7be2e94544f6679341f8ec` |
++| [판간대조_재계산검증.json](../../7차/판간대조_재계산검증.json) | 1814 | `49bdeead4dcf7cbd77624eb813441a6d69e11bf575613f754daa352de3d64857` |
++
++Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
+diff --git a/en/docs/round8.md b/en/docs/round8.md
+new file mode 100644
+index 0000000..3dc8225
+--- /dev/null
++++ b/en/docs/round8.md
+@@ -0,0 +1,285 @@
++# Round 8 · Sharing prediction and conditional-use limits
++
++[한국어](../../8차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[Project](levels/level1.md) · [Previous: 7](round7.md#reading-level-1) · [Next: 9](round9.md#reading-level-1)
++
++| Question | Observed outcome |
++|---|---|
++| We compared the populations to which user-conditional sharing probabilities can be applied. | There are 16 fits, 120 evaluation rows and 48 difference intervals. |
++
++**Meaning.** Scores with different denominators must not be ranked as performance on the same population. No new participants were recruited.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[Project](levels/level2.md) · [Previous: 7](round7.md#reading-level-2) · [Next: 9](round9.md#reading-level-2)
++
++| Component | What is counted / used |
++|---|---|
++| Data | Training has 50,868 rows across 60 locations (37,885 users); evaluation has 2,722 rows (K580/C814/J1328); balanced evaluation has 1,740 (580 each). |
++| Inputs and processing | Mean, Logistic, Random Forest and MLP model families are applied to four tasks; user-conditional evaluation is separated from all-response stress application. |
++| Output | There are 16 fits, 120 evaluation rows and 48 difference intervals. |
++
++**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[Project](levels/level3.md) · [Previous: 7](round7.md#reading-level-3) · [Next: 9](round9.md#reading-level-3)
++
++| Implementation | Details |
++|---|---|
++| Configuration | conditional_stress deliberately applies user-conditional probabilities to everyone as a misuse check. Its denominator and estimand differ from conditional_users. |
++| Input contract | Mean, Logistic, Random Forest and MLP model families are applied to four tasks; user-conditional evaluation is separated from all-response stress application. |
++
++| Module | Functions / source lines | Copy status |
++|---|---|---|
++| [train_sharing.py](../../8차/train_sharing.py) | `save` L19–19, `prep` L20–21, `make` L22–25, `prob` L26–27, `metrics` L28–30, `main` L31–83 | Public portability adaptation |
++| [verify_sharing.py](../../8차/verify_sharing.py) | `main` L6–49 | Public portability adaptation |
++
++**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
++
++### Exact source settings
++
++| Module | Line | Constructor / seed |
++|---|---|---|
++| train_sharing.py | L17 | SEED=20261208 |
++| train_sharing.py | L23–23 | DummyClassifier(strategy='prior') |
++| train_sharing.py | L24–24 | LogisticRegression(C=1,max_iter=1000) |
++| train_sharing.py | L24–24 | RandomForestClassifier(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2) |
++| train_sharing.py | L24–24 | MLPClassifier(hidden_layer_sizes=(32,16),alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 결과/固定設定.json | seed | 20261208 |
++| 결과/固定設定.json | source_sha256 | "f8eb817eae4f7539b511fea6c59014387c0ad2861bd280aef8072b1300006b8c" |
++| 결과/固定設定.json | raw_codes.0 | "unwilling" |
++| 결과/固定設定.json | raw_codes.1 | "willing" |
++| 결과/固定設定.json | raw_codes.2 | "does not use social media" |
++| 결과/固定設定.json | primary_event | "Share == 1 among all respondents with known 0/1/2 category; 0 and 2 are distinct raw categories" |
++| 결과/固定設定.json | protocols.all_binary | "P(willing) trained on known categories; nonuser is not relabeled refusal" |
++| 결과/固定設定.json | protocols.joint_three_class | "P(willing) from 3-category model" |
++| 결과/固定設定.json | protocols.hurdle | "P(user) × P(willing &#124; user)" |
++| 결과/固定設定.json | protocols.conditional_stress | "P(willing &#124; user) intentionally applied to all for a labeled misuse stress test, not primary comparison" |
++| 결과/固定設定.json | protocols.conditional_users | "correct users-only evaluation, different estimand/denominator" |
++| 결과/固定設定.json | features | ["Age", "Gender", "Education.2", "condName"] |
++| 결과/固定設定.json | excluded | "target countries in all fits; SystemJust globally; missing IDs/condition/Share; political orientation, income, SES, language, IDs, country, teams, timers, beliefs, task outcomes" |
++| 결과/固定設定.json | weight | "same base weights for all tasks: each foreign country equal total weight on all known categories; users subset retains relative base weights" |
++| 결과/固定設定.json | settings | "Mean prior; Logistic C1 max_iter1000; RF100 depth10 leaf100; MLP32,16 alpha1 lr.001 max_iter300 early_stopping20; seed fixed" |
++| 결과/固定設定.json | scope | "exploratory follow-up after previous results, no preregistration or fresh blinded data; same source participants, not new people" |
++| 결과/固定設定.json | stop_rule | "exactly 16 fitted models, fixed settings; no search on target results" |
++
++</details>
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[Project](levels/level4.md) · [Previous: 7](round7.md#reading-level-4) · [Next: 9](round9.md#reading-level-4)
++
++| Aspect | This round |
++|---|---|
++| Change | Sharing prediction builds on the release, missingness and nonuser distinctions established in round 7. |
++| Evidence | There are 16 fits, 120 evaluation rows and 48 difference intervals. |
++| Failure / limit | Scores with different denominators must not be ranked as performance on the same population. No new participants were recruited. |
++
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[Project](levels/level5.md) · [Previous: 7](round7.md#reading-level-5) · [Next: 9](round9.md#reading-level-5)
++
++| Technical decision | Evidence / boundary |
++|---|---|
++| Data unit | Training has 50,868 rows across 60 locations (37,885 users); evaluation has 2,722 rows (K580/C814/J1328); balanced evaluation has 1,740 (580 each). |
++| Exact settings | conditional_stress deliberately applies user-conditional probabilities to everyone as a misuse check. Its denominator and estimand differ from conditional_users. |
++| Inference | Scores with different denominators must not be ranked as performance on the same population. No new participants were recruited. |
++
++### Original aggregate artifacts
++
++| Artifact | Bytes | SHA-256 |
++|---|---|---|
++| [결과/Logistic_fit_receipts.json](../../8차/결과/Logistic_fit_receipts.json) | 696 | `ffdbc3c5458caf01f4314e5117f486aac07e727d849a92e81a7f6debc618f5dd` |
++| [결과/Mean_fit_receipts.json](../../8차/결과/Mean_fit_receipts.json) | 696 | `15cf6c36d791d2bfc2cfeedcb20e58bb13ed702fa9d178d8471f66c629298fe1` |
++| [결과/MLP_fit_receipts.json](../../8차/결과/MLP_fit_receipts.json) | 696 | `73dce0377093ab53b60b279a0b3e5af6b8add06cdefcd65a82d9d987e6f65b66` |
++| [결과/RandomForest_fit_receipts.json](../../8차/결과/RandomForest_fit_receipts.json) | 696 | `01b58ad039c40346439da533a76112c2e5e3036f662c1f20973d6faee142165e` |
++| [결과/固定設定.json](../../8차/결과/固定設定.json) | 1604 | `6ac08d9bb6e6d7ab3518a63f20ad7c8466f2132469cc1d2ccc79ba22e7e898ca` |
++| [결과/有効手法_差分不確実性.json](../../8차/결과/有効手法_差分不確実性.json) | 23220 | `539adf4b43d352178c2094a5c7bf1cf2b900d386ffcb2cd14eee8df4034ff715` |
++| [결과/評価.json](../../8차/결과/評価.json) | 44424 | `bbf0c4ca412d9f982b634b4fce98eb12c9102c5cdd0741c9c14b7c4bf7759743` |
++| [결과/資料分割.json](../../8차/결과/資料分割.json) | 520 | `4fe247e6955ffb7985cd4a5f810170eb30146f036680d327dea133e24bcf9def` |
++| [결과/재계산검증.json](../../8차/결과/재계산검증.json) | 446 | `009626286653185eb257545e28a2b698ec715107ab1acc3a9b971cef16cb0475` |
++
++Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.
++
++### Exact source settings
++
++| Module | Line | Constructor / seed |
++|---|---|---|
++| train_sharing.py | L17 | SEED=20261208 |
++| train_sharing.py | L23–23 | DummyClassifier(strategy='prior') |
++| train_sharing.py | L24–24 | LogisticRegression(C=1,max_iter=1000) |
++| train_sharing.py | L24–24 | RandomForestClassifier(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2) |
++| train_sharing.py | L24–24 | MLPClassifier(hidden_layer_sizes=(32,16),alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
++
++<details>
++<summary>Complete fixed-design fields</summary>
++
++| File | Field | Exact value |
++|---|---|---|
++| 결과/固定設定.json | seed | 20261208 |
++| 결과/固定設定.json | source_sha256 | "f8eb817eae4f7539b511fea6c59014387c0ad2861bd280aef8072b1300006b8c" |
++| 결과/固定設定.json | raw_codes.0 | "unwilling" |
++| 결과/固定設定.json | raw_codes.1 | "willing" |
++| 결과/固定設定.json | raw_codes.2 | "does not use social media" |
++| 결과/固定設定.json | primary_event | "Share == 1 among all respondents with known 0/1/2 category; 0 and 2 are distinct raw categories" |
++| 결과/固定設定.json | protocols.all_binary | "P(willing) trained on known categories; nonuser is not relabeled refusal" |
++| 결과/固定設定.json | protocols.joint_three_class | "P(willing) from 3-category model" |
++| 결과/固定設定.json | protocols.hurdle | "P(user) × P(willing &#124; user)" |
++| 결과/固定設定.json | protocols.conditional_stress | "P(willing &#124; user) intentionally applied to all for a labeled misuse stress test, not primary comparison" |
++| 결과/固定設定.json | protocols.conditional_users | "correct users-only evaluation, different estimand/denominator" |
++| 결과/固定設定.json | features | ["Age", "Gender", "Education.2", "condName"] |
++| 결과/固定設定.json | excluded | "target countries in all fits; SystemJust globally; missing IDs/condition/Share; political orientation, income, SES, language, IDs, country, teams, timers, beliefs, task outcomes" |
++| 결과/固定設定.json | weight | "same base weights for all tasks: each foreign country equal total weight on all known categories; users subset retains relative base weights" |
++| 결과/固定設定.json | settings | "Mean prior; Logistic C1 max_iter1000; RF100 depth10 leaf100; MLP32,16 alpha1 lr.001 max_iter300 early_stopping20; seed fixed" |
++| 결과/固定設定.json | scope | "exploratory follow-up after previous results, no preregistration or fresh blinded data; same source participants, not new people" |
++| 결과/固定設定.json | stop_rule | "exactly 16 fitted models, fixed settings; no search on target results" |
++
++</details>
++
++### Recorded evaluation metrics
++
++**Lower MAE/RMSE/Brier is better.** Rows are protocol- and denominator-specific; rounded values below retain original full pr

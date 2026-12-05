@@ -1,0 +1,1178 @@
+[
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 1,
+    "n": 122
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 2,
+    "n": 33
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 3,
+    "n": 25
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 4,
+    "n": 37
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 5,
+    "n": 41
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 6,
+    "n": 16
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 7,
+    "n": 9
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 1,
+    "n": 109
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 2,
+    "n": 44
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 3,
+    "n": 32
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 4,
+    "n": 33
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 5,
+    "n": 44
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 6,
+    "n": 11
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 7,
+    "n": 10
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 1,
+    "n": 156
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 2,
+    "n": 34
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 3,
+    "n": 25
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 4,
+    "n": 25
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 5,
+    "n": 25
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 6,
+    "n": 11
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 7,
+    "n": 7
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "resist",
+    "value": 1,
+    "n": 145
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "resist",
+    "value": 2,
+    "n": 42
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "resist",
+    "value": 3,
+    "n": 27
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "resist",
+    "value": 4,
+    "n": 34
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "resist",
+    "value": 5,
+    "n": 16
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "resist",
+    "value": 6,
+    "n": 11
+  },
+  {
+    "subset": "full",
+    "country": "KOR",
+    "item": "resist",
+    "value": 7,
+    "n": 8
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 1,
+    "n": 127
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 2,
+    "n": 75
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 3,
+    "n": 99
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 4,
+    "n": 59
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 5,
+    "n": 64
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 6,
+    "n": 28
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 7,
+    "n": 8
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 1,
+    "n": 153
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 2,
+    "n": 91
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 3,
+    "n": 82
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 4,
+    "n": 54
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 5,
+    "n": 46
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 6,
+    "n": 23
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 7,
+    "n": 11
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 1,
+    "n": 164
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 2,
+    "n": 70
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 3,
+    "n": 82
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 4,
+    "n": 50
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 5,
+    "n": 50
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 6,
+    "n": 23
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 7,
+    "n": 21
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "resist",
+    "value": 1,
+    "n": 149
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "resist",
+    "value": 2,
+    "n": 75
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "resist",
+    "value": 3,
+    "n": 94
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "resist",
+    "value": 4,
+    "n": 59
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "resist",
+    "value": 5,
+    "n": 44
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "resist",
+    "value": 6,
+    "n": 25
+  },
+  {
+    "subset": "full",
+    "country": "CHN",
+    "item": "resist",
+    "value": 7,
+    "n": 14
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 1,
+    "n": 386
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 2,
+    "n": 170
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 3,
+    "n": 151
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 4,
+    "n": 219
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 5,
+    "n": 73
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 6,
+    "n": 31
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 7,
+    "n": 16
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 1,
+    "n": 293
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 2,
+    "n": 185
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 3,
+    "n": 155
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 4,
+    "n": 248
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 5,
+    "n": 102
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 6,
+    "n": 45
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 7,
+    "n": 18
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 1,
+    "n": 376
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 2,
+    "n": 191
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 3,
+    "n": 132
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 4,
+    "n": 236
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 5,
+    "n": 58
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 6,
+    "n": 39
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 7,
+    "n": 14
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "resist",
+    "value": 1,
+    "n": 410
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "resist",
+    "value": 2,
+    "n": 170
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "resist",
+    "value": 3,
+    "n": 153
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "resist",
+    "value": 4,
+    "n": 212
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "resist",
+    "value": 5,
+    "n": 61
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "resist",
+    "value": 6,
+    "n": 25
+  },
+  {
+    "subset": "full",
+    "country": "JPN",
+    "item": "resist",
+    "value": 7,
+    "n": 15
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 1,
+    "n": 122
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 2,
+    "n": 33
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 3,
+    "n": 25
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 4,
+    "n": 37
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 5,
+    "n": 41
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 6,
+    "n": 16
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "aggravating",
+    "value": 7,
+    "n": 9
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 1,
+    "n": 109
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 2,
+    "n": 44
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 3,
+    "n": 32
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 4,
+    "n": 33
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 5,
+    "n": 44
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 6,
+    "n": 11
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "intrusion",
+    "value": 7,
+    "n": 10
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 1,
+    "n": 156
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 2,
+    "n": 34
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 3,
+    "n": 25
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 4,
+    "n": 25
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 5,
+    "n": 25
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 6,
+    "n": 11
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "opposite",
+    "value": 7,
+    "n": 7
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "resist",
+    "value": 1,
+    "n": 145
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "resist",
+    "value": 2,
+    "n": 42
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "resist",
+    "value": 3,
+    "n": 27
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "resist",
+    "value": 4,
+    "n": 34
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "resist",
+    "value": 5,
+    "n": 16
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "resist",
+    "value": 6,
+    "n": 11
+  },
+  {
+    "subset": "balanced",
+    "country": "KOR",
+    "item": "resist",
+    "value": 7,
+    "n": 8
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 1,
+    "n": 82
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 2,
+    "n": 43
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 3,
+    "n": 64
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 4,
+    "n": 34
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 5,
+    "n": 39
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 6,
+    "n": 16
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "aggravating",
+    "value": 7,
+    "n": 5
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 1,
+    "n": 103
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 2,
+    "n": 50
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 3,
+    "n": 53
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 4,
+    "n": 28
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 5,
+    "n": 29
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 6,
+    "n": 13
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "intrusion",
+    "value": 7,
+    "n": 7
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 1,
+    "n": 114
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 2,
+    "n": 42
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 3,
+    "n": 46
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 4,
+    "n": 26
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 5,
+    "n": 26
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 6,
+    "n": 13
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "opposite",
+    "value": 7,
+    "n": 16
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "resist",
+    "value": 1,
+    "n": 97
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "resist",
+    "value": 2,
+    "n": 45
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "resist",
+    "value": 3,
+    "n": 63
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "resist",
+    "value": 4,
+    "n": 37
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "resist",
+    "value": 5,
+    "n": 21
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "resist",
+    "value": 6,
+    "n": 11
+  },
+  {
+    "subset": "balanced",
+    "country": "CHN",
+    "item": "resist",
+    "value": 7,
+    "n": 9
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 1,
+    "n": 105
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 2,
+    "n": 50
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 3,
+    "n": 40
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 4,
+    "n": 56
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 5,
+    "n": 17
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 6,
+    "n": 8
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "aggravating",
+    "value": 7,
+    "n": 7
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 1,
+    "n": 80
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 2,
+    "n": 50
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 3,
+    "n": 38
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 4,
+    "n": 65
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 5,
+    "n": 27
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 6,
+    "n": 16
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "intrusion",
+    "value": 7,
+    "n": 7
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 1,
+    "n": 103
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 2,
+    "n": 64
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 3,
+    "n": 32
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 4,
+    "n": 54
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 5,
+    "n": 14
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 6,
+    "n": 11
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "opposite",
+    "value": 7,
+    "n": 5
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "resist",
+    "value": 1,
+    "n": 116
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "resist",
+    "value": 2,
+    "n": 56
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "resist",
+    "value": 3,
+    "n": 36
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "resist",
+    "value": 4,
+    "n": 53
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "resist",
+    "value": 5,
+    "n": 9
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "resist",
+    "value": 6,
+    "n": 7
+  },
+  {
+    "subset": "balanced",
+    "country": "JPN",
+    "item": "resist",
+    "value": 7,
+    "n": 6
+  }
+]

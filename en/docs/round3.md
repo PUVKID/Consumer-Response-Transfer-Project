@@ -1,0 +1,79 @@
+# Round 3 · Brand and advertising data feasibility
+
+[한국어](../../3차/docs/차수설명.md)
+
+<a id="reading-level-1"></a>
+
+## LEVEL 1 - Beginner
+
+[Project](levels/level1.md) · [Previous: 2](round2.md#reading-level-1) · [Next: 4](round4.md#reading-level-1)
+
+| Question | Observed outcome |
+|---|---|
+| We searched for public data suitable for comparing brand bias and advertising responses. | No new models were fitted. A candidate listing is not treated as successful acquisition of usable data. |
+
+**Meaning.** Response language is not used as nationality, and no analysis result is invented for inaccessible data.
+
+<a id="reading-level-2"></a>
+
+## LEVEL 2 - Explorer
+
+[Project](levels/level2.md) · [Previous: 2](round2.md#reading-level-2) · [Next: 4](round4.md#reading-level-2)
+
+| Component | What is counted / used |
+|---|---|
+| Data | Official metadata and access conditions were examined. No harmonized three-location response dataset was selected. |
+| Inputs and processing | Language, response location and sampling unit were separated; licensing, denied access and missing country fields were checked. |
+| Output | No new models were fitted. A candidate listing is not treated as successful acquisition of usable data. |
+
+**Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
+
+<a id="reading-level-3"></a>
+
+## LEVEL 3 - Practitioner
+
+[Project](levels/level3.md) · [Previous: 2](round2.md#reading-level-3) · [Next: 4](round4.md#reading-level-3)
+
+| Implementation | Details |
+|---|---|
+| Configuration | Candidate-specific status is recorded in the official-metadata verification JSON. HTTP 403 is not counted as successful acquisition. |
+| Input contract | Language, response location and sampling unit were separated; licensing, denied access and missing country fields were checked. |
+
+| Module | Functions / source lines | Copy status |
+|---|---|---|
+| — | No model-training code in this source-feasibility round. | — |
+
+**Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
+
+<a id="reading-level-4"></a>
+
+## LEVEL 4 - Advanced
+
+[Project](levels/level4.md) · [Previous: 2](round2.md#reading-level-4) · [Next: 4](round4.md#reading-level-4)
+
+| Aspect | This round |
+|---|---|
+| Change | The scope moves from official survey reports in round 2 to brand and advertising data candidates. |
+| Evidence | No new models were fitted. A candidate listing is not treated as successful acquisition of usable data. |
+| Failure / limit | Response language is not used as nationality, and no analysis result is invented for inaccessible data. |
+
+
+<a id="reading-level-5"></a>
+
+## LEVEL 5 - Expert
+
+[Project](levels/level5.md) · [Previous: 2](round2.md#reading-level-5) · [Next: 4](round4.md#reading-level-5)
+
+| Technical decision | Evidence / boundary |
+|---|---|
+| Data unit | Official metadata and access conditions were examined. No harmonized three-location response dataset was selected. |
+| Exact settings | Candidate-specific status is recorded in the official-metadata verification JSON. HTTP 403 is not counted as successful acquisition. |
+| Inference | Response language is not used as nationality, and no analysis result is invented for inaccessible data. |
+
+### Original aggregate artifacts
+
+| Artifact | Bytes | SHA-256 |
+|---|---|---|
+| [추가후보_공식메타데이터검증.json](../../3차/추가후보_공식메타데이터검증.json) | 811 | `8b88e75059788dfe296e510a778fab8711f60774da3ff5c2b972ba537d476ad8` |
+
+Aggregate files above are byte-identical to the selected local originals. Read full precision in the linked files; rounded explanatory numbers do not replace them. Publication checks cover source equality, arithmetic and documentation, not a new scientific run.

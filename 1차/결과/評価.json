@@ -1,0 +1,176 @@
+[
+  {
+    "dataset": 1,
+    "model": "平均基準線",
+    "n": 281,
+    "mae": 1.1870584081794044,
+    "rmse": 1.4080055717998088,
+    "r2": -0.008780860567398463,
+    "warnings": [],
+    "model_sha256": "b617626068ae5c7424f59cb06a7b09e67e85bb7b7a10243918f70ef884dc203d"
+  },
+  {
+    "dataset": 1,
+    "model": "Ridge",
+    "n": 281,
+    "mae": 1.1700702947436286,
+    "rmse": 1.4023317457770281,
+    "r2": -0.0006670931924162016,
+    "warnings": [],
+    "model_sha256": "56a5b5a838e0cfb975748045037d058d9e583ee088d58312163d6ee19e26cde6",
+    "delta_mae_vs_mean": -0.01698811343577629,
+    "conditional_bootstrap_ci": [
+      -0.04690339319816037,
+      0.015015520316778044
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  },
+  {
+    "dataset": 1,
+    "model": "RandomForest",
+    "n": 281,
+    "mae": 1.1636966990675353,
+    "rmse": 1.4006282928322307,
+    "r2": 0.001762508797007456,
+    "warnings": [],
+    "model_sha256": "9d3851583d8fd044f02073fdef0c76d554f95129d974b8831411878f1a12cbdc",
+    "delta_mae_vs_mean": -0.023361709111869383,
+    "conditional_bootstrap_ci": [
+      -0.060958082874693086,
+      0.014302158221133537
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  },
+  {
+    "dataset": 1,
+    "model": "MLP",
+    "n": 281,
+    "mae": 1.1598146641473692,
+    "rmse": 1.4080758755361646,
+    "r2": -0.008881602831034341,
+    "warnings": [],
+    "model_sha256": "c7cffd2e7baac7d6b20ab478ce1d4871273396978f86110e18b2c2e3b03300b6",
+    "delta_mae_vs_mean": -0.027243744032035486,
+    "conditional_bootstrap_ci": [
+      -0.06534303025382801,
+      0.01363440201810774
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  },
+  {
+    "dataset": 2,
+    "model": "平均基準線",
+    "n": 305,
+    "mae": 1.301209352324644,
+    "rmse": 1.5362085942130899,
+    "r2": -0.001729947890524386,
+    "warnings": [],
+    "model_sha256": "0ebc28c2fca9d83275bb2aedfd53fd1033a30f1da930ad5ee4e2b5ee8cf8b2ff"
+  },
+  {
+    "dataset": 2,
+    "model": "Ridge",
+    "n": 305,
+    "mae": 1.253862624054944,
+    "rmse": 1.5023553901955555,
+    "r2": 0.04193354167034247,
+    "warnings": [],
+    "model_sha256": "fa0e6a5d33ced45cd71062c39b1c4061591cf0e34ebf14443d3390d2406d9c10",
+    "delta_mae_vs_mean": -0.04734672826970018,
+    "conditional_bootstrap_ci": [
+      -0.08938066996587055,
+      -0.004060829959956893
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  },
+  {
+    "dataset": 2,
+    "model": "RandomForest",
+    "n": 305,
+    "mae": 1.2483583271066772,
+    "rmse": 1.5025558313460448,
+    "r2": 0.04167787812372059,
+    "warnings": [],
+    "model_sha256": "198e386174082274d80a830104f8e1d6053e94f3e73955048aa47ff36fd903f7",
+    "delta_mae_vs_mean": -0.052851025217966745,
+    "conditional_bootstrap_ci": [
+      -0.09788746446906268,
+      -0.0066110689823867825
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  },
+  {
+    "dataset": 2,
+    "model": "MLP",
+    "n": 305,
+    "mae": 1.2216233053188683,
+    "rmse": 1.475245030670242,
+    "r2": 0.07619863910484614,
+    "warnings": [],
+    "model_sha256": "67231ee63501bb7e501dac78f1edebdd771f39436381b535a444d5f9883ef98a",
+    "delta_mae_vs_mean": -0.07958604700577582,
+    "conditional_bootstrap_ci": [
+      -0.131955807247052,
+      -0.0286273384799889
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  },
+  {
+    "dataset": 3,
+    "model": "平均基準線",
+    "n": 253,
+    "mae": 1.3316007548495266,
+    "rmse": 1.6087433478006046,
+    "r2": -0.0027409578245609634,
+    "warnings": [],
+    "model_sha256": "cb98475843fcc567e047d6f4f276f97cdab275195d50873fd779d535e1d7d5f8"
+  },
+  {
+    "dataset": 3,
+    "model": "Ridge",
+    "n": 253,
+    "mae": 1.2420086588713566,
+    "rmse": 1.5169693556125345,
+    "r2": 0.1084025010002464,
+    "warnings": [],
+    "model_sha256": "13521503f2080616ae9c815f0dddd46889addc9e9251918bd67cb80720a6dad6",
+    "delta_mae_vs_mean": -0.0895920959781701,
+    "conditional_bootstrap_ci": [
+      -0.14997329085624855,
+      -0.026090637713209106
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  },
+  {
+    "dataset": 3,
+    "model": "RandomForest",
+    "n": 253,
+    "mae": 1.2595989051808747,
+    "rmse": 1.5197900787118093,
+    "r2": 0.10508366287299264,
+    "warnings": [],
+    "model_sha256": "67cc4cb6a9c58c4068d36633fa3097f5bc0e96758dd0d7dbe32755da04b15b0a",
+    "delta_mae_vs_mean": -0.07200184966865167,
+    "conditional_bootstrap_ci": [
+      -0.1442764184267067,
+      0.0035253261194294677
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  },
+  {
+    "dataset": 3,
+    "model": "MLP",
+    "n": 253,
+    "mae": 1.2740281062285939,
+    "rmse": 1.5380178874718315,
+    "r2": 0.08348833026081504,
+    "warnings": [],
+    "model_sha256": "eabb1bb6538adad867dffe204452d4d1472aae0664a7ab2da7ad8a68e772ef66",
+    "delta_mae_vs_mean": -0.05757264862093242,
+    "conditional_bootstrap_ci": [
+      -0.12313937646435191,
+      0.011997978534120627
+    ],
+    "ci_caveat": "conditional on fitted OOF models; folds share training observations; not a full model-refit confidence interval"
+  }
+]

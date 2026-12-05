@@ -1,0 +1,17 @@
+{
+  "state": "verified",
+  "evaluation_rows": 24,
+  "source_matched_prediction_rows_per_model": 2730,
+  "training_rows_reconstructed": 51022,
+  "training_country_codes": 60,
+  "target_country_rows_in_training": 0,
+  "train_test_row_overlap": 0,
+  "arithmetic": "24 rows × MAE/RMSE/R2/mean-bias, stdlib csv/math, tolerance 1e-11",
+  "model_hashes_verified": 4,
+  "independent_external_reviewer": false,
+  "source_and_analysis_hashes": {
+    "data63.xlsx": "1d0bb713cb2eb05d75a7b05070fe12f6a7552a4b650a9570c861f062b81543c8",
+    "transfer_analysis.py": "73827a2fab9574433fa9cc40e3c87e7bcda667a3709b737166286d6c8cdea10e",
+    "verify_transfer.py": "b2855902d3b197ca31cc4a84a7a87d6aa8df9cfbd48e93cdfadf5c2d714c615a"
+  }
+}

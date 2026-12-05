@@ -1,0 +1,11 @@
+{
+  "purpose": "target-shuffle sanity check of prior exploratory benchmark, not hypothesis confirmation",
+  "permutations": 19,
+  "permutation_seed": 20261204,
+  "fold_seed": 20261203,
+  "models": "unchanged four models from 1차/analyze.py; no tuning or best-seed selection",
+  "statistic": "OOF RMSE(mean baseline) minus OOF RMSE(model); larger is better",
+  "limits": "unrestricted row permutations assume exchangeability, fixed folds, only 19 permutations (minimum tail rank .05), no multiplicity correction; not a causal or confirmatory test",
+  "stop_rule": "exactly 19 permutations per experiment, regardless of outcome",
+  "base_source_sha256": "a228d8a3d650a7129ea137ea068ffeb8189c63d3a602feecb68a855769307b30"
+}

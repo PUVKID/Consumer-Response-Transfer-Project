@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-03T21:59:06.350177",
+  "eligible_before_country_threshold": 18169,
+  "train_n": 16203,
+  "train_countries": 49,
+  "target_n": {
+    "Korea (the Republic of) - KOR": 283,
+    "China - CHN": 460,
+    "Japan - JPN": 1046
+  },
+  "balanced_each": 283,
+  "balanced_conditions": {
+    "1": 111,
+    "2": 87,
+    "3": 85
+  },
+  "sequential_exclusions": {
+    "country_missing_or_ambiguous": 401,
+    "outcome_or_group_incomplete": 817,
+    "age_missing_or_invalid": 292,
+    "age_outside_18_100": 141,
+    "explicit_consent_not_confirmed": 213,
+    "conflicting_age_or_consent": 1,
+    "participant_unmatched": 1
+  },
+  "input_fields": [
+    "age",
+    "gender",
+    "group"
+  ],
+  "consent": "At least one consent-form variant equals 1 and none equals 2; Korean original questionnaire confirms both choice1=yes.",
+  "context_omitted": "Questionnaire order is baseline-first but recorded shown-relative times did not establish consistent pre-exposure timing; omitted before fitting.",
+  "education_omitted": "Cross-language harmonization not sufficiently verified.",
+  "dataset_sha256": "cbd5586283523f3032503fab1705d630a46a6c82cd074fa4a68fe4520ccbeb60",
+  "new_model_fits": 0
+}

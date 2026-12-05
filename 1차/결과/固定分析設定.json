@@ -1,0 +1,10 @@
+{
+  "seed": 20261203,
+  "target": "purchase_intention",
+  "folds": 5,
+  "selection": "fixed settings; no hyperparameter search",
+  "features": "age,gender,photo_format,regulatory_focus; Dataset2 also assigned psr_condition",
+  "excluded": "participant IDs; all response/manipulation-check/attitude/familiarity scores",
+  "scope": "Exploratory, not preregistered; within-experiment prediction, no country comparison",
+  "stop_rule": "one prespecified benchmark run; no optimize-until-positive loop"
+}
