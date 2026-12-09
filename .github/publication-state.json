@@ -6,6 +6,13 @@
       "payload_commit": "aa1b5485aeca6707e1fa02b8faf7f2c42f9b781b",
       "files": 216,
       "source_parent": "cc0aaa4bf0e31005237e2f281db79c16b57a9b7d"
+    },
+    "consumer16-17-closeout": {
+      "published_at": "2026-12-09T09:59:52.056753+00:00",
+      "allocated_date": "2026-12-09",
+      "payload_commit": "8aada1fe289444230463d94c77434eb7c9e58f23",
+      "files": 35,
+      "source_parent": "22126e6ca051c869c55b2eccad11ecd66e58faa1"
     }
   }
 }

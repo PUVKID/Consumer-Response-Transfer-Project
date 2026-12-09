@@ -21,3 +21,8 @@
 | [안내 폴더](project-overview/) | 프로젝트 안내 | [초기 설명](project-overview/README.md) | [최초 구성](project-overview/initial.md) |
 
 번호 없는 [프로젝트 초기 안내](project-overview/README.md)는 실제 실험 차수가 아닙니다.
+
+| 차수 | 자료 | 설명 | 직전 비교 |
+|---|---|---|---|
+| 16차 | [자료](../16차/) | [상세](../16차/docs/차수설명.md) | [비교](../16차/docs/차수비교.md) |
+| 17차 | [자료](../17차/) | [상세](../17차/docs/차수설명.md) | [비교](../17차/docs/차수비교.md) |

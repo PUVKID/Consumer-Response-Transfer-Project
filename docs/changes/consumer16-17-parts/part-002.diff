@@ -1,0 +1,691 @@
+고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-3) | 같은 광고가 여러 지표에서 재사용됩니다. 집계36행은 독립 광고36개가 아닙니다. |
++| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-3) | 반발 척도와 정방향·역방향 문항의 산술을 검증했습니다. |
++| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-3) | 최종 보완된 고정 설계와 실제 입력이 초기 설계보다 우선합니다. 조건 층별 차이 구간은 저장된 예측을 바탕으로 합니다. |
++| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-3) | 척도 alpha K=.910/C=.917/J=.923은 내적 일관성 지표이며 측정동일성 검정이 아닙니다. |
++| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-3) | 문턱144개·적재24개·잔차36개를 대조했습니다. 경험적 누적확률을 probit으로 변환한 문턱 대조의 최대 오차가 약 4.83e−6이어서 해당 산술 허용오차를 1e−7에서 1e−5로 조정했습니다. 같은 엔진의 직접 구문 재적합 차이는 0이며 적합도 통과 기준은 바꾸지 않았습니다. |
++| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-3) | 전체 평가의 Brier는 평균/MLP기본/MLP프레임 순서로 K .143152/.147063/.153113, C .127816/.133055/.133793, J .109374/.120232/.118932입니다. 낮을수록 좋으며 두 MLP 모두 세 위치에서 평균 기준선보다 나빴습니다. |
+diff --git "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2504.md" "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2504.md"
+index 94ad590..f95e9c1 100644
+--- "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2504.md"
++++ "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2504.md"
+@@ -1,27 +1,33 @@
+-# LEVEL 4 - Advanced
+-
+-[LEVEL 1](레벨1.md) · [LEVEL 2](레벨2.md) · [LEVEL 3](레벨3.md) · [LEVEL 5](레벨5.md)
+-
+-[프로젝트 홈](../../README.md) · [Profile LEVEL 4](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨4.md)
+-
+-[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-4)
+-
+-**결론 전에 차수별 변경과 통과하지 못한 기준을 비교합니다.**
+-
+-| 차수 | 같은 수준 상세 | 핵심 |
+-|---|---|---|
+-| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-4) | 첫 예측 파일럿입니다. 이후 4차가 같은 문제에 순열 대조를 추가합니다. |
+-| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-4) | 1차와 달리 예측이 아니라 자료 확보 가능성을 확인한 단계입니다. |
+-| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-4) | 2차 공식 보고서 검토에서 브랜드·광고 자료 후보 조사로 범위를 옮겼습니다. |
+-| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-4) | 1차 예측 파일럿에 순열 대조를 추가했습니다. 2·3차 자료 검토의 새 응답을 합친 실험이 아닙니다. |
+-| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-4) | 브랜드 자료의 확보 제약 이후, 확보된 공개 기후 반응 자료로 전이 예측을 시작했습니다. |
+-| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-4) | 5차의 위치 간 전이 예측에 보정을 추가하며 같은 표본을 두 역할로 분리합니다. |
+-| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-4) | 6차 보정과 별개로, 후속 공유 예측 전에 자료 의미와 분모를 점검했습니다. |
+-| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-4) | 7차의 판본·결측·비이용자 구분을 바탕으로 공유 예측과 적용 범위를 비교했습니다. |
+-| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-4) | 8차 공유 예측과 다른 자료 검토이며 후속 광고 집계 분석의 입력 가능성을 확인합니다. |
+-| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-4) | 9차 자료 적합성 검토 뒤, 접근 가능한 공개 집계만 별도 검증했습니다. |
+-| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-4) | 광고 집계와 다른 공개 응답 자료로 연구 범위를 전환한 준비 단계입니다. |
+-| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-4) | 11차의 문항·분모 점검을 실제 전이 예측으로 이어갑니다. |
+-| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-4) | 12차와 평가 표본을 고정한 채 학습에서 TWN61행을 제외한 차이를 비교합니다. |
+-| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-4) | 13차의 alpha를 넘어 구조를 점검했습니다. 균형 잔차12행의 그룹 표기를 바로잡았으나 입력·모델·적합도는 바뀌지 않았습니다. |
+-| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-4) | 14차의 측정 실패를 수정한 실험이 아니라 별도 Study1입니다. 이전 표본과15,269명이 겹치며 새로 확인한499명도 기존 공개 응답자입니다. |
++# LEVEL 4 - Advanced
++
++| 차수 | 같은 수준 설명 |
++|---|---|
++| 16차 | [LEVEL 4](../../16차/docs/차수설명.md#reading-level-4) |
++| 17차 | [LEVEL 4](../../17차/docs/차수설명.md#reading-level-4) |
++
++
++[LEVEL 1](레벨1.md) · [LEVEL 2](레벨2.md) · [LEVEL 3](레벨3.md) · [LEVEL 5](레벨5.md)
++
++[프로젝트 홈](../../README.md) · [Profile LEVEL 4](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨4.md)
++
++[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-4)
++
++**결론 전에 차수별 변경과 통과하지 못한 기준을 비교합니다.**
++
++| 차수 | 같은 수준 상세 | 핵심 |
++|---|---|---|
++| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-4) | 첫 예측 파일럿입니다. 이후 4차가 같은 문제에 순열 대조를 추가합니다. |
++| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-4) | 1차와 달리 예측이 아니라 자료 확보 가능성을 확인한 단계입니다. |
++| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-4) | 2차 공식 보고서 검토에서 브랜드·광고 자료 후보 조사로 범위를 옮겼습니다. |
++| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-4) | 1차 예측 파일럿에 순열 대조를 추가했습니다. 2·3차 자료 검토의 새 응답을 합친 실험이 아닙니다. |
++| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-4) | 브랜드 자료의 확보 제약 이후, 확보된 공개 기후 반응 자료로 전이 예측을 시작했습니다. |
++| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-4) | 5차의 위치 간 전이 예측에 보정을 추가하며 같은 표본을 두 역할로 분리합니다. |
++| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-4) | 6차 보정과 별개로, 후속 공유 예측 전에 자료 의미와 분모를 점검했습니다. |
++| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-4) | 7차의 판본·결측·비이용자 구분을 바탕으로 공유 예측과 적용 범위를 비교했습니다. |
++| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-4) | 8차 공유 예측과 다른 자료 검토이며 후속 광고 집계 분석의 입력 가능성을 확인합니다. |
++| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-4) | 9차 자료 적합성 검토 뒤, 접근 가능한 공개 집계만 별도 검증했습니다. |
++| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-4) | 광고 집계와 다른 공개 응답 자료로 연구 범위를 전환한 준비 단계입니다. |
++| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-4) | 11차의 문항·분모 점검을 실제 전이 예측으로 이어갑니다. |
++| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-4) | 12차와 평가 표본을 고정한 채 학습에서 TWN61행을 제외한 차이를 비교합니다. |
++| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-4) | 13차의 alpha를 넘어 구조를 점검했습니다. 균형 잔차12행의 그룹 표기를 바로잡았으나 입력·모델·적합도는 바뀌지 않았습니다. |
++| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-4) | 14차의 측정 실패를 수정한 실험이 아니라 별도 Study1입니다. 이전 표본과15,269명이 겹치며 새로 확인한499명도 기존 공개 응답자입니다. |
+diff --git "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2505.md" "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2505.md"
+index 1bd9658..88900c6 100644
+--- "a/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2505.md"
++++ "b/docs/\354\235\275\352\270\260\354\225\210\353\202\264/\353\240\210\353\262\2505.md"
+@@ -1,27 +1,33 @@
+-# LEVEL 5 - Expert
+-
+-[LEVEL 1](레벨1.md) · [LEVEL 2](레벨2.md) · [LEVEL 3](레벨3.md) · [LEVEL 4](레벨4.md)
+-
+-[프로젝트 홈](../../README.md) · [Profile LEVEL 5](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md)
+-
+-[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-5)
+-
+-**원 집계의 정밀 수치와 조건부 추론의 한계를 검토합니다.**
+-
+-| 차수 | 같은 수준 상세 | 핵심 |
+-|---|---|---|
+-| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-5) | 국가 비교나 인과효과 연구가 아닙니다. OOF 예측을 고정한 부트스트랩 구간은 모델을 매번 다시 학습한 불확실성을 포함하지 않습니다. |
+-| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-5) | 보고서 표본 수를 합쳐 개인 단위 표본이나 학습 성능으로 해석할 수 없습니다. |
+-| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-5) | 응답 언어로 국적을 추정하지 않으며 접근되지 않은 자료의 분석 결과를 만들지 않았습니다. |
+-| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-5) | 교환가능성·고정 fold 조건을 전제로 하며 다중검정을 보정한 확증적 인과·국가 차이 검정이 아닙니다. |
+-| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-5) | 위치 코드는 국적이나 국내 시장 대표성을 보장하지 않습니다. 결과는 이 표본과 과제에 대한 예측입니다. |
+-| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-5) | 새 참여자나 전역 모델 재학습의 불확실성을 검증한 결과가 아닙니다. 5차 이후의 탐색적 보정입니다. |
+-| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-5) | 비이용자는 공유 거부나 결측과 같지 않습니다. 판본을 단순히 합치지 않습니다. |
+-| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-5) | 서로 다른 분모의 점수를 같은 모집단 성능처럼 직접 순위화하지 않습니다. 새 참여자를 모집한 실험이 아닙니다. |
+-| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-5) | 노출 추정 집계값 수·효과 수·참여자 수를 같은 표본 수로 합치지 않습니다. |
+-| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-5) | 원 영상·개별 코딩 자료의 권한을 확보한 것이 아니므로 이를 재배포하거나 개인 단위 학습으로 표현하지 않습니다. |
+-| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-5) | 척도 검증을 예측 성능이나 국가 간 측정동일성 통과로 표현하지 않습니다. |
+-| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-5) | 평가 성능은 이 적격 표본에 한정됩니다. 척도 방향 점검만으로 측정동일성이 성립하지 않습니다. |
+-| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-5) | 12차 결과를 본 뒤의 민감도 분석입니다. 코드 제외 범위를 정치적 국가 정의나 확증적 사전등록으로 해석하지 않습니다. |
+-| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-5) | 수렴은 동일성 통과가 아닙니다. 상위 문턱·적재·절편 동일성이나 잠재평균 비교로 진행하지 않았습니다. DIF·번역 오류가 증명된 것도 아닙니다. |
+-| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-5) | 고정 모델의 조건부 부트스트랩2,000회입니다. 전체9개 중8개, 전체·균형18개 중16개 구간이0을 포함합니다. 모델 재적합·다중검정·인과효과 불확실성을 포함하지 않습니다. |
++# LEVEL 5 - Expert
++
++| 차수 | 같은 수준 설명 |
++|---|---|
++| 16차 | [LEVEL 5](../../16차/docs/차수설명.md#reading-level-5) |
++| 17차 | [LEVEL 5](../../17차/docs/차수설명.md#reading-level-5) |
++
++
++[LEVEL 1](레벨1.md) · [LEVEL 2](레벨2.md) · [LEVEL 3](레벨3.md) · [LEVEL 4](레벨4.md)
++
++[프로젝트 홈](../../README.md) · [Profile LEVEL 5](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md)
++
++[번호 없는 프로젝트 안내](../project-overview/README.md#reading-level-5)
++
++**원 집계의 정밀 수치와 조건부 추론의 한계를 검토합니다.**
++
++| 차수 | 같은 수준 상세 | 핵심 |
++|---|---|---|
++| 1 | [구매의향 예측 파일럿](../../1차/docs/차수설명.md#reading-level-5) | 국가 비교나 인과효과 연구가 아닙니다. OOF 예측을 고정한 부트스트랩 구간은 모델을 매번 다시 학습한 불확실성을 포함하지 않습니다. |
++| 2 | [한중일 공식 조사자료 검토](../../2차/docs/차수설명.md#reading-level-5) | 보고서 표본 수를 합쳐 개인 단위 표본이나 학습 성능으로 해석할 수 없습니다. |
++| 3 | [브랜드·광고 자료 후보 검토](../../3차/docs/차수설명.md#reading-level-5) | 응답 언어로 국적을 추정하지 않으며 접근되지 않은 자료의 분석 결과를 만들지 않았습니다. |
++| 4 | [구매의향 순열 대조](../../4차/docs/차수설명.md#reading-level-5) | 교환가능성·고정 fold 조건을 전제로 하며 다중검정을 보정한 확증적 인과·국가 차이 검정이 아닙니다. |
++| 5 | [기후 행동의 지역 간 전이](../../5차/docs/차수설명.md#reading-level-5) | 위치 코드는 국적이나 국내 시장 대표성을 보장하지 않습니다. 결과는 이 표본과 과제에 대한 예측입니다. |
++| 6 | [소량 보정과 별도 평가](../../6차/docs/차수설명.md#reading-level-5) | 새 참여자나 전역 모델 재학습의 불확실성을 검증한 결과가 아닙니다. 5차 이후의 탐색적 보정입니다. |
++| 7 | [공유 응답의 판본·분모 점검](../../7차/docs/차수설명.md#reading-level-5) | 비이용자는 공유 거부나 결측과 같지 않습니다. 판본을 단순히 합치지 않습니다. |
++| 8 | [공유 예측과 조건부 적용 한계](../../8차/docs/차수설명.md#reading-level-5) | 서로 다른 분모의 점수를 같은 모집단 성능처럼 직접 순위화하지 않습니다. 새 참여자를 모집한 실험이 아닙니다. |
++| 9 | [광고 반응 자료의 적합성 검토](../../9차/docs/차수설명.md#reading-level-5) | 노출 추정 집계값 수·효과 수·참여자 수를 같은 표본 수로 합치지 않습니다. |
++| 10 | [광고 성역할 공개 집계 검증](../../10차/docs/차수설명.md#reading-level-5) | 원 영상·개별 코딩 자료의 권한을 확보한 것이 아니므로 이를 재배포하거나 개인 단위 학습으로 표현하지 않습니다. |
++| 11 | [반발 척도와 응답 단위 점검](../../11차/docs/차수설명.md#reading-level-5) | 척도 검증을 예측 성능이나 국가 간 측정동일성 통과로 표현하지 않습니다. |
++| 12 | [심리적 반발의 지역 간 예측](../../12차/docs/차수설명.md#reading-level-5) | 평가 성능은 이 적격 표본에 한정됩니다. 척도 방향 점검만으로 측정동일성이 성립하지 않습니다. |
++| 13 | [학습 위치 제외 범위 민감도](../../13차/docs/차수설명.md#reading-level-5) | 12차 결과를 본 뒤의 민감도 분석입니다. 코드 제외 범위를 정치적 국가 정의나 확증적 사전등록으로 해석하지 않습니다. |
++| 14 | [순서형 척도의 형태동일성 검증](../../14차/docs/차수설명.md#reading-level-5) | 수렴은 동일성 통과가 아닙니다. 상위 문턱·적재·절편 동일성이나 잠재평균 비교로 진행하지 않았습니다. DIF·번역 오류가 증명된 것도 아닙니다. |
++| 15 | [별도 프레이밍 연구의 추가 예측가치](../../15차/docs/차수설명.md#reading-level-5) | 고정 모델의 조건부 부트스트랩2,000회입니다. 전체9개 중8개, 전체·균형18개 중16개 구간이0을 포함합니다. 모델 재적합·다중검정·인과효과 불확실성을 포함하지 않습니다. |
+diff --git a/en/README.md b/en/README.md
+index 00771d2..4d4f746 100644
+--- a/en/README.md
++++ b/en/README.md
+@@ -1,38 +1,47 @@
+-# Consumer Response Transfer Project
+-
+-[한국어](../README.md)
+-
+-Public response data are used to study cross-location prediction, calibration, sharing intentions and measurement limits. **Prediction gains and failed checks are reported together.**
+-
+-| Reading level | Focus |
+-|---|---|
+-| [LEVEL 1 - Beginner](docs/levels/level1.md) | Purpose and outcomes |
+-| [LEVEL 2 - Explorer](docs/levels/level2.md) | Data and flow |
+-| [LEVEL 3 - Practitioner](docs/levels/level3.md) | Code and prerequisites |
+-| [LEVEL 4 - Advanced](docs/levels/level4.md) | Changes and failure boundaries |
+-| [LEVEL 5 - Expert](docs/levels/level5.md) | Exact evidence and inference limits |
+-
+-| Round | Study | Recorded outcome |
+-|---|---|---|
+-| 1 | [**Purchase-intention prediction pilot**](docs/round1.md) | Mean, Ridge, Random Forest and MLP were compared with five-fold out-of-fold predictions: 60 fold fits plus 12 full-data fits, yielding 12 evaluation rows and 12 saved models. |
+-| 2 | [**Official Korea–China–Japan survey review**](docs/round2.md) | No new models were fitted. Report aggregates were distinguished from individual-level training data. |
+-| 3 | [**Brand and advertising data feasibility**](docs/round3.md) | No new models were fitted. A candidate listing is not treated as successful acquisition of usable data. |
+-| 4 | [**Purchase-intention permutation controls**](docs/round4.md) | There are 57×4×5=1,140 fits, nine aggregate comparisons and 171 permutation RMSE differences. |
+-| 5 | [**Cross-location climate-task prediction**](docs/round5.md) | Four models—Mean, Ridge, Random Forest and MLP—were fitted, producing 24 full/balanced evaluation rows. |
+-| 6 | [**Small-sample calibration and held-out evaluation**](docs/round6.md) | Twelve offsets and 24 evaluation rows were compared. All 12 conditional difference intervals include zero. |
+-| 7 | [**Sharing-response release and denominator audit**](docs/round7.md) | No new models were fitted. User-only, known-response and all-response denominators are distinguished. |
+-| 8 | [**Sharing prediction and conditional-use limits**](docs/round8.md) | There are 16 fits, 120 evaluation rows and 48 difference intervals. |
+-| 9 | [**Advertising-response data suitability**](docs/round9.md) | No eligible three-location respondent dataset was obtained; no new models were fitted. |
+-| 10 | [**Published advertising gender-role aggregates**](docs/round10.md) | No models were fitted. Outputs are verified aggregates and arithmetic checks. |
+-| 11 | [**Reactance scale and response-unit audit**](docs/round11.md) | No new models were fitted. Audit counts are distinguished from round-12 prediction-eligible counts K283/C460/J1046. |
+-| 12 | [**Cross-location psychological-reactance prediction**](docs/round12.md) | Four models—Mean, Ridge, Random Forest and MLP—were fitted, yielding 24 evaluation rows. |
+-| 13 | [**Training-location exclusion sensitivity**](docs/round13.md) | Four model fits, 24 evaluation rows and 24 previous-round deltas are recorded. No new participants were recruited. |
+-| 14 | [**Ordinal configural measurement checks**](docs/round14.md) | Full robust CFI=.984377456/RMSEA=.17120266/SRMR=.01616477; balanced CFI=.976488/RMSEA=.21245953/SRMR=.018989. Both RMSEAs fail the fixed ≤.08 criterion. |
+-| 15 | [**Incremental prediction in a separate framing study**](docs/round15.md) | Seven fits comprise one Mean model plus Logistic/RF/MLP with and without framing; 42 evaluation rows and 18 difference intervals. Both MLPs ran 22 iterations. |
+-
+-[Sources and attribution](../docs/SOURCES.md) · [Reproduction contract](../docs/REPRODUCIBILITY.md) · [Complete changes](../docs/changes/consumer1-15-full.md)
+-
+-**Manuscripts:** writing is complete, but publication is still pending. Unpublished manuscripts are not included. No participants were newly recruited for these secondary-data analyses.
+-
+-
+-[Revision index](../docs/REVISION_INDEX.md) · [Change summary](../docs/changes/consumer1-15.md)
++# Consumer Response Transfer Project
++
++## Rounds16–17 · source eligibility and research closeout
++
++| Revision | Files | Details | Comparison |
++|---|---|---|---|
++| 16차 | [Source](../16차/) | [LEVEL 1–5](docs/round16.md) | [Compare](../16차/docs/차수비교.md) |
++| 17차 | [Source](../17차/) | [LEVEL 1–5](docs/round17.md) | [Compare](../17차/docs/차수비교.md) |
++
++
++
++[한국어](../README.md)
++
++Public response data are used to study cross-location prediction, calibration, sharing intentions and measurement limits. **Prediction gains and failed checks are reported together.**
++
++| Reading level | Focus |
++|---|---|
++| [LEVEL 1 - Beginner](docs/levels/level1.md) | Purpose and outcomes |
++| [LEVEL 2 - Explorer](docs/levels/level2.md) | Data and flow |
++| [LEVEL 3 - Practitioner](docs/levels/level3.md) | Code and prerequisites |
++| [LEVEL 4 - Advanced](docs/levels/level4.md) | Changes and failure boundaries |
++| [LEVEL 5 - Expert](docs/levels/level5.md) | Exact evidence and inference limits |
++
++| Round | Study | Recorded outcome |
++|---|---|---|
++| 1 | [**Purchase-intention prediction pilot**](docs/round1.md) | Mean, Ridge, Random Forest and MLP were compared with five-fold out-of-fold predictions: 60 fold fits plus 12 full-data fits, yielding 12 evaluation rows and 12 saved models. |
++| 2 | [**Official Korea–China–Japan survey review**](docs/round2.md) | No new models were fitted. Report aggregates were distinguished from individual-level training data. |
++| 3 | [**Brand and advertising data feasibility**](docs/round3.md) | No new models were fitted. A candidate listing is not treated as successful acquisition of usable data. |
++| 4 | [**Purchase-intention permutation controls**](docs/round4.md) | There are 57×4×5=1,140 fits, nine aggregate comparisons and 171 permutation RMSE differences. |
++| 5 | [**Cross-location climate-task prediction**](docs/round5.md) | Four models—Mean, Ridge, Random Forest and MLP—were fitted, producing 24 full/balanced evaluation rows. |
++| 6 | [**Small-sample calibration and held-out evaluation**](docs/round6.md) | Twelve offsets and 24 evaluation rows were compared. All 12 conditional difference intervals include zero. |
++| 7 | [**Sharing-response release and denominator audit**](docs/round7.md) | No new models were fitted. User-only, known-response and all-response denominators are distinguished. |
++| 8 | [**Sharing prediction and conditional-use limits**](docs/round8.md) | There are 16 fits, 120 evaluation rows and 48 difference intervals. |
++| 9 | [**Advertising-response data suitability**](docs/round9.md) | No eligible three-location respondent dataset was obtained; no new models were fitted. |
++| 10 | [**Published advertising gender-role aggregates**](docs/round10.md) | No models were fitted. Outputs are verified aggregates and arithmetic checks. |
++| 11 | [**Reactance scale and response-unit audit**](docs/round11.md) | No new models were fitted. Audit counts are distinguished from round-12 prediction-eligible counts K283/C460/J1046. |
++| 12 | [**Cross-location psychological-reactance prediction**](docs/round12.md) | Four models—Mean, Ridge, Random Forest and MLP—were fitted, yielding 24 evaluation rows. |
++| 13 | [**Training-location exclusion sensitivity**](docs/round13.md) | Four model fits, 24 evaluation rows and 24 previous-round deltas are recorded. No new participants were recruited. |
++| 14 | [**Ordinal configural measurement checks**](docs/round14.md) | Full robust CFI=.984377456/RMSEA=.17120266/SRMR=.01616477; balanced CFI=.976488/RMSEA=.21245953/SRMR=.018989. Both RMSEAs fail the fixed ≤.08 criterion. |
++| 15 | [**Incremental prediction in a separate framing study**](docs/round15.md) | Seven fits comprise one Mean model plus Logistic/RF/MLP with and without framing; 42 evaluation rows and 18 difference intervals. Both MLPs ran 22 iterations. |
++
++[Sources and attribution](../docs/SOURCES.md) · [Reproduction contract](../docs/REPRODUCIBILITY.md) · [Complete changes](../docs/changes/consumer1-15-full.md)
++
++**Manuscripts:** writing is complete, but publication is still pending. Unpublished manuscripts are not included. No participants were newly recruited for these secondary-data analyses.
++
++
++[Revision index](../docs/REVISION_INDEX.md) · [Change summary](../docs/changes/consumer1-15.md)
+diff --git a/en/docs/levels/level1.md b/en/docs/levels/level1.md
+index f241975..7d214bf 100644
+--- a/en/docs/levels/level1.md
++++ b/en/docs/levels/level1.md
+@@ -1,27 +1,33 @@
+-# LEVEL 1 - Beginner
+-
+-[LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
+-
+-[Project home](../../README.md) · [Profile LEVEL 1](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md) · [Korean project home](../../../README.md)
+-
+-[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-1)
+-
+-**Start with the research question and observed outcome.**
+-
+-| Round | Same-level detail | Focus |
+-|---|---|---|
+-| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-1) | Can photograph format and participant characteristics predict purchase intention? |
+-| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-1) | We assessed whether official reports support individual-level comparison across three locations. |
+-| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-1) | We searched for public data suitable for comparing brand bias and advertising responses. |
+-| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-1) | We tested whether round-1 prediction patterns also appear after permuting outcomes. |
+-| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-1) | We evaluated whether models trained elsewhere predict task completion in Korean, Chinese and Japanese responses. |
+-| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-1) | We examined whether small location-specific samples improve predictions through mean-offset calibration. |
+-| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-1) | We checked whether blank sharing responses represent nonusers or genuine missingness across releases. |
+-| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-1) | We compared the populations to which user-conditional sharing probabilities can be applied. |
+-| 9 | [Advertising-response data suitability](../round9.md#reading-level-1) | We reviewed public respondent-level data needed for three-location advertising-response research. |
+-| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-1) | We transcribed and recalculated published Korea–China–Japan TV-advertising aggregates. |
+-| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-1) | Before prediction, we checked item direction and response denominators. |
+-| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-1) | We evaluated reactance prediction on Korean, Chinese and Japanese responses using training data from other locations. |
+-| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-1) | We checked sensitivity to a broader exclusion of training-location codes. |
+-| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-1) | We checked whether four items support the same measurement structure across three locations. |
+-| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-1) | We evaluated whether adding message framing improves prediction of self-reported interest in additional information; this is not an observed click or purchase. |
++# LEVEL 1 - Beginner
++
++| Revision | Same-level details |
++|---|---|
++| 16차 | [LEVEL 1](../round16.md#reading-level-1) |
++| 17차 | [LEVEL 1](../round17.md#reading-level-1) |
++
++
++[LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
++
++[Project home](../../README.md) · [Profile LEVEL 1](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md) · [Korean project home](../../../README.md)
++
++[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-1)
++
++**Start with the research question and observed outcome.**
++
++| Round | Same-level detail | Focus |
++|---|---|---|
++| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-1) | Can photograph format and participant characteristics predict purchase intention? |
++| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-1) | We assessed whether official reports support individual-level comparison across three locations. |
++| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-1) | We searched for public data suitable for comparing brand bias and advertising responses. |
++| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-1) | We tested whether round-1 prediction patterns also appear after permuting outcomes. |
++| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-1) | We evaluated whether models trained elsewhere predict task completion in Korean, Chinese and Japanese responses. |
++| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-1) | We examined whether small location-specific samples improve predictions through mean-offset calibration. |
++| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-1) | We checked whether blank sharing responses represent nonusers or genuine missingness across releases. |
++| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-1) | We compared the populations to which user-conditional sharing probabilities can be applied. |
++| 9 | [Advertising-response data suitability](../round9.md#reading-level-1) | We reviewed public respondent-level data needed for three-location advertising-response research. |
++| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-1) | We transcribed and recalculated published Korea–China–Japan TV-advertising aggregates. |
++| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-1) | Before prediction, we checked item direction and response denominators. |
++| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-1) | We evaluated reactance prediction on Korean, Chinese and Japanese responses using training data from other locations. |
++| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-1) | We checked sensitivity to a broader exclusion of training-location codes. |
++| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-1) | We checked whether four items support the same measurement structure across three locations. |
++| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-1) | We evaluated whether adding message framing improves prediction of self-reported interest in additional information; this is not an observed click or purchase. |
+diff --git a/en/docs/levels/level2.md b/en/docs/levels/level2.md
+index b0fa36f..71b47bf 100644
+--- a/en/docs/levels/level2.md
++++ b/en/docs/levels/level2.md
+@@ -1,27 +1,33 @@
+-# LEVEL 2 - Explorer
+-
+-[LEVEL 1](level1.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
+-
+-[Project home](../../README.md) · [Profile LEVEL 2](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md) · [Korean project home](../../../README.md)
+-
+-[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-2)
+-
+-**Check observation units and data flow before reading scores.**
+-
+-| Round | Same-level detail | Focus |
+-|---|---|---|
+-| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-2) | Three datasets contain 281, 305 and 253 records (839 records in total). Cross-experiment participant overlap is unknown; no country field is available. |
+-| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-2) | Reported survey sizes are Korea 1,002, China 1,029 and Japan 1,005. These are report-level survey counts, not downloaded respondent records. |
+-| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-2) | Official metadata and access conditions were examined. No harmonized three-location response dataset was selected. |
+-| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-2) | Nineteen outcome permutations were applied to each of the three round-1 datasets, giving 57 permuted datasets. |
+-| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-2) | From 59,440 source records: 51,022 training rows across 60 location codes; 2,730 evaluation rows (K582/C820/J1328); balanced evaluation 1,746 (582 each). |
+-| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-2) | Each location contributes 582 rows split into 116 calibration and 466 evaluation rows: 348 calibration and 1,398 evaluation rows overall. |
+-| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-2) | The cleaned release contains 59,508 rows and 19 fields; 2,990 target-location IDs/tasks match. The former 770 NAs comprise 762 nonusers and eight genuine missing values. |
+-| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-2) | Training has 50,868 rows across 60 locations (37,885 users); evaluation has 2,722 rows (K580/C814/J1328); balanced evaluation has 1,740 (580 each). |
+-| 9 | [Advertising-response data suitability](../round9.md#reading-level-2) | Three candidates were reviewed: AdPsyche, exposure aggregates and a humor meta-analysis. The 4,116 exposure-estimate aggregate data points and 50 effect estimates are not participant counts. |
+-| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-2) | The 2014 aggregates contain 36 rows and 72 original integers. Ad totals are K127/C137/J150; ads with protagonists are K104/C70/J117. |
+-| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-2) | Official PSACR OSF gvw56: 73,223 participants overall, 1,047,400 Study-3 item/screen rows and 619,277 numeric items. Item rows are not people. |
+-| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-2) | Training contains 16,203 rows across 49 locations; evaluation 1,789 (K283/C460/J1046); balanced evaluation 849 (283 each). Training still includes 61 TWN rows. |
+-| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-2) | Additional exclusions HKG/MAC/TWN/PRK remove 61 rows, leaving 16,142 training rows across 48 locations. Evaluation remains the same 1,789/849 rows as round 12. |
+-| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-2) | A one-factor model uses four reactance items, reverse-scored as 8−response; full and balanced evaluation samples are checked separately. |
+-| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-2) | Separate Study1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (K282/C452/J1036); balanced 846 (282 each). |
++# LEVEL 2 - Explorer
++
++| Revision | Same-level details |
++|---|---|
++| 16차 | [LEVEL 2](../round16.md#reading-level-2) |
++| 17차 | [LEVEL 2](../round17.md#reading-level-2) |
++
++
++[LEVEL 1](level1.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
++
++[Project home](../../README.md) · [Profile LEVEL 2](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md) · [Korean project home](../../../README.md)
++
++[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-2)
++
++**Check observation units and data flow before reading scores.**
++
++| Round | Same-level detail | Focus |
++|---|---|---|
++| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-2) | Three datasets contain 281, 305 and 253 records (839 records in total). Cross-experiment participant overlap is unknown; no country field is available. |
++| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-2) | Reported survey sizes are Korea 1,002, China 1,029 and Japan 1,005. These are report-level survey counts, not downloaded respondent records. |
++| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-2) | Official metadata and access conditions were examined. No harmonized three-location response dataset was selected. |
++| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-2) | Nineteen outcome permutations were applied to each of the three round-1 datasets, giving 57 permuted datasets. |
++| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-2) | From 59,440 source records: 51,022 training rows across 60 location codes; 2,730 evaluation rows (K582/C820/J1328); balanced evaluation 1,746 (582 each). |
++| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-2) | Each location contributes 582 rows split into 116 calibration and 466 evaluation rows: 348 calibration and 1,398 evaluation rows overall. |
++| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-2) | The cleaned release contains 59,508 rows and 19 fields; 2,990 target-location IDs/tasks match. The former 770 NAs comprise 762 nonusers and eight genuine missing values. |
++| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-2) | Training has 50,868 rows across 60 locations (37,885 users); evaluation has 2,722 rows (K580/C814/J1328); balanced evaluation has 1,740 (580 each). |
++| 9 | [Advertising-response data suitability](../round9.md#reading-level-2) | Three candidates were reviewed: AdPsyche, exposure aggregates and a humor meta-analysis. The 4,116 exposure-estimate aggregate data points and 50 effect estimates are not participant counts. |
++| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-2) | The 2014 aggregates contain 36 rows and 72 original integers. Ad totals are K127/C137/J150; ads with protagonists are K104/C70/J117. |
++| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-2) | Official PSACR OSF gvw56: 73,223 participants overall, 1,047,400 Study-3 item/screen rows and 619,277 numeric items. Item rows are not people. |
++| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-2) | Training contains 16,203 rows across 49 locations; evaluation 1,789 (K283/C460/J1046); balanced evaluation 849 (283 each). Training still includes 61 TWN rows. |
++| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-2) | Additional exclusions HKG/MAC/TWN/PRK remove 61 rows, leaving 16,142 training rows across 48 locations. Evaluation remains the same 1,789/849 rows as round 12. |
++| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-2) | A one-factor model uses four reactance items, reverse-scored as 8−response; full and balanced evaluation samples are checked separately. |
++| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-2) | Separate Study1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (K282/C452/J1036); balanced 846 (282 each). |
+diff --git a/en/docs/levels/level3.md b/en/docs/levels/level3.md
+index dea9d5f..ff4b61b 100644
+--- a/en/docs/levels/level3.md
++++ b/en/docs/levels/level3.md
+@@ -1,27 +1,33 @@
+-# LEVEL 3 - Practitioner
+-
+-[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
+-
+-[Project home](../../README.md) · [Profile LEVEL 3](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md) · [Korean project home](../../../README.md)
+-
+-[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-3)
+-
+-**Match actual code and required inputs before execution.**
+-
+-| Round | Same-level detail | Focus |
+-|---|---|---|
+-| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-3) | seed=20261203. RF uses 200 trees, depth 4, minimum leaf size 15 and n_jobs=2. MLP uses (16,8), alpha=1, learning rate .01, at most 500 iterations and early stopping. |
+-| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-3) | The valid selection-conclusion JSON is included. The original 828-byte country-comparison JSON contains only NUL bytes and is excluded; no values are claimed to have been recovered. |
+-| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-3) | Candidate-specific status is recorded in the official-metadata verification JSON. HTTP 403 is not counted as successful acquisition. |
+-| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-3) | With 19 permutations, the smallest exploratory rank-based tail probability is 1/20=.05. |
+-| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-3) | Official full-source counts K639/C896/J1455 are distinguished from eligible evaluation counts K582/C820/J1328. |
+-| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-3) | Calibration and evaluation rows are disjoint. Intervals are conditional on saved predictions. |
+-| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-3) | Numeric verification code is included; only the embedded unpublished-manuscript generator block is removed from the public copy. |
+-| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-3) | conditional_stress deliberately applies user-conditional probabilities to everyone as a misuse check. Its denominator and estimand differ from conditional_users. |
+-| 9 | [Advertising-response data suitability](../round9.md#reading-level-3) | Candidate suitability and reasons are preserved in the verification JSON. |
+-| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-3) | The same ads recur across indicators; 36 aggregate rows do not represent 36 independent advertisements. |
+-| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-3) | Arithmetic for reactance and forward/reverse-scored items was verified. |
+-| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-3) | The amended fixed design and actual input fields take precedence over the early design. Condition-stratified difference intervals use saved predictions. |
+-| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-3) | Scale alpha K=.910/C=.917/J=.923 measures internal consistency, not measurement invariance. |
+-| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-3) | 144 thresholds, 24 loadings and 36 residuals were compared. The empirical cumulative-probability/probit threshold cross-check differs by at most about 4.83e−6, prompting its arithmetic tolerance change from 1e−7 to 1e−5. Same-engine direct-syntax refit differences are zero; fit criteria were unchanged. |
+-| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-3) | Full-evaluation Brier scores (Mean / MLP base / MLP frame) are K .143152/.147063/.153113, C .127816/.133055/.133793 and J .109374/.120232/.118932. Lower is better; both MLPs are worse than Mean in all three locations. |
++# LEVEL 3 - Practitioner
++
++| Revision | Same-level details |
++|---|---|
++| 16차 | [LEVEL 3](../round16.md#reading-level-3) |
++| 17차 | [LEVEL 3](../round17.md#reading-level-3) |
++
++
++[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
++
++[Project home](../../README.md) · [Profile LEVEL 3](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md) · [Korean project home](../../../README.md)
++
++[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-3)
++
++**Match actual code and required inputs before execution.**
++
++| Round | Same-level detail | Focus |
++|---|---|---|
++| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-3) | seed=20261203. RF uses 200 trees, depth 4, minimum leaf size 15 and n_jobs=2. MLP uses (16,8), alpha=1, learning rate .01, at most 500 iterations and early stopping. |
++| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-3) | The valid selection-conclusion JSON is included. The original 828-byte country-comparison JSON contains only NUL bytes and is excluded; no values are claimed to have been recovered. |
++| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-3) | Candidate-specific status is recorded in the official-metadata verification JSON. HTTP 403 is not counted as successful acquisition. |
++| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-3) | With 19 permutations, the smallest exploratory rank-based tail probability is 1/20=.05. |
++| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-3) | Official full-source counts K639/C896/J1455 are distinguished from eligible evaluation counts K582/C820/J1328. |
++| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-3) | Calibration and evaluation rows are disjoint. Intervals are conditional on saved predictions. |
++| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-3) | Numeric verification code is included; only the embedded unpublished-manuscript generator block is removed from the public copy. |
++| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-3) | conditional_stress deliberately applies user-conditional probabilities to everyone as a misuse check. Its denominator and estimand differ from conditional_users. |
++| 9 | [Advertising-response data suitability](../round9.md#reading-level-3) | Candidate suitability and reasons are preserved in the verification JSON. |
++| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-3) | The same ads recur across indicators; 36 aggregate rows do not represent 36 independent advertisements. |
++| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-3) | Arithmetic for reactance and forward/reverse-scored items was verified. |
++| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-3) | The amended fixed design and actual input fields take precedence over the early design. Condition-stratified difference intervals use saved predictions. |
++| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-3) | Scale alpha K=.910/C=.917/J=.923 measures internal consistency, not measurement invariance. |
++| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-3) | 144 thresholds, 24 loadings and 36 residuals were compared. The empirical cumulative-probability/probit threshold cross-check differs by at most about 4.83e−6, prompting its arithmetic tolerance change from 1e−7 to 1e−5. Same-engine direct-syntax refit differences are zero; fit criteria were unchanged. |
++| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-3) | Full-evaluation Brier scores (Mean / MLP base / MLP frame) are K .143152/.147063/.153113, C .127816/.133055/.133793 and J .109374/.120232/.118932. Lower is better; both MLPs are worse than Mean in all three locations. |
+diff --git a/en/docs/levels/level4.md b/en/docs/levels/level4.md
+index 9cc6a86..ecc6972 100644
+--- a/en/docs/levels/level4.md
++++ b/en/docs/levels/level4.md
+@@ -1,27 +1,33 @@
+-# LEVEL 4 - Advanced
+-
+-[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 5](level5.md)
+-
+-[Project home](../../README.md) · [Profile LEVEL 4](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨4.md) · [Korean project home](../../../README.md)
+-
+-[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-4)
+-
+-**Compare changes and failed criteria before drawing conclusions.**
+-
+-| Round | Same-level detail | Focus |
+-|---|---|---|
+-| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-4) | This is the initial prediction pilot; round 4 later adds permutation controls. |
+-| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-4) | Unlike round 1, this is a source-feasibility review rather than a prediction experiment. |
+-| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-4) | The scope moves from official survey reports in round 2 to brand and advertising data candidates. |
+-| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-4) | This adds permutation controls to round 1, without pooling new responses from the round-2/3 source reviews. |
+-| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-4) | Following brand-data feasibility constraints, transfer prediction begins with accessible public climate-response data. |
+-| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-4) | This adds calibration to round-5 transfer predictions by assigning separate roles to the existing sample. |
+-| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-4) | Separate from calibration, this audits response meaning and denominators before sharing prediction. |
+-| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-4) | Sharing prediction builds on the release, missingness and nonuser distinctions established in round 7. |
+-| 9 | [Advertising-response data suitability](../round9.md#reading-level-4) | This is a separate source review from round-8 sharing prediction, informing the following aggregate advertising audit. |
+-| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-4) | After the round-9 suitability review, only accessible published aggregates are audited here. |
+-| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-4) | This preparation moves to a different public response dataset from the advertising aggregates. |
+-| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-4) | This turns round-11 item/denominator checks into a transfer-prediction experiment. |
+-| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-4) | Against round 12, evaluation is fixed while 61 TWN training rows are removed. |
+-| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-4) | This goes beyond round-13 alpha to structure. Labels on 12 balanced residual rows were corrected without changing inputs, models or fit results. |
+-| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-4) | This is a separate Study1, not a repair of round-14 measurement failure. There are 15,269 overlaps with earlier samples; the additional 499 are existing public respondents, not new recruits. |
++# LEVEL 4 - Advanced
++
++| Revision | Same-level details |
++|---|---|
++| 16차 | [LEVEL 4](../round16.md#reading-level-4) |
++| 17차 | [LEVEL 4](../round17.md#reading-level-4) |
++
++
++[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 5](level5.md)
++
++[Project home](../../README.md) · [Profile LEVEL 4](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨4.md) · [Korean project home](../../../README.md)
++
++[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-4)
++
++**Compare changes and failed criteria before drawing conclusions.**
++
++| Round | Same-level detail | Focus |
++|---|---|---|
++| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-4) | This is the initial prediction pilot; round 4 later adds permutation controls. |
++| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-4) | Unlike round 1, this is a source-feasibility review rather than a prediction experiment. |
++| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-4) | The scope moves from official survey reports in round 2 to brand and advertising data candidates. |
++| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-4) | This adds permutation controls to round 1, without pooling new responses from the round-2/3 source reviews. |
++| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-4) | Following brand-data feasibility constraints, transfer prediction begins with accessible public climate-response data. |
++| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-4) | This adds calibration to round-5 transfer predictions by assigning separate roles to the existing sample. |
++| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-4) | Separate from calibration, this audits response meaning and denominators before sharing prediction. |
++| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-4) | Sharing prediction builds on the release, missingness and nonuser distinctions established in round 7. |
++| 9 | [Advertising-response data suitability](../round9.md#reading-level-4) | This is a separate source review from round-8 sharing prediction, informing the following aggregate advertising audit. |
++| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-4) | After the round-9 suitability review, only accessible published aggregates are audited here. |
++| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-4) | This preparation moves to a different public response dataset from the advertising aggregates. |
++| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-4) | This turns round-11 item/denominator checks into a transfer-prediction experiment. |
++| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-4) | Against round 12, evaluation is fixed while 61 TWN training rows are removed. |
++| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-4) | This goes beyond round-13 alpha to structure. Labels on 12 balanced residual rows were corrected without changing inputs, models or fit results. |
++| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-4) | This is a separate Study1, not a repair of round-14 measurement failure. There are 15,269 overlaps with earlier samples; the additional 499 are existing public respondents, not new recruits. |
+diff --git a/en/docs/levels/level5.md b/en/docs/levels/level5.md
+index 6312b6e..858e5f7 100644
+--- a/en/docs/levels/level5.md
++++ b/en/docs/levels/level5.md
+@@ -1,27 +1,33 @@
+-# LEVEL 5 - Expert
+-
+-[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md)
+-
+-[Project home](../../README.md) · [Profile LEVEL 5](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md) · [Korean project home](../../../README.md)
+-
+-[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-5)
+-
+-**Inspect precise evidence and conditional inference limits.**
+-
+-| Round | Same-level detail | Focus |
+-|---|---|---|
+-| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-5) | This is neither a country comparison nor a causal study. Bootstrap intervals conditional on fixed OOF predictions do not include uncertainty from refitting models. |
+-| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-5) | Reported survey sizes cannot be pooled into a respondent-level training sample or used as predictive-performance evidence. |
+-| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-5) | Response language is not used as nationality, and no analysis result is invented for inaccessible data. |
+-| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-5) | Interpretation depends on exchangeability and fixed folds; this is not a multiplicity-adjusted confirmatory causal or country-difference test. |
+-| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-5) | Location codes do not establish nationality or national-market representativeness. Results concern prediction in this sample and task. |
+-| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-5) | This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5. |
+-| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-5) | Nonusers are neither refusal-to-share responses nor missing values. Releases are not pooled. |
+-| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-5) | Scores with different denominators must not be ranked as performance on the same population. No new participants were recruited. |
+-| 9 | [Advertising-response data suitability](../round9.md#reading-level-5) | Exposure-estimate aggregate data points, effect estimates and participant counts cannot be combined as one sample size. |
+-| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-5) | Rights to raw videos or individual coding records were not obtained; they are neither redistributed nor described as respondent-level training data. |
+-| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-5) | Scale arithmetic is not predictive performance or evidence of cross-location measurement invariance. |
+-| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-5) | Performance concerns this eligible sample. Checking scale direction does not establish measurement invariance. |
+-| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-5) | This is a sensitivity analysis after round 12. Code exclusions do not define political nationality or constitute confirmatory preregistration. |
+-| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-5) | Convergence is not an invariance pass. No higher threshold/loading/intercept invariance or latent-mean comparisons were performed. DIF or translation error was not established. |
+-| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-5) | There are 2,000 conditional bootstrap resamples with fixed models. Eight of nine full-sample and 16 of 18 full/balanced intervals include zero; refitting uncertainty, multiplicity adjustment and causal effects are not covered. |
++# LEVEL 5 - Expert
++
++| Revision | Same-level details |
++|---|---|
++| 16차 | [LEVEL 5](../round16.md#reading-level-5) |
++| 17차 | [LEVEL 5](../round17.md#reading-level-5) |
++
++
++[LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md)
++
++[Project home](../../README.md) · [Profile LEVEL 5](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md) · [Korean project home](../../../README.md)
++
++[Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-5)
++
++**Inspect precise evidence and conditional inference limits.**
++
++| Round | Same-level detail | Focus |
++|---|---|---|
++| 1 | [Purchase-intention prediction pilot](../round1.md#reading-level-5) | This is neither a country comparison nor a causal study. Bootstrap intervals conditional on fixed OOF predictions do not include uncertainty from refitting models. |
++| 2 | [Official Korea–China–Japan survey review](../round2.md#reading-level-5) | Reported survey sizes cannot be pooled into a respondent-level training sample or used as predictive-performance evidence. |
++| 3 | [Brand and advertising data feasibility](../round3.md#reading-level-5) | Response language is not used as nationality, and no analysis result is invented for inaccessible data. |
++| 4 | [Purchase-intention permutation controls](../round4.md#reading-level-5) | Interpretation depends on exchangeability and fixed folds; this is not a multiplicity-adjusted confirmatory causal or country-difference test. |
++| 5 | [Cross-location climate-task prediction](../round5.md#reading-level-5) | Location codes do not establish nationality or national-market representativeness. Results concern prediction in this sample and task. |
++| 6 | [Small-sample calibration and held-out evaluation](../round6.md#reading-level-5) | This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5. |
++| 7 | [Sharing-response release and denominator audit](../round7.md#reading-level-5) | Nonusers are neither refusal-to-share responses nor missing values. Releases are not pooled. |
++| 8 | [Sharing prediction and conditional-use limits](../round8.md#reading-level-5) | Scores with different denominators must not be ranked as performance on the same population. No new participants were recruited. |
++| 9 | [Advertising-response data suitability](../round9.md#reading-level-5) | Exposure-estimate aggregate data points, effect estimates and participant counts cannot be combined as one sample size. |
++| 10 | [Published advertising gender-role aggregates](../round10.md#reading-level-5) | Rights to raw videos or individual coding records were not obtained; they are neither redistributed nor described as respondent-level training data. |
++| 11 | [Reactance scale and response-unit audit](../round11.md#reading-level-5) | Scale arithmetic is not predictive performance or evidence of cross-location measurement invariance. |
++| 12 | [Cross-location psychological-reactance prediction](../round12.md#reading-level-5) | Performance concerns this eligible sample. Checking scale direction does not establish measurement invariance. |
++| 13 | [Training-location exclusion sensitivity](../round13.md#reading-level-5) | This is a sensitivity analysis after round 12. Code exclusions do not define political nationality or constitute confirmatory preregistration. |
++| 14 | [Ordinal configural measurement checks](../round14.md#reading-level-5) | Convergence is not an invariance pass. No higher threshold/loading/intercept invariance or latent-mean comparisons were performed. DIF or translation error was not established. |
++| 15 | [Incremental prediction in a separate framing study](../round15.md#reading-level-5) | There are 2,000 conditional bootstrap resamples with fixed models. Eight of nine full-sample and 16 of 18 full/balanced intervals include zero; refitting uncertainty, multiplicity adjustment and causal effects are not covered. |
+diff --git a/en/docs/round16.md b/en/docs/round16.md
+new file mode 100644
+index 0000000..daf4846
+--- /dev/null
++++ b/en/docs/round16.md
+@@ -0,0 +1,64 @@
++# Round 16 · Official-source access and training eligibility
++
++[한국어](../../16차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++| Work | Observed result | Meaning |
++|---|---|---|
++| Reference material | One PDF each from Korea,China and Japan | Three references are not a balanced training corpus |
++| Japanese list | 50 official notice URLs:26 orders,14 surcharge orders,8 commitment plans,2 other | URLs are not cases,ads or people |
++| Training | 0 eligible common examples;0 new fits | No new predictive performance |
++
++This revision records source feasibility and research scope,not a new predictive result.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++| Stage | Decision |
++|---|---|
++| 1 | Separate publishers,document types and units of observation |
++| 2 | Check access conditions and immutable source fingerprints |
++| 3 | Require target-market evidence,common labels and duplicate control |
++| 4 | Hold training when eligibility remains unconfirmed |
++
++Round16 reference PDFs and Japanese URLs use different denominators. Historical access observations do not establish a new permission to collect or train today.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++| Source | Responsibility |
++|---|---|
++| Round16 verify_sources.py | NFKC/whitespace normalization and official identifier/date checks |
++| Round16 audit_expansion.py | Source hashes,50 notice URLs,type counts and conservative eligibility gate |
++| Round17 notes/results | Scope,excluded candidates and closed research status;no training implementation |
++
++The two Python scripts require separately authorized local source inputs and installed lxml/PyMuPDF. Official HTML/PDF snapshots are intentionally outside this source-only publication.
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++| Boundary | Interpretation |
++|---|---|
++| Korea | Stop additional automatic collection on the restricted decision site;review alternative publishers separately |
++| China | 403 is unconfirmed access;404 does not grant rights or imply all Chinese data are unavailable |
++| Japan | Separate public notice metadata from document-specific and third-party rights |
++| Market identity | Publisher country,language or currency alone does not establish the advertised target market |
++
++External peer or legal review has not been completed. Existing access checks are not evidence of general legal clearance.
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++| Reproduction | Limit |
++|---|---|
++| Saved outputs | Reuse the original producer reports;no new scraping or model fit is performed here |
++| Manuscripts | Writing is complete,but publication is pending;unpublished manuscripts and PDFs remain private |
++| Earlier studies | Preserve rounds1–15 rather than recounting them as new results |
++| Stop condition | Round17 is closed;do not start round18,additional fits or automatic research |
+diff --git a/en/docs/round17.md b/en/docs/round17.md
+new file mode 100644
+index 0000000..52bea87
+--- /dev/null
++++ b/en/docs/round17.md
+@@ -0,0 +1,64 @@
++# Round 17 · Advertising-source scope and research closeout
++
++[한국어](../../17차/docs/차수설명.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++| Work | Observed result | Meaning |
++|---|---|---|
++| Closeout | Research stops at round17 | No round18,new fit or automatic restart |
++| Manuscripts | 15 professor-review drafts | Not15 independent empirical papers;not submission-ready |
++| Training | 0 new fits;0 common eligible examples | No new performance claim |
++
++This revision records source feasibility and research scope,not a new predictive result.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++| Stage | Decision |
++|---|---|
++| 1 | Separate publishers,document types and units of observation |
++| 2 | Check access conditions and immutable source fingerprints |
++| 3 | Require target-market evidence,common labels and duplicate control |
++| 4 | Hold training when eligibility remains unconfirmed |
++
++Round16 reference PDFs and Japanese URLs use different denominators. Historical access observations do not establish a new permission to collect or train today.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++| Source | Responsibility |
++|---|---|
++| Round16 verify_sources.py | NFKC/whitespace normalization and official identifier/date checks |
++| Round16 audit_expansion.py | Source hashes,50 notice URLs,type counts and conservative eligibility gate |
++| Round17 notes/results | Scope,excluded candidates and closed research status;no training implementation |
++
++The two Python scripts require separately authorized local source inputs and installed lxml/PyMuPDF. Official HTML/PDF snapshots are intentionally outside this source-only publication.
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++| Boundary | Interpretation |
++|---|---|
++| Korea | Stop additional automatic collection on the restricted decision site;review alternative publishers separately |
++| China | 403 is unconfirmed access;404 does not grant rights or imply all Chinese data are unavailable |
++| Japan | Separate public notice metadata from document-specific and third-party rights |
++| Market identity | Publisher country,language or currency alone does not establish the advertised target market |
++
++External peer or legal review has not been completed. Existing access checks are not evidence of general legal clearance.
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++| Reproduction | Limit |
++|---|---|
++| Saved outputs | Reuse the original producer reports;no new scraping or model fit is performed here |
++| Manuscripts | Writing is complete,but publication is pending;unpublished manuscripts and PDFs remain private |
++| Earlier studies | Preserve rounds1–15 rather than recounting them as new results |
++| Stop condition | Round17 is closed;do not start round18,additional fits or automatic research |

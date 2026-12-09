@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-04T00:51:15.685937+09:00",
+  "japanese_metadata_rows_source_checked": 50,
+  "unique_notice_urls": 50,
+  "by_kind": {
+    "措置命令": 26,
+    "課徴金納付命令": 14,
+    "確約計画": 8,
+    "other": 2
+  },
+  "multiple_firm_title_notices": 5,
+  "new_pdf_bodies": 0,
+  "reference_pdfs_by_country": {
+    "한국": 1,
+    "중국": 1,
+    "일본": 1
+  },
+  "raw_reference_pdfs": 3,
+  "confirmed_training_examples": 0,
+  "new_model_fits": 0,
+  "independent_case_or_ad_count_confirmed": false,
+  "domestic_market_scope_verified": false,
+  "external_researcher_or_legal_review": false
+}

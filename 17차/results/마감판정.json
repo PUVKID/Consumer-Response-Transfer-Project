@@ -1,0 +1,14 @@
+{
+  "round": 17,
+  "status": "closed_for_professor_review",
+  "open_ended_goal": "paused",
+  "next_round_started": false,
+  "new_ml_fits": 0,
+  "eligible_common_training_examples": 0,
+  "submission_ready": false,
+  "external_review_completed": false,
+  "manuscript_count": 15,
+  "email_sent_in_finalization": false,
+  "github_uploaded_in_finalization": false,
+  "mfds_unmarked_material": "excluded_from_training_pending_required_consultation; no email sent"
+}

@@ -1,5 +1,11 @@
 # LEVEL 4 - Advanced
 
+| Revision | Same-level details |
+|---|---|
+| 16차 | [LEVEL 4](../round16.md#reading-level-4) |
+| 17차 | [LEVEL 4](../round17.md#reading-level-4) |
+
+
 [LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 5](level5.md)
 
 [Project home](../../README.md) · [Profile LEVEL 4](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨4.md) · [Korean project home](../../../README.md)

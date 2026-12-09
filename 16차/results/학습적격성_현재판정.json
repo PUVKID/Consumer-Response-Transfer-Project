@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-04T00:51:15.685937+09:00",
+  "supersedes_prior_access_success_for_training_eligibility": true,
+  "training_allowed": false,
+  "domestic_market_scope_verified": false,
+  "reason": "한국 결정문 사이트 자동수집 금지·중국 해당 서버 접근제약·광고 대상시장 근거·원문 권리·공통 라벨 미확정. 접근 성공과 AI 학습 적격성을 분리한다.",
+  "routes": [
+    {
+      "country": "한국",
+      "reference_pdfs": 1,
+      "metadata_rows": 10,
+      "collection": "추가 자동수집 중지",
+      "basis": "robots.txt: User-agent * / Disallow /; API sample user verification failed",
+      "source_url": "https://case.ftc.go.kr/robots.txt",
+      "license": "목록행 KOGL1·AI 표기와 공공데이터포털 제한없음 확인; 자동수집 허용으로 확대해석하지 않음",
+      "training_examples": 0
+    },
+    {
+      "country": "중국",
+      "reference_pdfs": 1,
+      "metadata_rows": 1,
+      "collection": "해당 서버 추가 수집 보류",
+      "basis": "robots.txt HTTP403; 크롤링 가능 여부 확인 불가. 접근 제한 우회 안 함.",
+      "source_url": "https://fw.scjgj.sh.gov.cn/robots.txt",
+      "license": "공식 행정결정 텍스트의 법정 제외 근거 확인; 제3자 광고 이미지·개인정보 포함 문서 전체의 포괄적 이용 허가 아님",
+      "training_examples": 0
+    },
+    {
+      "country": "일본",
+      "reference_pdfs": 1,
+      "metadata_rows": 50,
+      "collection": "공식 목록 수집 가능",
+      "basis": "CAA robots checked allow; fiscal2024/2025 notice URLs separately verified",
+      "source_url": "https://www.caa.go.jp/terms_of_use/",
+      "license": "CAA PDL1.0; 출처·가공 표시, 제3자 콘텐츠·로고·이미지 제외. 공지 URL 수는 사건·광고 수 아님",
+      "training_examples": 0
+    }
+  ],
+  "next_action": "독립된 공식 공개 배포·광고 대상시장 증거·공통 구성개념·사건/광고주 중복·라벨 검증을 확보한 후에만 학습. 공공데이터포털 목록 자체를 PDF 묶음 확보로 세지 않음."
+}

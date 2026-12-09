@@ -1,5 +1,11 @@
 # LEVEL 2 - Explorer
 
+| Revision | Same-level details |
+|---|---|
+| 16차 | [LEVEL 2](../round16.md#reading-level-2) |
+| 17차 | [LEVEL 2](../round17.md#reading-level-2) |
+
+
 [LEVEL 1](level1.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
 [Project home](../../README.md) · [Profile LEVEL 2](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md) · [Korean project home](../../../README.md)
