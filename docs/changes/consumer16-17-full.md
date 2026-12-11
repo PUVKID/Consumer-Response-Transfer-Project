@@ -1,14 +1,17 @@
 # 전체 변경 / Full comparison
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 Baseline `2df90cab27a19e2f0e2d16c9c2977ff078215408`. Join raw parts in order; SHA-256 `4de67a6f839b7dca6f17f04ed80c6910a58108d4632fec329e0a841334aa6b7e`. This generated index and its parts are excluded from their own diff.
 
 | Part | Bytes | SHA-256 |
-|---|---:|---|
-| [part-001.diff](consumer16-17-parts/part-001.diff) | 79998 | `1ffc8ffdbbaba4ea63c2831bc318c31c2833fb1795b2004b7812e8745c5ced84` |
-| [part-002.diff](consumer16-17-parts/part-002.diff) | 72172 | `5b7b93e23ff90ccfd15791c362aa3f6b78959bb52262bb1f67478a68860203b8` |
+| :--- | ---: | :--- |
+| **[part-001.diff](consumer16-17-parts/part-001.diff)** | 79998 | `1ffc8ffdbbaba4ea63c2831bc318c31c2833fb1795b2004b7812e8745c5ced84` |
+| **[part-002.diff](consumer16-17-parts/part-002.diff)** | 72172 | `5b7b93e23ff90ccfd15791c362aa3f6b78959bb52262bb1f67478a68860203b8` |
 
 | File | Change | Bytes | SHA-256 |
-|---|---|---:|---|
+| :--- | :--- | ---: | :--- |
 | `16차/README.md` | added | 634 | `948a830dea69c0e6bf06781765266ece952f2890f2b91e55411be3e0af51e2b7` |
 | `16차/docs/code-map.md` | added | 200 | `d34f20b64a15ceae19ff88d3a56200843a69fa0898d278dae1293857bc518f05` |
 | `16차/docs/차수비교.md` | added | 353 | `4f9cc824560293741eb791ef3033810f4c619fb05a83e1e013d1c7ff18173e7b` |

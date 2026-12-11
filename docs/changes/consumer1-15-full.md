@@ -1,25 +1,28 @@
 # 전체 변경 / Full comparison
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 Baseline `a48dd1299c39a01af719a91fba31f871d8fedfef`. Join raw parts in order; SHA-256 `3decc57979aa1810bd3cf1d0cd6283ad84e6370f3ef8076048a9a398f320054c`. This generated index and its parts are excluded from their own diff.
 
 | Part | Bytes | SHA-256 |
-|---|---:|---|
-| [part-001.diff](consumer1-15-parts/part-001.diff) | 80000 | `439c3a5d6713a2d880fd1e4606ce3b39fe527e402c95150e3e7cb607130c7f2b` |
-| [part-002.diff](consumer1-15-parts/part-002.diff) | 80000 | `1d19b44498d4b2fa41ba71416084bfb698db13aa8718ff8147d0357672a8d4e0` |
-| [part-003.diff](consumer1-15-parts/part-003.diff) | 80000 | `e46fcb2d43a240552690c81cf4c4cfbe5ab363822bb357fda397c5dffd4fbfc4` |
-| [part-004.diff](consumer1-15-parts/part-004.diff) | 80000 | `4316795087f09dfd9af0b983b4ea70512cfa94d606ae6f5e3fb11dc3a947c773` |
-| [part-005.diff](consumer1-15-parts/part-005.diff) | 80000 | `f81d944e9e58f26d485efd6b0bda85120472884481eb6d39afaf51c7e9881796` |
-| [part-006.diff](consumer1-15-parts/part-006.diff) | 80000 | `5905bcfc162216efa7628bfae0c3209af164abeb6d53765c65c5124f637a0734` |
-| [part-007.diff](consumer1-15-parts/part-007.diff) | 80000 | `fddde0505b978910147dd65cc26c3cc66145108a94430e1404fb063acf6fed5b` |
-| [part-008.diff](consumer1-15-parts/part-008.diff) | 80000 | `a616c37e69d742aa72117f7d897a9ad390c15645668fa45132d7600bccd13892` |
-| [part-009.diff](consumer1-15-parts/part-009.diff) | 80000 | `94851502c3be9bc711415e37b6f3949e187d3ca837779f5abee53b287a9cb8d3` |
-| [part-010.diff](consumer1-15-parts/part-010.diff) | 80000 | `f72beaa88fa24507727f7fc05cda915d896c269d399d91942330907024929704` |
-| [part-011.diff](consumer1-15-parts/part-011.diff) | 80000 | `f03b61bccfdf5ee641c6ffff0251fe03b029274d17151dbd809ba6be14571d9b` |
-| [part-012.diff](consumer1-15-parts/part-012.diff) | 80000 | `588527d33507dd88e4c9832d690b1bcde935a67d2781a3f1c6b7a3dab727bbc8` |
-| [part-013.diff](consumer1-15-parts/part-013.diff) | 14500 | `0dca278050de0184bb30f39ac36bf37379af22f1b2d428f54779ef2f83ae22d4` |
+| :--- | ---: | :--- |
+| **[part-001.diff](consumer1-15-parts/part-001.diff)** | 80000 | `439c3a5d6713a2d880fd1e4606ce3b39fe527e402c95150e3e7cb607130c7f2b` |
+| **[part-002.diff](consumer1-15-parts/part-002.diff)** | 80000 | `1d19b44498d4b2fa41ba71416084bfb698db13aa8718ff8147d0357672a8d4e0` |
+| **[part-003.diff](consumer1-15-parts/part-003.diff)** | 80000 | `e46fcb2d43a240552690c81cf4c4cfbe5ab363822bb357fda397c5dffd4fbfc4` |
+| **[part-004.diff](consumer1-15-parts/part-004.diff)** | 80000 | `4316795087f09dfd9af0b983b4ea70512cfa94d606ae6f5e3fb11dc3a947c773` |
+| **[part-005.diff](consumer1-15-parts/part-005.diff)** | 80000 | `f81d944e9e58f26d485efd6b0bda85120472884481eb6d39afaf51c7e9881796` |
+| **[part-006.diff](consumer1-15-parts/part-006.diff)** | 80000 | `5905bcfc162216efa7628bfae0c3209af164abeb6d53765c65c5124f637a0734` |
+| **[part-007.diff](consumer1-15-parts/part-007.diff)** | 80000 | `fddde0505b978910147dd65cc26c3cc66145108a94430e1404fb063acf6fed5b` |
+| **[part-008.diff](consumer1-15-parts/part-008.diff)** | 80000 | `a616c37e69d742aa72117f7d897a9ad390c15645668fa45132d7600bccd13892` |
+| **[part-009.diff](consumer1-15-parts/part-009.diff)** | 80000 | `94851502c3be9bc711415e37b6f3949e187d3ca837779f5abee53b287a9cb8d3` |
+| **[part-010.diff](consumer1-15-parts/part-010.diff)** | 80000 | `f72beaa88fa24507727f7fc05cda915d896c269d399d91942330907024929704` |
+| **[part-011.diff](consumer1-15-parts/part-011.diff)** | 80000 | `f03b61bccfdf5ee641c6ffff0251fe03b029274d17151dbd809ba6be14571d9b` |
+| **[part-012.diff](consumer1-15-parts/part-012.diff)** | 80000 | `588527d33507dd88e4c9832d690b1bcde935a67d2781a3f1c6b7a3dab727bbc8` |
+| **[part-013.diff](consumer1-15-parts/part-013.diff)** | 14500 | `0dca278050de0184bb30f39ac36bf37379af22f1b2d428f54779ef2f83ae22d4` |
 
 | File | Change | Bytes | SHA-256 |
-|---|---|---:|---|
+| :--- | :--- | ---: | :--- |
 | `10차/README.md` | added | 733 | `1746cb65fc1839f1a98506792ab0b2b92eab4416c258c5aefa426f50b4277e3b` |
 | `10차/docs/code-map.md` | added | 674 | `adc690e1fb9af536163620b372d3b81ce70b866a4491779cdee034bd99e5269e` |
 | `10차/docs/차수비교.md` | added | 880 | `afc593605b2d22539900852b5455b52259e2e76d0cd1e76e58ca54565081e196` |
