@@ -1,8 +1,5 @@
 # Environment and input contract / 환경·입력 계약
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 | Item | Included / observed | Required separately |
 | :--- | :--- | :--- |
 | **Python** | 27 source files; requirements.txt records versions observed in the original source environments | A compatible Python installation; no clean installation was performed during publication review |

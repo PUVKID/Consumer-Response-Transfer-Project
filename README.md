@@ -1,13 +1,10 @@
 <!-- ky-reader:start -->
-<p align="center"><img src="assets/ky/mark.svg" alt="" width="54"/></p>
-<p align="center"><a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="en/README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Consumer-Response-Transfer-Project"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/ky/mark-static.svg"><img src="assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<p><a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Consumer-Response-Transfer-Project">웹에서 보기 ↗</a></p>
+<p><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 # Consumer Response Transfer Project
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 16·17차 · 자료 적격성 검토와 연구 마감
 
@@ -15,8 +12,6 @@
 | :---: | :---: | :---: | :---: |
 | **16차** | [Source](16차/) | [LEVEL 1–5](16차/docs/차수설명.md) | [Compare](16차/docs/차수비교.md) |
 | **17차** | [Source](17차/) | [LEVEL 1–5](17차/docs/차수설명.md) | [Compare](17차/docs/차수비교.md) |
-
-
 
 [English](en/README.md)
 
@@ -31,7 +26,7 @@
 | **[LEVEL 5 - Expert](docs/읽기안내/레벨5.md)** | 정밀 근거와 추론 한계 |
 
 | 차수 | 연구 | 확인한 결과 |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | [**구매의향 예측 파일럿**](1차/README.md) | 평균·Ridge·Random Forest·MLP를 5-fold OOF로 비교했습니다.<br>OOF 60회와 전체 자료 적합 12회를 합해 72회 적합했고, 평가표 12행과 모델 12개를 만들었습니다. |
 | **2** | [**한중일 공식 조사자료 검토**](2차/README.md) | 새 모델 적합은 0회입니다. 보고서의 집계와 개인 단위 학습 자료의 차이를 구분했습니다. |
 | **3** | [**브랜드·광고 자료 후보 검토**](3차/README.md) | 새 모델 적합은 0회입니다. 후보의 존재와 실제 사용 가능한 자료의 확보를 구분했습니다. |
@@ -52,11 +47,7 @@
 
 **원고:** 작성은 완료하였으나 아직 게재 예정에 있습니다. 게재 전 원고는 포함하지 않았습니다. 이차자료 분석을 위해 새 참여자를 모집하지 않았습니다.
 
-
 [전체 차수 목차](docs/REVISION_INDEX.md) · [변경 요약](docs/changes/consumer1-15.md)
-
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 전체 차수 연결
 

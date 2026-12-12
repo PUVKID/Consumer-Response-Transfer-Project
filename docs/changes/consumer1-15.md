@@ -1,8 +1,5 @@
 # 연구 1~15차 / Research rounds 1–15
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 | 범위 / Scope | 추가 내용 / Added content |
 | :---: | :--- |
 | **연구** | 구매의향·전이·보정·공유·측정·별도 프레이밍의 실제 15차 |

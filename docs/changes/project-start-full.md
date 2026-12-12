@@ -1,9 +1,6 @@
 # Initial full comparison
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
-**Parentless initial repository; compare the empty tree with substantive overview files.**
+Parentless initial repository; compare the empty tree with substantive overview files.
 
 This generated index and raw parts are excluded from their own comparison.
 

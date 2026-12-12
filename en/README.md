@@ -1,13 +1,10 @@
 <!-- ky-reader:start -->
-<p align="center"><img src="../assets/ky/mark.svg" alt="" width="54"/></p>
-<p align="center"><a href="../README.md">한국어</a> &nbsp; · &nbsp; <a href="README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Consumer-Response-Transfer-Project"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="docs/levels/level1.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/levels/level2.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/levels/level3.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/levels/level4.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/levels/level5.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/ky/mark-static.svg"><img src="../assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<p><a href="../README.md">한국어</a> &nbsp;·&nbsp; <a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Consumer-Response-Transfer-Project">Open explorer ↗</a></p>
+<p><a href="docs/levels/level1.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/levels/level2.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/levels/level3.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/levels/level4.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/levels/level5.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 # Consumer Response Transfer Project
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Rounds16–17 · source eligibility and research closeout
 
@@ -15,8 +12,6 @@
 | :---: | :---: | :---: | :---: |
 | **16차** | [Source](../16차/) | [LEVEL 1–5](docs/round16.md) | [Compare](../16차/docs/차수비교.md) |
 | **17차** | [Source](../17차/) | [LEVEL 1–5](docs/round17.md) | [Compare](../17차/docs/차수비교.md) |
-
-
 
 [한국어](../README.md)
 
@@ -31,7 +26,7 @@ Public response data are used to study cross-location prediction, calibration, s
 | **[LEVEL 5 - Expert](docs/levels/level5.md)** | Exact evidence and inference limits |
 
 | Round | Study | Recorded outcome |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | [**Purchase-intention prediction pilot**](docs/round1.md) | Mean, Ridge, Random Forest and MLP were compared with five-fold out-of-fold predictions: 60 fold fits plus 12 full-data fits, yielding 12 evaluation rows and 12 saved models. |
 | **2** | [**Official Korea–China–Japan survey review**](docs/round2.md) | No new models were fitted. Report aggregates were distinguished from individual-level training data. |
 | **3** | [**Brand and advertising data feasibility**](docs/round3.md) | No new models were fitted.<br>A candidate listing is not treated as successful acquisition of usable data. |
@@ -51,6 +46,5 @@ Public response data are used to study cross-location prediction, calibration, s
 [Sources and attribution](../docs/SOURCES.md) · [Reproduction contract](../docs/REPRODUCIBILITY.md) · [Complete changes](../docs/changes/consumer1-15-full.md)
 
 **Manuscripts:** writing is complete, but publication is still pending. Unpublished manuscripts are not included. No participants were newly recruited for these secondary-data analyses.
-
 
 [Revision index](../docs/REVISION_INDEX.md) · [Change summary](../docs/changes/consumer1-15.md)

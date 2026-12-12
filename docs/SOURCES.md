@@ -1,8 +1,5 @@
 # Sources and attribution / 자료 출처
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 | Scope | Official source | License / distinction |
 | :--- | :--- | :--- |
 | **Purchase intention, rounds 1/4** | [Zenodo record 22938743](https://zenodo.org/records/22938743) | CC BY 4.0 according to the retained official record; response records are not bundled. |

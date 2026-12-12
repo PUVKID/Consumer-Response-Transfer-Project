@@ -1,19 +1,14 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">한국어</a> &nbsp; · &nbsp; <a href="level3.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Consumer-Response-Transfer-Project&amp;view=doc&amp;file=en%2Fdocs%2Flevels%2Flevel3.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="level1.md"><img src="../../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="level2.md"><img src="../../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="level3.md"><img src="../../../assets/ky/l3-on.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="level4.md"><img src="../../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="level5.md"><img src="../../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">한국어</a> &nbsp;·&nbsp; <a href="level3.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Consumer-Response-Transfer-Project&amp;view=doc&amp;file=en%2Fdocs%2Flevels%2Flevel3.md">Open explorer ↗</a></p>
+<p><a href="level1.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="level2.md">LEVEL 2</a> &nbsp;·&nbsp; <strong><a href="level3.md">LEVEL 3</a></strong> &nbsp;·&nbsp; <a href="level4.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="level5.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # LEVEL 3 - Practitioner
-
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 
 | Revision | Same-level details |
 | :---: | :---: |
 | **16차** | [LEVEL 3](../round16.md#reading-level-3) |
 | **17차** | [LEVEL 3](../round17.md#reading-level-3) |
-
 
 [LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
@@ -21,10 +16,10 @@
 
 [Unnumbered project overview](../../../docs/project-overview/README.md#reading-level-3)
 
-**Match actual code and required inputs before execution.**
+Match actual code and required inputs before execution.
 
 | Round | Same-level detail | Focus |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | [Purchase-intention prediction pilot](../round1.md#reading-level-3) | seed=20261203.<br>RF uses 200 trees, depth 4, minimum leaf size 15 and n_jobs=2. MLP uses (16,8), alpha=1, learning rate .01, at most 500 iterations and early stopping. |
 | **2** | [Official Korea–China–Japan survey review](../round2.md#reading-level-3) | The valid selection-conclusion JSON is included.<br>The original 828-byte country-comparison JSON contains only NUL bytes and is excluded; no values are claimed to have been recovered. |
 | **3** | [Brand and advertising data feasibility](../round3.md#reading-level-3) | Candidate-specific status is recorded in the official-metadata verification JSON.<br>HTTP 403 is not counted as successful acquisition. |
