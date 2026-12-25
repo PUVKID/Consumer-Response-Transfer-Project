@@ -8,11 +8,6 @@
 
 # LEVEL 4 - Advanced
 
-| Revision | Same-level details |
-| :---: | :---: |
-| **16차** | [LEVEL 4](../round16.md#reading-level-4) |
-| **17차** | [LEVEL 4](../round17.md#reading-level-4) |
-
 [LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 5](level5.md)
 
 [Project home](../../README.md) · [Profile LEVEL 4](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨4.md) · [Korean project home](../../../README.md)
@@ -38,3 +33,5 @@ Compare changes and failed criteria before drawing conclusions.
 | **13** | [Training-location exclusion sensitivity](../round13.md#reading-level-4) | Against round 12, evaluation is fixed while 61 TWN training rows are removed. |
 | **14** | [Ordinal configural measurement checks](../round14.md#reading-level-4) | This goes beyond round-13 alpha to structure.<br>Labels on 12 balanced residual rows were corrected without changing inputs, models or fit results. |
 | **15** | [Incremental prediction in a separate framing study](../round15.md#reading-level-4) | This is a separate Study1, not a repair of round-14 measurement failure.<br>There are 15,269 overlaps with earlier samples; the additional 499 are existing public respondents, not new recruits. |
+| **16** | [Access and training eligibility](../round16.md#user-content-reading-level-4) | Server responses, document terms and target-market evidence were assessed separately. |
+| **17** | [Candidate exclusions](../round17.md#user-content-reading-level-4) | The record distinguishes synthetic data and sources with unconfirmed terms. |

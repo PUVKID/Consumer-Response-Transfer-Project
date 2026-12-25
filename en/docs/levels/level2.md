@@ -8,11 +8,6 @@
 
 # LEVEL 2 - Explorer
 
-| Revision | Same-level details |
-| :---: | :---: |
-| **16차** | [LEVEL 2](../round16.md#reading-level-2) |
-| **17차** | [LEVEL 2](../round17.md#reading-level-2) |
-
 [LEVEL 1](level1.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
 [Project home](../../README.md) · [Profile LEVEL 2](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md) · [Korean project home](../../../README.md)
@@ -38,3 +33,5 @@ Check observation units and data flow before reading scores.
 | **13** | [Training-location exclusion sensitivity](../round13.md#reading-level-2) | Additional exclusions HKG/MAC/TWN/PRK remove 61 rows, leaving 16,142 training rows across 48 locations.<br>Evaluation remains the same 1,789/849 rows as round 12. |
 | **14** | [Ordinal configural measurement checks](../round14.md#reading-level-2) | A one-factor model uses four reactance items, reverse-scored as 8−response; full and balanced evaluation samples are checked separately. |
 | **15** | [Incremental prediction in a separate framing study](../round15.md#reading-level-2) | Separate Study1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (K282/C452/J1036); balanced 846 (282 each). |
+| **16** | [Source units and audit sequence](../round16.md#user-content-reading-level-2) | Documents, notice URLs and distinct cases are separate units. |
+| **17** | [Candidate review sequence](../round17.md#user-content-reading-level-2) | The closeout records publisher, observation unit, target market and eligibility checks. |

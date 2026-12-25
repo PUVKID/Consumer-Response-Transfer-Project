@@ -4,16 +4,14 @@
 
 [프로젝트 개요](../README.md) · [English](../en/docs/round4.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Consumer-Response-Transfer-Project&view=doc&file=4%EC%B0%A8%2FREADME.md)
 
-[English overview](../en/README.md) · [LEVEL 1](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [LEVEL 2](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [LEVEL 3](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [LEVEL 4](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [LEVEL 5](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
-
 <!-- portfolio-doc-nav:end -->
 
-| 읽기 수준 | 이 차수에서 읽을 내용 |
-| :--- | :--- |
-| **[LEVEL 1 - Beginner](docs/차수설명.md#reading-level-1)** | 질문과 결과 |
-| **[LEVEL 2 - Explorer](docs/차수설명.md#reading-level-2)** | 표본·입력·처리 순서 |
-| **[LEVEL 3 - Practitioner](docs/차수설명.md#reading-level-3)** | 실제 모듈·설정·실행 전제 |
-| **[LEVEL 4 - Advanced](docs/차수설명.md#reading-level-4)** | 관련 차수와 차이·실패 해석 |
-| **[LEVEL 5 - Expert](docs/차수설명.md#reading-level-5)** | 원 집계·정밀 수치·추론 한계 |
+| 읽기 수준 | 이 차수에서 읽을 내용 | English |
+| :--- | :--- | :--- |
+| **[레벨 1 · 입문](docs/차수설명.md#user-content-reading-level-1)** | 질문과 결과 | [Level 1](../en/docs/round4.md#user-content-reading-level-1) |
+| **[레벨 2 · 초급](docs/차수설명.md#user-content-reading-level-2)** | 표본·입력·처리 순서 | [Level 2](../en/docs/round4.md#user-content-reading-level-2) |
+| **[레벨 3 · 중급](docs/차수설명.md#user-content-reading-level-3)** | 실제 모듈·설정·실행 전제 | [Level 3](../en/docs/round4.md#user-content-reading-level-3) |
+| **[레벨 4 · 고급](docs/차수설명.md#user-content-reading-level-4)** | 관련 차수와 차이·실패 해석 | [Level 4](../en/docs/round4.md#user-content-reading-level-4) |
+| **[레벨 5 · 전문가](docs/차수설명.md#user-content-reading-level-5)** | 원 집계·정밀 수치·추론 한계 | [Level 5](../en/docs/round4.md#user-content-reading-level-5) |
 
 [코드·파일 구조](docs/code-map.md) · [차수 비교](docs/차수비교.md)

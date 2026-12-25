@@ -8,11 +8,6 @@
 
 # LEVEL 1 - Beginner
 
-| Revision | Same-level details |
-| :---: | :---: |
-| **16차** | [LEVEL 1](../round16.md#reading-level-1) |
-| **17차** | [LEVEL 1](../round17.md#reading-level-1) |
-
 [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
 [Project home](../../README.md) · [Profile LEVEL 1](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨1.md) · [Korean project home](../../../README.md)
@@ -38,3 +33,5 @@ Start with the research question and observed outcome.
 | **13** | [Training-location exclusion sensitivity](../round13.md#reading-level-1) | We checked sensitivity to a broader exclusion of training-location codes. |
 | **14** | [Ordinal configural measurement checks](../round14.md#reading-level-1) | We checked whether four items support the same measurement structure across three locations. |
 | **15** | [Incremental prediction in a separate framing study](../round15.md#reading-level-1) | We evaluated whether adding message framing improves prediction of self-reported interest in additional information; this is not an observed click or purchase. |
+| **16** | [Official-source access and eligibility](../round16.md#user-content-reading-level-1) | The audit compared three reference documents and 50 Japanese notice URLs. |
+| **17** | [Advertising-source review and closeout](../round17.md#user-content-reading-level-1) | The review screened food and health advertising sources and ran zero new fits. |

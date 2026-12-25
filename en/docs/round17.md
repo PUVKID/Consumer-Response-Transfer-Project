@@ -14,61 +14,64 @@
 
 ## LEVEL 1 - Beginner
 
-| Work | Observed result | Meaning |
-| :---: | :--- | :--- |
-| **Closeout** | Research stops at round17 | No round18,new fit or automatic restart |
-| **Manuscripts** | 15 professor-review drafts | Not15 independent empirical papers;not submission-ready |
-| **Training** | 0 new fits;0 common eligible examples | No new performance claim |
+[Previous: 16](round16.md#user-content-reading-level-1) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
-This revision records source feasibility and research scope,not a new predictive result.
+| Item | Round 17 result |
+| --- | --- |
+| **Question** | The study examined official sources for comparing food and health advertising in Korea, China and Japan. |
+| **Result** | The review identified zero eligible common training examples and ran zero new model fits. |
+| **Closeout** | Research stopped at round 17. Fifteen drafts were prepared for professor review. Submission readiness was not established. |
 
 <a id="reading-level-2"></a>
 
 ## LEVEL 2 - Explorer
 
-| Stage | Decision |
-| ---: | :--- |
-| 1 | Separate publishers,document types and units of observation |
-| 2 | Check access conditions and immutable source fingerprints |
-| 3 | Require target-market evidence,common labels and duplicate control |
-| 4 | Hold training when eligibility remains unconfirmed |
+[Previous: 16](round16.md#user-content-reading-level-2) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
-Round16 reference PDFs and Japanese URLs use different denominators. Historical access observations do not establish a new permission to collect or train today.
+| Step | Round 17 decision |
+| --- | --- |
+| **Review publishers** | The study looked at separate official food and health advertising sources after round 16's decision-document review. |
+| **Separate observation units** | Notices, enforcement counts, original advertisements and consumer responses are counted separately. |
+| **Hold training** | The review did not secure examples with confirmed target market, common labels, duplicate controls and document-specific terms. |
+
+The [public scope note in Korean](../../17차/notes/연구범위.md) records which checks were reached for each candidate.
 
 <a id="reading-level-3"></a>
 
 ## LEVEL 3 - Practitioner
 
-| Source | Responsibility |
-| :--- | :--- |
-| **Round16 verify_sources.py** | NFKC/whitespace normalization and official identifier/date checks |
-| **Round16 audit_expansion.py** | Source hashes,50 notice URLs,type counts and conservative eligibility gate |
-| **Round17 notes/results** | Scope,excluded candidates and closed research status;no training implementation |
+[Previous: 16](round16.md#user-content-reading-level-3) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
-The two Python scripts require separately authorized local source inputs and installed lxml/PyMuPDF.
+| Public record | What to verify |
+| --- | --- |
+| [Scope note in Korean](../../17차/notes/연구범위.md) | Candidate publishers, release routes and the scope of the saved access observations |
+| [Exclusion record in Korean](../../17차/notes/후보제외_기록.md) | Decisions on synthetic records, aggregates and sources with unconfirmed terms |
+| [Closeout record](../../17차/results/마감판정.json) | Zero new fits, zero eligible common examples and no subsequent round started |
 
-Official HTML/PDF snapshots are intentionally outside this source-only publication.
+The file-audit scripts belong to [round 16](round16.md#user-content-reading-level-3). Round 17 adds no training implementation.
 
 <a id="reading-level-4"></a>
 
 ## LEVEL 4 - Advanced
 
-| Boundary | Interpretation |
-| :--- | :--- |
-| **Korea** | Stop additional automatic collection on the restricted decision site;review alternative publishers separately |
-| **China** | 403 is unconfirmed access;404 does not grant rights or imply all Chinese data are unavailable |
-| **Japan** | Separate public notice metadata from document-specific and third-party rights |
-| **Market identity** | Publisher country,language or currency alone does not establish the advertised target market |
+[Previous: 16](round16.md#user-content-reading-level-4) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
-External peer or legal review has not been completed. Existing access checks are not evidence of general legal clearance.
+| Candidate | Closeout decision |
+| --- | --- |
+| **Synthetic enforcement data** | Excluded from the observed-data comparison because it could not stand in for advertisements or consumer responses. |
+| **Gluten-free advertising press release** | The page was accessible, but document-specific training terms remained unconfirmed. The reported 20 enforcement findings did not supply 20 original ads. |
+| **Alternative Chinese sources and Japanese material** | Access policies remained unconfirmed for some Chinese routes. Japanese material still required document-level and third-party rights checks. |
+
+The [candidate record in Korean](../../17차/notes/후보제외_기록.md) defines the scope of these historical decisions.
 
 <a id="reading-level-5"></a>
 
 ## LEVEL 5 - Expert
 
-| Reproduction | Limit |
-| :--- | :--- |
-| **Saved outputs** | Reuse the original producer reports;no new scraping or model fit is performed here |
-| **Manuscripts** | Writing is complete,but publication is pending;unpublished manuscripts and PDFs remain private |
-| **Earlier studies** | Preserve rounds1–15 rather than recounting them as new results |
-| **Stop condition** | Round17 is closed;do not start round18,additional fits or automatic research |
+[Previous: 16](round16.md#user-content-reading-level-5) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
+
+| Interpretation | Closeout boundary |
+| --- | --- |
+| **Model evidence** | Rounds 1–15 retain their original results. Round 17 ran no new fits and reports no new predictive result. |
+| **Manuscript status** | The 15 drafts are for professor review. They are neither a count of independent empirical studies nor completed submissions. The unpublished manuscripts and PDFs remain private. |
+| **Independent review and continuation** | External review was incomplete. The closeout records no round 18 or automatic restart. |

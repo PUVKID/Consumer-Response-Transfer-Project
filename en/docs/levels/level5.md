@@ -8,11 +8,6 @@
 
 # LEVEL 5 - Expert
 
-| Revision | Same-level details |
-| :---: | :---: |
-| **16차** | [LEVEL 5](../round16.md#reading-level-5) |
-| **17차** | [LEVEL 5](../round17.md#reading-level-5) |
-
 [LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 3](level3.md) · [LEVEL 4](level4.md)
 
 [Project home](../../README.md) · [Profile LEVEL 5](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨5.md) · [Korean project home](../../../README.md)
@@ -38,3 +33,5 @@ Inspect precise evidence and conditional inference limits.
 | **13** | [Training-location exclusion sensitivity](../round13.md#reading-level-5) | This is a sensitivity analysis after round 12.<br>Code exclusions do not define political nationality or constitute confirmatory preregistration. |
 | **14** | [Ordinal configural measurement checks](../round14.md#reading-level-5) | Convergence is not an invariance pass.<br>No higher threshold/loading/intercept invariance or latent-mean comparisons were performed. DIF or translation error was not established. |
 | **15** | [Incremental prediction in a separate framing study](../round15.md#reading-level-5) | There are 2,000 conditional bootstrap resamples with fixed models.<br>Eight of nine full-sample and 16 of 18 full/balanced intervals include zero; refitting uncertainty, multiplicity adjustment and causal effects are not covered. |
+| **16** | [Interpretation of saved results](../round16.md#user-content-reading-level-5) | Existing counts were reviewed without fitting new models. |
+| **17** | [Closeout limits](../round17.md#user-content-reading-level-5) | Fifteen drafts were prepared for professor review and no subsequent round started. |

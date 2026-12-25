@@ -8,11 +8,6 @@
 
 # LEVEL 3 - Practitioner
 
-| Revision | Same-level details |
-| :---: | :---: |
-| **16차** | [LEVEL 3](../round16.md#reading-level-3) |
-| **17차** | [LEVEL 3](../round17.md#reading-level-3) |
-
 [LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
 [Project home](../../README.md) · [Profile LEVEL 3](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md) · [Korean project home](../../../README.md)
@@ -38,3 +33,5 @@ Match actual code and required inputs before execution.
 | **13** | [Training-location exclusion sensitivity](../round13.md#reading-level-3) | Scale alpha K=.910/C=.917/J=.923 measures internal consistency, not measurement invariance. |
 | **14** | [Ordinal configural measurement checks](../round14.md#reading-level-3) | 144 thresholds, 24 loadings and 36 residuals were compared.<br>The empirical cumulative-probability/probit threshold cross-check differs by at most about 4.83e−6, prompting its arithmetic tolerance change from 1e−7 to 1e−5. Same-engine direct-syntax refit differences are zero; fit criteria were unchanged. |
 | **15** | [Incremental prediction in a separate framing study](../round15.md#reading-level-3) | Full-evaluation Brier scores (Mean / MLP base / MLP frame) are K .143152/.147063/.153113, C .127816/.133055/.133793 and J .109374/.120232/.118932.<br>Lower is better; both MLPs are worse than Mean in all three locations. |
+| **16** | [Document-audit tooling](../round16.md#user-content-reading-level-3) | The tools compare normalized identifiers, source hashes and list counts. |
+| **17** | [Closeout records](../round17.md#user-content-reading-level-3) | Find the research scope, exclusion decisions and structured closeout. |
