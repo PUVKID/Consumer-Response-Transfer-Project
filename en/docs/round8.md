@@ -30,7 +30,7 @@
 
 | Component | What is counted / used |
 | :--- | :--- |
-| **Data** | Training has 50,868 rows across 60 locations (37,885 users); evaluation has 2,722 rows (K580/C814/J1328); balanced evaluation has 1,740 (580 each). |
+| **Data** | Training has 50,868 rows across 60 locations (37,885 users); evaluation has 2,722 rows (Korea 580, China 814, Japan 1,328); balanced evaluation has 1,740 (580 each). |
 | **Inputs and processing** | Mean, Logistic, Random Forest and MLP model families are applied to four tasks; user-conditional evaluation is separated from all-response stress application. |
 | **Output** | There are 16 fits, 120 evaluation rows and 48 difference intervals. |
 
@@ -109,7 +109,7 @@
 
 | Technical decision | Evidence / boundary |
 | :--- | :--- |
-| **Data unit** | Training has 50,868 rows across 60 locations (37,885 users); evaluation has 2,722 rows (K580/C814/J1328); balanced evaluation has 1,740 (580 each). |
+| **Data unit** | Training has 50,868 rows across 60 locations (37,885 users); evaluation has 2,722 rows (Korea 580, China 814, Japan 1,328); balanced evaluation has 1,740 (580 each). |
 | **Exact settings** | conditional_stress deliberately applies user-conditional probabilities to everyone as a misuse check.<br>Its denominator and estimand differ from conditional_users. |
 | **Inference** | Scores with different denominators must not be ranked as performance on the same population.<br>No new participants were recruited. |
 

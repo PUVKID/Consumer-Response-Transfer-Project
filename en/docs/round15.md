@@ -30,7 +30,7 @@
 
 | Component | What is counted / used |
 | :--- | :--- |
-| **Data** | Separate Study1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (K282/C452/J1036); balanced 846 (282 each). |
+| **Data** | Separate Study 1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (Korea 282, China 452, Japan 1,036); balanced 846 (282 each). |
 | **Inputs and processing** | Inputs are age, gender and version, with/without framing.<br>Location, language, ID and post-outcome fields are excluded; training locations receive equal total weight. |
 | **Output** | Seven fits comprise one Mean model plus Logistic/RF/MLP with and without framing; 42 evaluation rows and 18 difference intervals.<br>Both MLPs ran 22 iterations. |
 
@@ -160,7 +160,7 @@
 
 | Technical decision | Evidence / boundary |
 | :--- | :--- |
-| **Data unit** | Separate Study1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (K282/C452/J1036); balanced 846 (282 each). |
+| **Data unit** | Separate Study 1: 545,660 item rows and 34,505 numeric fields checked; training 13,998 across 47 locations; evaluation 1,770 (Korea 282, China 452, Japan 1,036); balanced 846 (282 each). |
 | **Exact settings** | Full-evaluation Brier scores (Mean / MLP base / MLP frame) are K .143152/.147063/.153113, C .127816/.133055/.133793 and J .109374/.120232/.118932.<br>Lower is better; both MLPs are worse than Mean in all three locations. |
 | **Inference** | There are 2,000 conditional bootstrap resamples with fixed models.<br>Eight of nine full-sample and 16 of 18 full/balanced intervals include zero; refitting uncertainty, multiplicity adjustment and causal effects are not covered. |
 

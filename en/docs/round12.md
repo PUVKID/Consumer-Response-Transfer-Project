@@ -30,7 +30,7 @@
 
 | Component | What is counted / used |
 | :--- | :--- |
-| **Data** | Training contains 16,203 rows across 49 locations; evaluation 1,789 (K283/C460/J1046); balanced evaluation 849 (283 each).<br>Training still includes 61 TWN rows. |
+| **Data** | Training contains 16,203 rows across 49 locations; evaluation 1,789 (Korea 283, China 460, Japan 1,046); balanced evaluation 849 (283 each).<br>Training still includes 61 TWN rows. |
 | **Inputs and processing** | Actual inputs are age, gender and experimental group.<br>Behavior items were removed before learning because timing was ambiguous; education was excluded due to harmonization limits. |
 | **Output** | Four models—Mean, Ridge, Random Forest and MLP—were fitted, yielding 24 evaluation rows. |
 
@@ -149,7 +149,7 @@
 
 | Technical decision | Evidence / boundary |
 | :--- | :--- |
-| **Data unit** | Training contains 16,203 rows across 49 locations; evaluation 1,789 (K283/C460/J1046); balanced evaluation 849 (283 each).<br>Training still includes 61 TWN rows. |
+| **Data unit** | Training contains 16,203 rows across 49 locations; evaluation 1,789 (Korea 283, China 460, Japan 1,046); balanced evaluation 849 (283 each).<br>Training still includes 61 TWN rows. |
 | **Exact settings** | The amended fixed design and actual input fields take precedence over the early design.<br>Condition-stratified difference intervals use saved predictions. |
 | **Inference** | Performance concerns this eligible sample.<br>Checking scale direction does not establish measurement invariance. |
 

@@ -18,12 +18,14 @@
 
 <!-- portfolio-doc-nav:end -->
 
-## Rounds16–17 · source eligibility and research closeout
+<div id="rounds1617--source-eligibility-and-research-closeout"></div>
+
+## Rounds 16–17 · source eligibility and research closeout
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
-| **16차** | [Source](../16차/) | [LEVEL 1–5](docs/round16.md) | [Compare](../16차/docs/차수비교.md) |
-| **17차** | [Source](../17차/) | [LEVEL 1–5](docs/round17.md) | [Compare](../17차/docs/차수비교.md) |
+| **16** | [Source](../16차/) | [LEVEL 1–5](docs/round16.md) | [Compare](../16차/docs/차수비교.md) |
+| **17** | [Source](../17차/) | [LEVEL 1–5](docs/round17.md) | [Compare](../17차/docs/차수비교.md) |
 
 [한국어](../README.md)
 
@@ -49,7 +51,7 @@ Public response data are used to study cross-location prediction, calibration, s
 | **8** | [**Sharing prediction and conditional-use limits**](docs/round8.md) | There are 16 fits, 120 evaluation rows and 48 difference intervals. |
 | **9** | [**Advertising-response data suitability**](docs/round9.md) | No eligible three-location respondent dataset was obtained; no new models were fitted. |
 | **10** | [**Published advertising gender-role aggregates**](docs/round10.md) | No models were fitted. Outputs are verified aggregates and arithmetic checks. |
-| **11** | [**Reactance scale and response-unit audit**](docs/round11.md) | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts K283/C460/J1046. |
+| **11** | [**Reactance scale and response-unit audit**](docs/round11.md) | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts Korea 283, China 460, Japan 1,046. |
 | **12** | [**Cross-location psychological-reactance prediction**](docs/round12.md) | Four models—Mean, Ridge, Random Forest and MLP—were fitted, yielding 24 evaluation rows. |
 | **13** | [**Training-location exclusion sensitivity**](docs/round13.md) | Four model fits, 24 evaluation rows and 24 previous-round deltas are recorded.<br>No new participants were recruited. |
 | **14** | [**Ordinal configural measurement checks**](docs/round14.md) | Full robust CFI=.984377456/RMSEA=.17120266/SRMR=.01616477; balanced CFI=.976488/RMSEA=.21245953/SRMR=.018989.<br>Both RMSEAs fail the fixed ≤.08 criterion. |

@@ -18,7 +18,7 @@
 
 | Question | Observed outcome |
 | :--- | :--- |
-| Before prediction, we checked item direction and response denominators. | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts K283/C460/J1046. |
+| Before prediction, we checked item direction and response denominators. | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts Korea 283, China 460, Japan 1,046. |
 
 **Meaning.** Scale arithmetic is not predictive performance or evidence of cross-location measurement invariance.
 
@@ -31,8 +31,8 @@
 | Component | What is counted / used |
 | :--- | :--- |
 | **Data** | Official PSACR OSF gvw56: 73,223 participants overall, 1,047,400 Study-3 item/screen rows and 619,277 numeric items.<br>Item rows are not people. |
-| **Inputs and processing** | Questionnaire wording, reverse scoring, consent and numeric-response ranges were checked.<br>Measurement-audit counts are K283/C464/J1057. |
-| **Output** | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts K283/C460/J1046. |
+| **Inputs and processing** | Questionnaire wording, reverse scoring, consent and numeric-response ranges were checked.<br>Measurement-audit counts are Korea 283, China 464, Japan 1,057. |
+| **Output** | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts Korea 283, China 460, Japan 1,046. |
 
 **Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
 
@@ -45,7 +45,7 @@
 | Implementation | Details |
 | :--- | :--- |
 | **Configuration** | Arithmetic for reactance and forward/reverse-scored items was verified. |
-| **Input contract** | Questionnaire wording, reverse scoring, consent and numeric-response ranges were checked.<br>Measurement-audit counts are K283/C464/J1057. |
+| **Input contract** | Questionnaire wording, reverse scoring, consent and numeric-response ranges were checked.<br>Measurement-audit counts are Korea 283, China 464, Japan 1,057. |
 
 | Module | Functions / source lines | Copy status |
 | :--- | :--- | :--- |
@@ -62,7 +62,7 @@
 | Aspect | This round |
 | :--- | :--- |
 | **Change** | This preparation moves to a different public response dataset from the advertising aggregates. |
-| **Evidence** | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts K283/C460/J1046. |
+| **Evidence** | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts Korea 283, China 460, Japan 1,046. |
 | **Failure / limit** | Scale arithmetic is not predictive performance or evidence of cross-location measurement invariance. |
 
 <div id="reading-level-5"></div>

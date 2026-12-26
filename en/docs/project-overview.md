@@ -29,7 +29,7 @@ Separate datasets before comparing outcomes.
 | :--- | :--- | :--- |
 | **Pilot work** | Within-experiment purchase-intention prediction and target-shuffle diagnostics. | The initial datasets have no country-comparison variable. |
 | **Transfer work** | Climate-message responses, sharing intentions and public-health message responses. | Do not pool participant counts across tasks or releases. |
-| **Measurement** | Configural reactance models and framing-response prediction. | Rounds14 and15 answer different questions and use different outcomes. |
+| **Measurement** | Configural reactance models and framing-response prediction. | Rounds 14 and 15 answer different questions and use different outcomes. |
 
 <div id="reading-level-3"></div>
 
@@ -63,6 +63,6 @@ Read prediction error alongside measurement assumptions and uncertainty.
 
 | Item | Method and condition | Interpretation |
 | :--- | :--- | :--- |
-| **Round14** | Ordinal multigroup configural CFA: full n=1,789; balanced n=849. | Robust RMSEA .1712/.2125 exceeded the fixed continuation criterion, so higher invariance tests and latent-mean comparisons were not run. |
-| **Round15** | Train13,998; target1,770; one mean baseline and six predictive models. | Both neural-network variants had larger Brier error than the mean baseline in all three target samples. |
+| **Round 14** | Ordinal multigroup configural CFA: full n=1,789; balanced n=849. | Robust RMSEA .1712/.2125 exceeded the fixed continuation criterion, so higher invariance tests and latent-mean comparisons were not run. |
+| **Round 15** | Training: 13,998 rows. Target evaluation: 1,770 rows. One mean baseline and six predictive models. | Both neural-network variants had larger Brier error than the mean baseline in all three target samples. |
 | **Interpretation** | State the limits of conditional resampling and group transfer. | Location codes do not establish nationality or domestic-market representativeness; fixed-model intervals do not include refitting uncertainty. |

@@ -30,7 +30,7 @@
 
 | Component | What is counted / used |
 | :--- | :--- |
-| **Data** | From 59,440 source records: 51,022 training rows across 60 location codes; 2,730 evaluation rows (K582/C820/J1328); balanced evaluation 1,746 (582 each). |
+| **Data** | From 59,440 source records: 51,022 training rows across 60 location codes; 2,730 evaluation rows (Korea 582, China 820, Japan 1,328); balanced evaluation 1,746 (582 each). |
 | **Inputs and processing** | The target is WEPTcc task completion on a 0–8 scale, distinct from purchase intention.<br>At this stage, 185 Taiwan records remain in training. |
 | **Output** | Four models—Mean, Ridge, Random Forest and MLP—were fitted, producing 24 full/balanced evaluation rows. |
 
@@ -44,7 +44,7 @@
 
 | Implementation | Details |
 | :--- | :--- |
-| **Configuration** | Official full-source counts K639/C896/J1455 are distinguished from eligible evaluation counts K582/C820/J1328. |
+| **Configuration** | Official full-source counts Korea 639, China 896, Japan 1,455 are distinguished from eligible evaluation counts Korea 582, China 820, Japan 1,328. |
 | **Input contract** | The target is WEPTcc task completion on a 0–8 scale, distinct from purchase intention.<br>At this stage, 185 Taiwan records remain in training. |
 
 | Module | Functions / source lines | Copy status |
@@ -102,8 +102,8 @@
 
 | Technical decision | Evidence / boundary |
 | :--- | :--- |
-| **Data unit** | From 59,440 source records: 51,022 training rows across 60 location codes; 2,730 evaluation rows (K582/C820/J1328); balanced evaluation 1,746 (582 each). |
-| **Exact settings** | Official full-source counts K639/C896/J1455 are distinguished from eligible evaluation counts K582/C820/J1328. |
+| **Data unit** | From 59,440 source records: 51,022 training rows across 60 location codes; 2,730 evaluation rows (Korea 582, China 820, Japan 1,328); balanced evaluation 1,746 (582 each). |
+| **Exact settings** | Official full-source counts Korea 639, China 896, Japan 1,455 are distinguished from eligible evaluation counts Korea 582, China 820, Japan 1,328. |
 | **Inference** | Location codes do not establish nationality or national-market representativeness.<br>Results concern prediction in this sample and task. |
 
 ### Original aggregate artifacts

@@ -30,7 +30,7 @@
 
 | Component | What is counted / used |
 | :--- | :--- |
-| **Data** | The 2014 aggregates contain 36 rows and 72 original integers.<br>Ad totals are K127/C137/J150; ads with protagonists are K104/C70/J117. |
+| **Data** | The 2014 aggregates contain 36 rows and 72 original integers.<br>Ad totals are Korea 127, China 137, Japan 150; ads with protagonists are Korea 104, China 70, Japan 117. |
 | **Inputs and processing** | The public aggregate CSV and verification script check original integers, denominators and transcription consistency. |
 | **Output** | No models were fitted. Outputs are verified aggregates and arithmetic checks. |
 
@@ -73,7 +73,7 @@
 
 | Technical decision | Evidence / boundary |
 | :--- | :--- |
-| **Data unit** | The 2014 aggregates contain 36 rows and 72 original integers.<br>Ad totals are K127/C137/J150; ads with protagonists are K104/C70/J117. |
+| **Data unit** | The 2014 aggregates contain 36 rows and 72 original integers.<br>Ad totals are Korea 127, China 137, Japan 150; ads with protagonists are Korea 104, China 70, Japan 117. |
 | **Exact settings** | The same ads recur across indicators; 36 aggregate rows do not represent 36 independent advertisements. |
 | **Inference** | Rights to raw videos or individual coding records were not obtained; they are neither redistributed nor described as respondent-level training data. |
 
