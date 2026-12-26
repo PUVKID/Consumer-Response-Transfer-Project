@@ -70,7 +70,7 @@
 | File | Field | Exact value |
 | :---: | :--- | :--- |
 | **학습전_고정설계.json** | created_at | "2026-12-03T22:11:47.473868" |
-| **학습전_고정설계.json** | purpose | "학습 제외 위치 코드 범위 확대 민감도; 원자료의 정치적·행정적 분류를 재정의하지 않음"<br>English translation — Sensitivity to broadening the range of location codes excluded from training. The source data’s political and administrative classifications are retained. |
+| **학습전_고정설계.json** | purpose | Sensitivity to broadening the range of location codes excluded from training. The source data’s political and administrative classifications are retained.<br>Original Korean: <span lang="ko">"학습 제외 위치 코드 범위 확대 민감도; 원자료의 정치적·행정적 분류를 재정의하지 않음"</span> |
 | **학습전_고정설계.json** | source_round | 12 |
 | **학습전_고정설계.json** | source_sha256 | "cbd5586283523f3032503fab1705d630a46a6c82cd074fa4a68fe4520ccbeb60" |
 | **학습전_고정설계.json** | excluded_training_location_codes | ["KOR", "JPN", "CHN", "HKG", "MAC", "TWN", "PRK"] |
@@ -143,7 +143,7 @@ Publication checks cover source equality, arithmetic and documentation, not a ne
 | File | Field | Exact value |
 | :---: | :--- | :--- |
 | **학습전_고정설계.json** | created_at | "2026-12-03T22:11:47.473868" |
-| **학습전_고정설계.json** | purpose | "학습 제외 위치 코드 범위 확대 민감도; 원자료의 정치적·행정적 분류를 재정의하지 않음"<br>English translation — Sensitivity to broadening the range of location codes excluded from training. The source data’s political and administrative classifications are retained. |
+| **학습전_고정설계.json** | purpose | Sensitivity to broadening the range of location codes excluded from training. The source data’s political and administrative classifications are retained.<br>Original Korean: <span lang="ko">"학습 제외 위치 코드 범위 확대 민감도; 원자료의 정치적·행정적 분류를 재정의하지 않음"</span> |
 | **학습전_고정설계.json** | source_round | 12 |
 | **학습전_고정설계.json** | source_sha256 | "cbd5586283523f3032503fab1705d630a46a6c82cd074fa4a68fe4520ccbeb60" |
 | **학습전_고정설계.json** | excluded_training_location_codes | ["KOR", "JPN", "CHN", "HKG", "MAC", "TWN", "PRK"] |

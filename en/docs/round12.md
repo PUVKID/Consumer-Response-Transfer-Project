@@ -71,7 +71,7 @@
 | :--- | :--- | :--- |
 | **학습전_고정설계.json** | stage | "design_fixed_before_any_12th_round_fit" |
 | **학습전_고정설계.json** | created_at | "2026-12-03T21:53:30.663605" |
-| **학습전_고정설계.json** | topic_candidate | "압박적 공익 메시지에 대한 반발 예측의 국가 간 전이: 한중일 설문 응답 위치 표본을 이용한 외부 평가"<br>English translation — Cross-country transfer of reactance prediction for pressure-based public-interest messages: External evaluation using survey response location samples from Korea, China and Japan. |
+| **학습전_고정설계.json** | topic_candidate | Cross-country transfer of reactance prediction for pressure-based public-interest messages: External evaluation using survey response location samples from Korea, China and Japan.<br>Original Korean: <span lang="ko">"압박적 공익 메시지에 대한 반발 예측의 국가 간 전이: 한중일 설문 응답 위치 표본을 이용한 외부 평가"</span> |
 | **학습전_고정설계.json** | source | "OSF gvw56, CC BY 4.0, participant + general + study3, official hashes" |
 | **학습전_고정설계.json** | not_preregistered | true |
 | **학습전_고정설계.json** | source_data_and_item_distributions_already_inspected | true |
@@ -186,7 +186,7 @@ Publication checks cover source equality, arithmetic and documentation, not a ne
 | :--- | :--- | :--- |
 | **학습전_고정설계.json** | stage | "design_fixed_before_any_12th_round_fit" |
 | **학습전_고정설계.json** | created_at | "2026-12-03T21:53:30.663605" |
-| **학습전_고정설계.json** | topic_candidate | "압박적 공익 메시지에 대한 반발 예측의 국가 간 전이: 한중일 설문 응답 위치 표본을 이용한 외부 평가"<br>English translation — Cross-country transfer of reactance prediction for pressure-based public-interest messages: External evaluation using survey response location samples from Korea, China and Japan. |
+| **학습전_고정설계.json** | topic_candidate | Cross-country transfer of reactance prediction for pressure-based public-interest messages: External evaluation using survey response location samples from Korea, China and Japan.<br>Original Korean: <span lang="ko">"압박적 공익 메시지에 대한 반발 예측의 국가 간 전이: 한중일 설문 응답 위치 표본을 이용한 외부 평가"</span> |
 | **학습전_고정설계.json** | source | "OSF gvw56, CC BY 4.0, participant + general + study3, official hashes" |
 | **학습전_고정설계.json** | not_preregistered | true |
 | **학습전_고정설계.json** | source_data_and_item_distributions_already_inspected | true |
