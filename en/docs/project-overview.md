@@ -1,13 +1,13 @@
 <!-- ky-reader:start -->
 <p><a href="../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../README.md">한국어 홈</a> &nbsp;·&nbsp; <a href="project-overview.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Consumer-Response-Transfer-Project&amp;view=doc&amp;file=en%2Fdocs%2Fproject-overview.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Research overview
 
 [한국어](../../docs/project-overview/README.md)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -19,7 +19,7 @@
 | **Comparison** | Evaluate mean predictions, machine learning and neural networks on identical held-out responses. | A more complex model need not perform better. |
 | **Reading** | Start with the question, sample and outcome, then inspect implementation and assumptions. | Observed group differences are not cultural or advertising causal effects. |
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -31,7 +31,7 @@ Separate datasets before comparing outcomes.
 | **Transfer work** | Climate-message responses, sharing intentions and public-health message responses. | Do not pool participant counts across tasks or releases. |
 | **Measurement** | Configural reactance models and framing-response prediction. | Rounds14 and15 answer different questions and use different outcomes. |
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -43,7 +43,7 @@ Keep acquisition, splitting, fitting and scoring distinct.
 | **Fitting** | Fit preprocessing on training data and separate country codes and post-outcome fields from predictors. | Training weights and country exclusions differ by round. |
 | **Checks** | Recalculate saved aggregate metrics, differences and uncertainty summaries. | Publication checks are not new model fitting or external scientific replication. |
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -55,7 +55,7 @@ Record leakage boundaries and interpretation as experimental conditions.
 | **Preprocessing** | Preserve training-only transforms, fixed settings, duplication checks and eligibility rules. | Different training populations cannot be treated as identical rounds. |
 | **Corrections** | Keep original failures, group-label corrections and earlier results. | Storage relocation is a portability change rather than a scientific result. |
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 

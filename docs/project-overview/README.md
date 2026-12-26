@@ -1,13 +1,13 @@
 <!-- ky-reader:start -->
 <p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Consumer-Response-Transfer-Project&amp;view=doc&amp;file=docs%2Fproject-overview%2FREADME.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 연구 안내
 
 [English](../../en/docs/project-overview.md)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -19,7 +19,7 @@
 | **비교** | 단순한 평균 예측과 머신러닝·신경망을 같은 평가 자료에서 비교합니다. | 복잡한 모형이 항상 더 좋은 것은 아닙니다. |
 | **읽는 법** | 먼저 질문·표본·결과를 보고, 그다음 구현과 통계 조건을 읽습니다. | 나라별 값의 차이를 문화나 광고의 인과효과로 바꾸어 말하지 않습니다. |
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -31,7 +31,7 @@
 | **전이 예측** | 기후 메시지 반응·공유 의향·공중보건 메시지 응답 | 서로 다른 과제와 배포판의 참가자 수를 합치지 않습니다. |
 | **측정 점검** | 반발 척도의 형태 모형과 프레이밍 응답 예측 | 14차와15차는 질문과 결과변수가 다른 분석입니다. |
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -43,7 +43,7 @@
 | **학습** | 선택한 입력만 전처리하고, 국가 코드와 사후 결과를 예측 입력에서 분리합니다. | 학습 가중치와 대상 국가 제외 조건은 차수별로 다릅니다. |
 | **검산** | 저장한 집계 지표와 차이·불확실성 구간을 별도 산술로 대조합니다. | 코드 공개 검사는 신규 모델 학습이나 외부 연구자의 재현과 다릅니다. |
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -55,7 +55,7 @@
 | **전처리** | 학습 자료에서만 전처리를 적합하고, 고정 설정·중복·유효 응답 규칙을 보존합니다. | 학습집단 정의가 달라지면 차수 간 같은 숫자로 취급하지 않습니다. |
 | **오류와 변경** | 원래 실패·집단 표기 수정·이전 결과를 보존합니다. | 경로 이전은 새로운 연구 결과가 아니며 별도 이식 변경입니다. |
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 

@@ -10,11 +10,11 @@
 
 <!-- portfolio-doc-nav:end -->
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
-[Project](levels/level1.md) · [Next: 2](round2.md#reading-level-1) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
+[Project](levels/level1.md) · [Next: 2](round2.md#user-content-reading-level-1) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 | Question | Observed outcome |
 | :--- | :--- |
@@ -22,11 +22,11 @@
 
 **Meaning.** This is neither a country comparison nor a causal study. Bootstrap intervals conditional on fixed OOF predictions do not include uncertainty from refitting models.
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
-[Project](levels/level2.md) · [Next: 2](round2.md#reading-level-2) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
+[Project](levels/level2.md) · [Next: 2](round2.md#user-content-reading-level-2) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 | Component | What is counted / used |
 | :--- | :--- |
@@ -36,11 +36,11 @@
 
 **Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
-[Project](levels/level3.md) · [Next: 2](round2.md#reading-level-3) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
+[Project](levels/level3.md) · [Next: 2](round2.md#user-content-reading-level-3) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 | Implementation | Details |
 | :--- | :--- |
@@ -80,11 +80,11 @@
 
 </details>
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
-[Project](levels/level4.md) · [Next: 2](round2.md#reading-level-4) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
+[Project](levels/level4.md) · [Next: 2](round2.md#user-content-reading-level-4) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 | Aspect | This round |
 | :--- | :--- |
@@ -92,11 +92,11 @@
 | **Evidence** | Mean, Ridge, Random Forest and MLP were compared with five-fold out-of-fold predictions: 60 fold fits plus 12 full-data fits, yielding 12 evaluation rows and 12 saved models. |
 | **Failure / limit** | This is neither a country comparison nor a causal study.<br>Bootstrap intervals conditional on fixed OOF predictions do not include uncertainty from refitting models. |
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 
-[Project](levels/level5.md) · [Next: 2](round2.md#reading-level-5) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
+[Project](levels/level5.md) · [Next: 2](round2.md#user-content-reading-level-5) · [한국어 · 같은 수준](../../1%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 | Technical decision | Evidence / boundary |
 | :--- | :--- |

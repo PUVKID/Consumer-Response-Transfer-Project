@@ -6,4 +6,4 @@
 
 This is an unnumbered overview, not an invented round0. It connects transfer-prediction and measurement checks on public response data.
 
-[연구 안내](README.md#reading-level-1) · [전체 변경](../changes/project-start-full.md)
+[연구 안내](README.md#user-content-reading-level-1) · [전체 변경](../changes/project-start-full.md)

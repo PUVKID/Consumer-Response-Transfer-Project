@@ -10,11 +10,11 @@
 
 <!-- portfolio-doc-nav:end -->
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
-[Project](levels/level1.md) · [Previous: 10](round10.md#reading-level-1) · [Next: 12](round12.md#reading-level-1) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
+[Project](levels/level1.md) · [Previous: 10](round10.md#user-content-reading-level-1) · [Next: 12](round12.md#user-content-reading-level-1) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 | Question | Observed outcome |
 | :--- | :--- |
@@ -22,11 +22,11 @@
 
 **Meaning.** Scale arithmetic is not predictive performance or evidence of cross-location measurement invariance.
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
-[Project](levels/level2.md) · [Previous: 10](round10.md#reading-level-2) · [Next: 12](round12.md#reading-level-2) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
+[Project](levels/level2.md) · [Previous: 10](round10.md#user-content-reading-level-2) · [Next: 12](round12.md#user-content-reading-level-2) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 | Component | What is counted / used |
 | :--- | :--- |
@@ -36,11 +36,11 @@
 
 **Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
-[Project](levels/level3.md) · [Previous: 10](round10.md#reading-level-3) · [Next: 12](round12.md#reading-level-3) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
+[Project](levels/level3.md) · [Previous: 10](round10.md#user-content-reading-level-3) · [Next: 12](round12.md#user-content-reading-level-3) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 | Implementation | Details |
 | :--- | :--- |
@@ -53,11 +53,11 @@
 
 **Execution prerequisites.** Read the [environment and input contract](../../docs/REPRODUCIBILITY.md). Original respondent records, row-level predictions and fitted models are deliberately not bundled. Some checks also require original run metadata. Installing dependencies alone does not reproduce the experiment.
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
-[Project](levels/level4.md) · [Previous: 10](round10.md#reading-level-4) · [Next: 12](round12.md#reading-level-4) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
+[Project](levels/level4.md) · [Previous: 10](round10.md#user-content-reading-level-4) · [Next: 12](round12.md#user-content-reading-level-4) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 | Aspect | This round |
 | :--- | :--- |
@@ -65,11 +65,11 @@
 | **Evidence** | No new models were fitted.<br>Audit counts are distinguished from round-12 prediction-eligible counts K283/C460/J1046. |
 | **Failure / limit** | Scale arithmetic is not predictive performance or evidence of cross-location measurement invariance. |
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 
-[Project](levels/level5.md) · [Previous: 10](round10.md#reading-level-5) · [Next: 12](round12.md#reading-level-5) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
+[Project](levels/level5.md) · [Previous: 10](round10.md#user-content-reading-level-5) · [Next: 12](round12.md#user-content-reading-level-5) · [한국어 · 같은 수준](../../11%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 | Technical decision | Evidence / boundary |
 | :--- | :--- |
