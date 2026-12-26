@@ -10,7 +10,7 @@
 
 <!-- portfolio-doc-nav:end -->
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -24,7 +24,7 @@
 
 This revision records source feasibility and research scope, not a new predictive result.
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -39,7 +39,7 @@ This revision records source feasibility and research scope, not a new predictiv
 
 Round 16 reference PDFs and Japanese URLs use different denominators. Historical access observations do not establish a new permission to collect or train today.
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -55,7 +55,7 @@ The two Python scripts require separately authorized local source inputs and ins
 
 Official HTML/PDF snapshots are intentionally outside this source-only publication.
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -70,7 +70,7 @@ Official HTML/PDF snapshots are intentionally outside this source-only publicati
 
 External peer or legal review has not been completed. Existing access checks are not evidence of general legal clearance.
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 

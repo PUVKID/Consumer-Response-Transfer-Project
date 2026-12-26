@@ -10,7 +10,7 @@
 
 <!-- portfolio-doc-nav:end -->
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -22,7 +22,7 @@
 | **Result** | The review identified zero eligible common training examples and ran zero new model fits. |
 | **Closeout** | Research stopped at round 17. Fifteen drafts were prepared for professor review. Submission readiness was not established. |
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -36,7 +36,7 @@
 
 The [public scope note in Korean](../../17차/notes/연구범위.md) records which checks were reached for each candidate.
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -50,7 +50,7 @@ The [public scope note in Korean](../../17차/notes/연구범위.md) records whi
 
 The file-audit scripts belong to [round 16](round16.md#user-content-reading-level-3). Round 17 adds no training implementation.
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -64,7 +64,7 @@ The file-audit scripts belong to [round 16](round16.md#user-content-reading-leve
 
 The [candidate record in Korean](../../17차/notes/후보제외_기록.md) defines the scope of these historical decisions.
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 
