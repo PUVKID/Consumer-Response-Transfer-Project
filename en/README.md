@@ -24,8 +24,8 @@
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
-| **16** | [Source](../16차/) | [LEVEL 1–5](docs/round16.md) | [Compare](../16차/docs/차수비교.md) |
-| **17** | [Source](../17차/) | [LEVEL 1–5](docs/round17.md) | [Compare](../17차/docs/차수비교.md) |
+| **16** | [Source](../16차/) | [LEVEL 1–5](docs/round16.md) | [Compare (Korean)](../16차/docs/차수비교.md) |
+| **17** | [Source](../17차/) | [LEVEL 1–5](docs/round17.md) | [Compare (Korean)](../17차/docs/차수비교.md) |
 
 [한국어](../README.md)
 
