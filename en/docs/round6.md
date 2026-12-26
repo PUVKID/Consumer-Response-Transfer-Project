@@ -18,7 +18,7 @@
 
 | Question | Observed outcome |
 | :--- | :--- |
-| We examined whether small location-specific samples improve predictions through mean-offset calibration. | Twelve offsets and 24 evaluation rows were compared.<br>All 12 conditional difference intervals include zero. |
+| We used small samples from each location to estimate mean offsets, then compared predictions on held-out data. | We estimated one offset for each of 12 location–model pairs. Evaluating each pair before and after calibration gave 24 held-out result rows. We kept the global models and data split fixed and resampled the calibration and evaluation sets separately within each location and condition. A positive RMSE difference (before minus after calibration) indicates lower error after calibration. All 12 conditional 95% intervals included zero. |
 
 **Meaning.** This does not test new participants or uncertainty from global-model refitting. It is exploratory calibration after round 5.
 
@@ -32,7 +32,7 @@
 | :--- | :--- |
 | **Data** | Each location contributes 582 rows split into 116 calibration and 466 evaluation rows: 348 calibration and 1,398 evaluation rows overall. |
 | **Inputs and processing** | Location-specific mean-error offsets are added to four fixed round-5 models; no new global models are fitted. |
-| **Output** | Twelve offsets and 24 evaluation rows were compared.<br>All 12 conditional difference intervals include zero. |
+| **Output** | We estimated one offset for each of 12 location–model pairs. Evaluating each pair before and after calibration gave 24 held-out result rows. We kept the global models and data split fixed and resampled the calibration and evaluation sets separately within each location and condition. A positive RMSE difference (before minus after calibration) indicates lower error after calibration. All 12 conditional 95% intervals included zero. |
 
 **Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
 
@@ -44,7 +44,7 @@
 
 | Implementation | Details |
 | :--- | :--- |
-| **Configuration** | Calibration and evaluation rows are disjoint. Intervals are conditional on saved predictions. |
+| **Configuration** | The calibration and evaluation sets are disjoint. We resampled each set separately by stratum, keeping the global models and split fixed, to estimate conditional intervals for the RMSE difference. |
 | **Input contract** | Location-specific mean-error offsets are added to four fixed round-5 models; no new global models are fitted. |
 
 | Module | Functions / source lines | Copy status |
@@ -90,8 +90,8 @@
 | Aspect | This round |
 | :--- | :--- |
 | **Change** | This adds calibration to round-5 transfer predictions by assigning separate roles to the existing sample. |
-| **Evidence** | Twelve offsets and 24 evaluation rows were compared.<br>All 12 conditional difference intervals include zero. |
-| **Failure / limit** | This does not test new participants or uncertainty from global-model refitting.<br>It is exploratory calibration after round 5. |
+| **Evidence** | We estimated one offset for each of 12 location–model pairs. Evaluating each pair before and after calibration gave 24 held-out result rows. We kept the global models and data split fixed and resampled the calibration and evaluation sets separately within each location and condition. A positive RMSE difference (before minus after calibration) indicates lower error after calibration. All 12 conditional 95% intervals included zero. |
+| **Failure / limit** | This exploratory calibration follows round 5. The intervals are conditional on the selected split and frozen global models, with no adjustment for multiple comparisons. All 12 intervals include zero and do not establish either improvement or equivalence. |
 
 <div id="reading-level-5"></div>
 
@@ -102,8 +102,8 @@
 | Technical decision | Evidence / boundary |
 | :--- | :--- |
 | **Data unit** | Each location contributes 582 rows split into 116 calibration and 466 evaluation rows: 348 calibration and 1,398 evaluation rows overall. |
-| **Exact settings** | Calibration and evaluation rows are disjoint. Intervals are conditional on saved predictions. |
-| **Inference** | This does not test new participants or uncertainty from global-model refitting.<br>It is exploratory calibration after round 5. |
+| **Exact settings** | The calibration and evaluation sets are disjoint. We resampled each set separately by stratum, keeping the global models and split fixed, to estimate conditional intervals for the RMSE difference. |
+| **Inference** | This exploratory calibration follows round 5. The intervals are conditional on the selected split and frozen global models, with no adjustment for multiple comparisons. All 12 intervals include zero and do not establish either improvement or equivalence. |
 
 ### Original aggregate artifacts
 

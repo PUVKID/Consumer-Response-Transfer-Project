@@ -18,7 +18,7 @@
 
 | Question | Observed outcome |
 | :--- | :--- |
-| We checked whether four items support the same measurement structure across three locations. | Full robust CFI=.984377456/RMSEA=.17120266/SRMR=.01616477; balanced CFI=.976488/RMSEA=.21245953/SRMR=.018989.<br>Both RMSEAs fail the fixed ≤.08 criterion. |
+| We checked whether four items support the same measurement structure across three locations. | In the full sample, robust CFI was 0.984377456, robust RMSEA was 0.17120266, and SRMR was 0.01616477.<br>In the fixed balanced subset of 283 respondents per location, the corresponding values were 0.976488, 0.21245953, and 0.018989.<br>Robust RMSEA exceeded the prespecified limit of 0.08 in both samples, so neither met the study’s configural fit criteria. |
 
 **Meaning.** Convergence is not an invariance pass. No higher threshold/loading/intercept invariance or latent-mean comparisons were performed. DIF or translation error was not established.
 
@@ -32,7 +32,7 @@
 | :--- | :--- |
 | **Data** | A one-factor model uses four reactance items, reverse-scored as 8−response; full and balanced evaluation samples are checked separately. |
 | **Inputs and processing** | Settings are WLSMV, theta, std.lv and Wu–Estabrook.<br>There are two configural fits and two same-engine refits using separately written direct syntax. |
-| **Output** | Full robust CFI=.984377456/RMSEA=.17120266/SRMR=.01616477; balanced CFI=.976488/RMSEA=.21245953/SRMR=.018989.<br>Both RMSEAs fail the fixed ≤.08 criterion. |
+| **Output** | In the full sample, robust CFI was 0.984377456, robust RMSEA was 0.17120266, and SRMR was 0.01616477.<br>In the fixed balanced subset of 283 respondents per location, the corresponding values were 0.976488, 0.21245953, and 0.018989.<br>Robust RMSEA exceeded the prespecified limit of 0.08 in both samples, so neither met the study’s configural fit criteria. |
 
 **Order:** inspect eligible inputs → apply this round’s fixed procedure → calculate and check its outputs. This does not imply a new execution during publication review.
 
@@ -109,8 +109,8 @@
 | Aspect | This round |
 | :--- | :--- |
 | **Change** | This goes beyond round-13 alpha to structure.<br>Labels on 12 balanced residual rows were corrected without changing inputs, models or fit results. |
-| **Evidence** | Full robust CFI=.984377456/RMSEA=.17120266/SRMR=.01616477; balanced CFI=.976488/RMSEA=.21245953/SRMR=.018989.<br>Both RMSEAs fail the fixed ≤.08 criterion. |
-| **Failure / limit** | Convergence is not an invariance pass.<br>No higher threshold/loading/intercept invariance or latent-mean comparisons were performed. DIF or translation error was not established. |
+| **Evidence** | In the full sample, robust CFI was 0.984377456, robust RMSEA was 0.17120266, and SRMR was 0.01616477.<br>In the fixed balanced subset of 283 respondents per location, the corresponding values were 0.976488, 0.21245953, and 0.018989.<br>Robust RMSEA exceeded the prespecified limit of 0.08 in both samples, so neither met the study’s configural fit criteria. |
+| **Failure / limit** | Both models converged, and testing stopped at the configural stage. The planned follow-up constraints for the ordinal model (equal response thresholds, factor loadings, and intercepts) were not tested. These results do not support direct comparisons of latent means or scale scores across locations and cannot establish differential item functioning (DIF) or translation errors. |
 
 <div id="reading-level-5"></div>
 
@@ -122,7 +122,7 @@
 | :--- | :--- |
 | **Data unit** | A one-factor model uses four reactance items, reverse-scored as 8−response; full and balanced evaluation samples are checked separately. |
 | **Exact settings** | 144 thresholds, 24 loadings and 36 residuals were compared.<br>The empirical cumulative-probability/probit threshold cross-check differs by at most about 4.83e−6, prompting its arithmetic tolerance change from 1e−7 to 1e−5. Same-engine direct-syntax refit differences are zero; fit criteria were unchanged. |
-| **Inference** | Convergence is not an invariance pass.<br>No higher threshold/loading/intercept invariance or latent-mean comparisons were performed. DIF or translation error was not established. |
+| **Inference** | Both models converged, and testing stopped at the configural stage. The planned follow-up constraints for the ordinal model (equal response thresholds, factor loadings, and intercepts) were not tested. These results do not support direct comparisons of latent means or scale scores across locations and cannot establish differential item functioning (DIF) or translation errors. |
 
 ### Original aggregate artifacts
 

@@ -29,7 +29,7 @@ Rounds 16 and 17 review the feasibility of official sources. They report no elig
 | **3** | [Brand and advertising data feasibility](../round3.md#user-content-reading-level-1) | We searched for public data suitable for comparing brand bias and advertising responses. |
 | **4** | [Purchase-intention permutation controls](../round4.md#user-content-reading-level-1) | We tested whether round-1 prediction patterns also appear after permuting outcomes. |
 | **5** | [Cross-location climate-task prediction](../round5.md#user-content-reading-level-1) | We evaluated whether models trained elsewhere predict task completion in Korean, Chinese and Japanese responses. |
-| **6** | [Small-sample calibration and held-out evaluation](../round6.md#user-content-reading-level-1) | We examined whether small location-specific samples improve predictions through mean-offset calibration. |
+| **6** | [Small-sample calibration and held-out evaluation](../round6.md#user-content-reading-level-1) | We used small samples from each location to estimate mean offsets, then compared predictions on held-out data. The comparison did not establish an improvement. |
 | **7** | [Sharing-response release and denominator audit](../round7.md#user-content-reading-level-1) | We checked whether blank sharing responses represent nonusers or genuine missingness across releases. |
 | **8** | [Sharing prediction and conditional-use limits](../round8.md#user-content-reading-level-1) | We compared the populations to which user-conditional sharing probabilities can be applied. |
 | **9** | [Advertising-response data suitability](../round9.md#user-content-reading-level-1) | We reviewed public respondent-level data needed for three-location advertising-response research. |
@@ -37,7 +37,7 @@ Rounds 16 and 17 review the feasibility of official sources. They report no elig
 | **11** | [Reactance scale and response-unit audit](../round11.md#user-content-reading-level-1) | Before prediction, we checked item direction and response denominators. |
 | **12** | [Cross-location psychological-reactance prediction](../round12.md#user-content-reading-level-1) | We evaluated reactance prediction on Korean, Chinese and Japanese responses using training data from other locations. |
 | **13** | [Training-location exclusion sensitivity](../round13.md#user-content-reading-level-1) | We checked sensitivity to a broader exclusion of training-location codes. |
-| **14** | [Ordinal configural measurement checks](../round14.md#user-content-reading-level-1) | We checked whether four items support the same measurement structure across three locations. |
+| **14** | [Ordinal configural measurement checks](../round14.md#user-content-reading-level-1) | We checked whether four items support the same measurement structure across three locations. Neither sample met the study’s fit criteria. |
 | **15** | [Incremental prediction in a separate framing study](../round15.md#user-content-reading-level-1) | We evaluated whether adding message framing improves prediction of self-reported interest in additional information; this is not an observed click or purchase. |
 | **16** | [Official-source access and eligibility](../round16.md#user-content-reading-level-1) | The audit compared three reference documents and 50 Japanese notice URLs. |
 | **17** | [Advertising-source review and closeout](../round17.md#user-content-reading-level-1) | The review screened food and health advertising sources and ran zero new fits. |
