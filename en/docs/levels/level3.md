@@ -10,7 +10,7 @@
 
 [LEVEL 1](level1.md) · [LEVEL 2](level2.md) · [LEVEL 4](level4.md) · [LEVEL 5](level5.md)
 
-[Project home](../../README.md) · [Profile LEVEL 3](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨3.md) · [Korean project home](../../../README.md)
+[Project home](../../README.md) · [LEVEL 3 · English profile](https://github.com/PUVKID/PUVKID/blob/main/en/docs/levels/level3.md) · [Korean project home](../../../README.md)
 
 [Unnumbered project overview](../../../docs/project-overview/README.md#user-content-reading-level-3)
 
