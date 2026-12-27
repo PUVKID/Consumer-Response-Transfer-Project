@@ -57,7 +57,7 @@ Public response data are used to study cross-location prediction, calibration, s
 | **14** | [**Ordinal configural measurement checks**](docs/round14.md) | In the full sample, robust CFI was 0.984377456, robust RMSEA was 0.17120266, and SRMR was 0.01616477.<br>In the fixed balanced subset of 283 respondents per location, the corresponding values were 0.976488, 0.21245953, and 0.018989.<br>Robust RMSEA exceeded the prespecified limit of 0.08 in both samples, so neither met the study’s configural fit criteria. |
 | **15** | [**Incremental prediction in a separate framing study**](docs/round15.md) | Seven fits comprise one Mean model plus Logistic/RF/MLP with and without framing; 42 evaluation rows and 18 difference intervals.<br>Both MLPs ran 22 iterations. |
 
-[Sources and attribution](../docs/SOURCES.md) · [Reproduction contract](../docs/REPRODUCIBILITY.md) · [Complete changes](../docs/changes/consumer1-15-full.md)
+[Sources and attribution](docs/SOURCES.md) · [한국어 자료 출처](../docs/SOURCES.md) · [Reproduction contract](../docs/REPRODUCIBILITY.md) · [Complete changes](../docs/changes/consumer1-15-full.md)
 
 **Manuscripts:** Round 17 assembled 15 drafts for faculty review. At closeout, the drafts were still being prepared for submission. The public materials exclude the unpublished drafts and PDFs. No participants were newly recruited for these secondary-data analyses.
 

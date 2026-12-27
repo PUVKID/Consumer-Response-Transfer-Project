@@ -1,11 +1,13 @@
-# Sources and attribution / 자료 출처
+# 자료 출처
 
-| Scope | Official source | License / distinction |
+[프로젝트 개요](../README.md) · [English](../en/docs/SOURCES.md)
+
+| 사용 범위 | 출처 | 이용 조건과 범위 |
 | :--- | :--- | :--- |
-| **Purchase intention, rounds 1/4** | [Zenodo record 22938743](https://zenodo.org/records/22938743) | CC BY 4.0 according to the retained official record; response records are not bundled. |
-| **Climate tasks and sharing, rounds 5–8** | [OSF ytf89](https://osf.io/ytf89/) · [Doell et al., 2024](https://doi.org/10.1038/s41597-024-03865-1) · [PubMed Central full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11445540/) | Selected cleaned release: CC0.<br>The separate Zenodo 10345806 release is CC BY 4.0; releases and denominators are not pooled. |
-| **Reactance and framing, rounds 11–15** | [OSF gvw56](https://osf.io/gvw56/) · [Buchanan et al., 2023](https://doi.org/10.1038/s41597-022-01811-7) · [PubMed record](https://pubmed.ncbi.nlm.nih.gov/36774440/) | PSACR, CC BY 4.0. Source researchers’ data paper, not a publication authored by this project. |
+| **구매 의향 · 1·4차** | [소셜미디어 광고의 시각적 표현·조절 초점·소비자 반응 자료](https://zenodo.org/records/22938743) | Zenodo 기록은 CC BY 4.0입니다. 이 저장소에는 응답 원자료를 포함하지 않습니다. |
+| **기후 행동과 공유 응답 · 5~8차** | [OSF ytf89](https://osf.io/ytf89/) · [Doell 외, 2024년 자료 논문](https://doi.org/10.1038/s41597-024-03865-1) · [PMC 원문](https://pmc.ncbi.nlm.nih.gov/articles/PMC11445540/) · [별도 Zenodo 공개본](https://zenodo.org/records/10345806) | 분석에 선택한 정제판은 이 프로젝트 기록상 CC0이고, 별도 Zenodo 공개본은 CC BY 4.0입니다. 두 공개본의 응답이나 집계 분모를 합치지 않습니다. |
+| **심리적 반발과 메시지 프레이밍 · 11~15차** | [OSF gvw56](https://osf.io/gvw56/) · [Buchanan 외, 2023년 PSACR 자료 논문](https://doi.org/10.1038/s41597-022-01811-7) · [PubMed 서지](https://pubmed.ncbi.nlm.nih.gov/36774440/) | PSACR 자료의 표기는 CC BY 4.0입니다. 자료 논문의 저자는 원자료 연구진입니다. |
 
-**These are source publications and datasets.** Their authorship is not claimed by this project. Selection, adaptation, analyses and original aggregate filenames are documented by round. No broad license is applied to third-party source questionnaires, videos or reports.
+이 표는 프로젝트가 사용한 외부 논문과 데이터셋의 출처입니다. 자료 선택, 가공, 분석 및 집계 파일 이름은 차수별 문서에 기록했습니다. 외부 설문지·영상·보고서의 이용 조건은 자료별로 확인해야 합니다.
 
-**자료의 위치 코드는 국적·시장 대표성과 다릅니다.** 항목 행·광고 노출·효과추정치·참여자 수를 혼합하지 않습니다. 후보 자료에 대한 자세한 상태는 2·3·9차의 공식 메타데이터·선정 결론에서 확인할 수 있습니다.
+자료의 위치 코드는 참여자의 국적이나 시장 대표성을 나타내지 않습니다. 항목 행, 광고 노출, 효과 추정치, 참여자 수를 각각 구분합니다. 후보 자료의 선정 결과는 [2차](../2차/docs/차수설명.md), [3차](../3차/docs/차수설명.md), [9차](../9차/docs/차수설명.md)에서 확인할 수 있습니다.
