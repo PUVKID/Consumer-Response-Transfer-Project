@@ -79,6 +79,6 @@ External peer or legal review has not been completed. Existing access checks are
 | Reproduction | Limit |
 | :--- | :--- |
 | **Saved outputs** | Reuse the original producer reports; no new scraping or model fit is performed here |
-| **Manuscripts** | Writing is complete, but publication is pending; unpublished manuscripts and PDFs remain private |
+| **Manuscripts** | According to the round 17 closeout, 15 drafts were assembled for faculty review. Preparation for submission was incomplete. The unpublished drafts and PDFs remain private. |
 | **Earlier studies** | Preserve rounds 1–15 rather than recounting them as new results |
 | **Stop condition** | Round 17 is closed; do not start round 18, additional fits or automatic research |
