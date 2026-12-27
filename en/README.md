@@ -61,4 +61,4 @@ Public response data are used to study cross-location prediction, calibration, s
 
 **Manuscripts:** Round 17 assembled 15 drafts for faculty review. At closeout, the drafts were still being prepared for submission. The public materials exclude the unpublished drafts and PDFs. No participants were newly recruited for these secondary-data analyses.
 
-[Revision index](../docs/REVISION_INDEX.md) · [Change summary](../docs/changes/consumer1-15.md)
+[Revision index](../docs/REVISION_INDEX.md) · [English revision index](docs/REVISION_INDEX.md) · [Change summary](../docs/changes/consumer1-15.md)

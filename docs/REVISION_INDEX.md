@@ -2,7 +2,7 @@
 
 [프로젝트 개요](../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Consumer-Response-Transfer-Project&view=doc&file=docs%2FREVISION_INDEX.md)
 
-[한국어](REVISION_INDEX.md) · [English overview](../en/README.md) · [레벨 1 · 입문](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [레벨 2 · 초급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [레벨 3 · 중급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [레벨 4 · 고급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [레벨 5 · 전문가](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
+[한국어](REVISION_INDEX.md) · [English overview](../en/README.md) · [English revision index](../en/docs/REVISION_INDEX.md) · [레벨 1 · 입문](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [레벨 2 · 초급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [레벨 3 · 중급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [레벨 4 · 고급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [레벨 5 · 전문가](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- portfolio-doc-nav:end -->
 
@@ -32,5 +32,5 @@
 
 | 차수 | 자료 | 설명 | 직전 비교 |
 | :---: | :---: | :---: | :---: |
-| **16차** | [자료](../16차/) | [상세](../16차/docs/차수설명.md) | [비교](../16차/docs/차수비교.md) |
-| **17차** | [자료](../17차/) | [상세](../17차/docs/차수설명.md) | [비교](../17차/docs/차수비교.md) |
+| **16차** | [자료](../16차/) | [상세](../16차/docs/차수설명.md) · [English](../en/docs/round16.md) | [비교](../16차/docs/차수비교.md) |
+| **17차** | [자료](../17차/) | [상세](../17차/docs/차수설명.md) · [English](../en/docs/round17.md) | [비교](../17차/docs/차수비교.md) |

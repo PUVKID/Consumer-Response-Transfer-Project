@@ -59,7 +59,7 @@
 
 **원고:** 17차에서 교수 검토용 원고 15편을 정리했습니다. 17차 마감 기록상 투고 준비는 완료되지 않았으며, 미게재 원고와 PDF는 공개 자료에 포함하지 않았습니다. 이차자료 분석을 위해 새 참여자를 모집하지 않았습니다.
 
-[전체 차수 목차](docs/REVISION_INDEX.md) · [변경 요약](docs/changes/consumer1-15.md)
+[전체 차수 목차](docs/REVISION_INDEX.md) · [English revision index](en/docs/REVISION_INDEX.md) · [변경 요약](docs/changes/consumer1-15.md)
 
 ## 전체 차수 연결
 
