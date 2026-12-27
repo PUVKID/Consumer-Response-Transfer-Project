@@ -57,77 +57,7 @@
 
 ### Exact source settings
 
-| Module | Line | Constructor / seed |
-| :--- | :--- | :--- |
-| **train_transfer.py** | L39–39 | DummyRegressor(strategy='mean') |
-| **train_transfer.py** | L40–40 | Ridge(alpha=10) |
-| **train_transfer.py** | L41–41 | RandomForestRegressor(n_estimators=100, max_depth=10, min_samples_leaf=50, random_state=20261203, n_jobs=2) |
-| **train_transfer.py** | L42–42 | MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1, learning_rate_init=.001, max_iter=300, early_stopping=True, n_iter_no_change=20, random_state=20261203) |
-
-<details>
-<summary><strong>Complete fixed-design fields</strong></summary>
-
-| File | Field | Exact value |
-| :--- | :--- | :--- |
-| **학습전_고정설계.json** | stage | "design_fixed_before_any_12th_round_fit" |
-| **학습전_고정설계.json** | created_at | "2026-12-03T21:53:30.663605" |
-| **학습전_고정설계.json** | topic_candidate | Cross-country transfer of reactance prediction for pressure-based public-interest messages: External evaluation using survey response location samples from Korea, China and Japan.<br>Original Korean: <span lang="ko">"압박적 공익 메시지에 대한 반발 예측의 국가 간 전이: 한중일 설문 응답 위치 표본을 이용한 외부 평가"</span> |
-| **학습전_고정설계.json** | source | "OSF gvw56, CC BY 4.0, participant + general + study3, official hashes" |
-| **학습전_고정설계.json** | not_preregistered | true |
-| **학습전_고정설계.json** | source_data_and_item_distributions_already_inspected | true |
-| **학습전_고정설계.json** | no_performance_results_inspected | true |
-| **학습전_고정설계.json** | target | "8 - mean(C3_defy_aggravating, C3_defy_intrusion, C3_defy_opposite, C3_defy_resist); all 4 in 1..7 required" |
-| **학습전_고정설계.json** | eligibility | ["country is a single canonical country; exclude missing/multi-country", "valid group 1,2,3", "age 18..100 available from verified general survey field", "source duplicate flag FALSE", "exclude ambiguous or conflicting repeated uid-item answers"] |
-| **학습전_고정설계.json** | holdout | ["KOR", "CHN", "JPN"] |
-| **학습전_고정설계.json** | training_country_min_eligible_n | 30 |
-| **학습전_고정설계.json** | country_weighting | "equal total weight per eligible non-target country" |
-| **학습전_고정설계.json** | input_sets.demographic_message | ["age", "gender", "education_if_verified_single_common_item", "C3_group"] |
-| **학습전_고정설계.json** | input_sets.pre_message_context | ["same demographic_message fields", "C3_socdistc", "C3_avoid_crowdsc", "C3_avoid_friendsc", "C3_avoid_shoppingc"] |
-| **학습전_고정설계.json** | context_timing_gate | "verify questionnaire order or recorded relative display order before using current-behavior features; if unresolved omit context models and report reason" |
-| **학습전_고정설계.json** | forbidden_inputs | ["country", "language", "id", "timestamps", "post-message motivation", "manipulation checks", "other outcome responses"] |
-| **학습전_고정설계.json** | preprocessing | "train-only numeric median+standardization; categorical training one-hot unknown-ignore" |
-| **학습전_고정설계.json** | models.Mean | "DummyRegressor mean" |
-| **학습전_고정설계.json** | models.Ridge | "alpha=10" |
-| **학습전_고정설계.json** | models.RandomForest | "100 estimators, max_depth=10, min_samples_leaf=50, n_jobs=2" |
-| **학습전_고정설계.json** | models.MLP | "hidden=(32,16), alpha=1, learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20" |
-| **학습전_고정설계.json** | seed | 20261203 |
-| **학습전_고정설계.json** | primary_metrics | ["MAE", "RMSE", "R2", "mean_bias"] |
-| **학습전_고정설계.json** | comparison | "each model vs same-input Mean on identical held-out rows; lower RMSE preferred descriptively, no target tuning" |
-| **학습전_고정설계.json** | balanced_subset | "within each assigned condition select same smallest target-country n by SHA256(seed,uid); no replacement, preserve all-target evaluation too" |
-| **학습전_고정설계.json** | no_confirmatory_claims | ["national representativeness", "culture causality", "commercial advertising response", "real-world behavior", "publication readiness"] |
-| **학습전_고정설계.json** | models_fit | 0 |
-| **학습전_고정설계.json** | pre_fit_amendment.time | "2026-12-03T21:59:03.791200" |
-| **학습전_고정설계.json** | pre_fit_amendment.consent | "primary or ZPID form choice1=yes, no explicit no; source original Korean consent sheet verified before fitting" |
-| **학습전_고정설계.json** | pre_fit_amendment.inputs | ["age", "gender", "C3_group"] |
-| **학습전_고정설계.json** | pre_fit_amendment.context_model_omitted | true |
-| **학습전_고정설계.json** | pre_fit_amendment.models_planned | 4 |
-| **학습전_고정설계.json** | pre_fit_amendment.performance_results_seen | false |
-| **학습전_자료분할검증.json** | created_at | "2026-12-03T21:59:06.350177" |
-| **학습전_자료분할검증.json** | eligible_before_country_threshold | 18169 |
-| **학습전_자료분할검증.json** | train_n | 16203 |
-| **학습전_자료분할검증.json** | train_countries | 49 |
-| **학습전_자료분할검증.json** | target_n.Korea (the Republic of) - KOR | 283 |
-| **학습전_자료분할검증.json** | target_n.China - CHN | 460 |
-| **학습전_자료분할검증.json** | target_n.Japan - JPN | 1046 |
-| **학습전_자료분할검증.json** | balanced_each | 283 |
-| **학습전_자료분할검증.json** | balanced_conditions.1 | 111 |
-| **학습전_자료분할검증.json** | balanced_conditions.2 | 87 |
-| **학습전_자료분할검증.json** | balanced_conditions.3 | 85 |
-| **학습전_자료분할검증.json** | sequential_exclusions.country_missing_or_ambiguous | 401 |
-| **학습전_자료분할검증.json** | sequential_exclusions.outcome_or_group_incomplete | 817 |
-| **학습전_자료분할검증.json** | sequential_exclusions.age_missing_or_invalid | 292 |
-| **학습전_자료분할검증.json** | sequential_exclusions.age_outside_18_100 | 141 |
-| **학습전_자료분할검증.json** | sequential_exclusions.explicit_consent_not_confirmed | 213 |
-| **학습전_자료분할검증.json** | sequential_exclusions.conflicting_age_or_consent | 1 |
-| **학습전_자료분할검증.json** | sequential_exclusions.participant_unmatched | 1 |
-| **학습전_자료분할검증.json** | input_fields | ["age", "gender", "group"] |
-| **학습전_자료분할검증.json** | consent | "At least one consent-form variant equals 1 and none equals 2; Korean original questionnaire confirms both choice1=yes." |
-| **학습전_자료분할검증.json** | context_omitted | "Questionnaire order is baseline-first but recorded shown-relative times did not establish consistent pre-exposure timing; omitted before fitting." |
-| **학습전_자료분할검증.json** | education_omitted | "Cross-language harmonization not sufficiently verified." |
-| **학습전_자료분할검증.json** | dataset_sha256 | "cbd5586283523f3032503fab1705d630a46a6c82cd074fa4a68fe4520ccbeb60" |
-| **학습전_자료분할검증.json** | new_model_fits | 0 |
-
-</details>
+See [Exact source settings at LEVEL 5](#exact-source-settings-1) for the constructor values, seeds, and recorded configuration.
 
 <div id="reading-level-4"></div>
 
