@@ -21,6 +21,8 @@
 3. Compare saved aggregate metrics and uncertainty under the same denominator. An audit of saved outputs is separate from model refitting.
 4. For the source audit, use the round 16 eligibility records and the round 17 exclusions and closeout. Source availability alone does not establish permission to collect or train.
 
+When reading rounds 5 and 6 together, first distinguish the full source counts from the observations eligible for evaluation in round 5. Then check in round 6 that calibration and evaluation use disjoint samples. Rounds 16 and 17 document a separate source-eligibility review. Opening a candidate page does not establish training permission or show that a new model was fitted.
+
 | Round | Same-level detail | Focus |
 | ---: | :--- | :--- |
 | **1** | [Purchase-intention prediction pilot](../round1.md#user-content-reading-level-3) | seed=20261203.<br>RF uses 200 trees, depth 4, minimum leaf size 15 and n_jobs=2. MLP uses (16,8), alpha=1, learning rate .01, at most 500 iterations and early stopping. |
