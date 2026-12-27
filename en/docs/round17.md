@@ -14,7 +14,7 @@
 
 ## LEVEL 1 - Beginner
 
-[Previous: 16](round16.md#user-content-reading-level-1) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
+[Previous: 16](round16.md#user-content-reading-level-1) · [Read this level in Korean](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 | Item | Round 17 result |
 | --- | --- |
@@ -26,7 +26,7 @@
 
 ## LEVEL 2 - Explorer
 
-[Previous: 16](round16.md#user-content-reading-level-2) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
+[Previous: 16](round16.md#user-content-reading-level-2) · [Read this level in Korean](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 | Step | Round 17 decision |
 | --- | --- |
@@ -40,7 +40,7 @@ The [public scope note in Korean](../../17차/notes/연구범위.md) records whi
 
 ## LEVEL 3 - Practitioner
 
-[Previous: 16](round16.md#user-content-reading-level-3) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
+[Previous: 16](round16.md#user-content-reading-level-3) · [Read this level in Korean](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 | Public record | What to verify |
 | --- | --- |
@@ -54,7 +54,7 @@ The file-audit scripts belong to [round 16](round16.md#user-content-reading-leve
 
 ## LEVEL 4 - Advanced
 
-[Previous: 16](round16.md#user-content-reading-level-4) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
+[Previous: 16](round16.md#user-content-reading-level-4) · [Read this level in Korean](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 | Candidate | Closeout decision |
 | --- | --- |
@@ -68,7 +68,7 @@ The [candidate record in Korean](../../17차/notes/후보제외_기록.md) defin
 
 ## LEVEL 5 - Expert
 
-[Previous: 16](round16.md#user-content-reading-level-5) · [한국어 · 같은 수준](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
+[Previous: 16](round16.md#user-content-reading-level-5) · [Read this level in Korean](../../17%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 | Interpretation | Closeout boundary |
 | --- | --- |

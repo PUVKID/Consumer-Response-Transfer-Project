@@ -14,7 +14,7 @@
 
 ## LEVEL 1 - Beginner
 
-[Previous: 15](round15.md#user-content-reading-level-1) · [Next: 17](round17.md#user-content-reading-level-1) · [한국어 · 같은 수준](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
+[Previous: 15](round15.md#user-content-reading-level-1) · [Next: 17](round17.md#user-content-reading-level-1) · [Read this level in Korean](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 | Work | Observed result | Meaning |
 | :--- | :--- | :--- |
@@ -28,7 +28,7 @@ This revision records source feasibility and research scope, not a new predictiv
 
 ## LEVEL 2 - Explorer
 
-[Previous: 15](round15.md#user-content-reading-level-2) · [Next: 17](round17.md#user-content-reading-level-2) · [한국어 · 같은 수준](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
+[Previous: 15](round15.md#user-content-reading-level-2) · [Next: 17](round17.md#user-content-reading-level-2) · [Read this level in Korean](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 | Stage | Decision |
 | ---: | :--- |
@@ -43,7 +43,7 @@ Round 16 reference PDFs and Japanese URLs use different denominators. Historical
 
 ## LEVEL 3 - Practitioner
 
-[Previous: 15](round15.md#user-content-reading-level-3) · [Next: 17](round17.md#user-content-reading-level-3) · [한국어 · 같은 수준](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
+[Previous: 15](round15.md#user-content-reading-level-3) · [Next: 17](round17.md#user-content-reading-level-3) · [Read this level in Korean](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 | Source | Responsibility |
 | :--- | :--- |
@@ -59,7 +59,7 @@ Official HTML/PDF snapshots are intentionally outside this source-only publicati
 
 ## LEVEL 4 - Advanced
 
-[Previous: 15](round15.md#user-content-reading-level-4) · [Next: 17](round17.md#user-content-reading-level-4) · [한국어 · 같은 수준](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
+[Previous: 15](round15.md#user-content-reading-level-4) · [Next: 17](round17.md#user-content-reading-level-4) · [Read this level in Korean](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 | Boundary | Interpretation |
 | :--- | :--- |
@@ -74,7 +74,7 @@ External peer or legal review has not been completed. Existing access checks are
 
 ## LEVEL 5 - Expert
 
-[Previous: 15](round15.md#user-content-reading-level-5) · [Next: 17](round17.md#user-content-reading-level-5) · [한국어 · 같은 수준](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
+[Previous: 15](round15.md#user-content-reading-level-5) · [Next: 17](round17.md#user-content-reading-level-5) · [Read this level in Korean](../../16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 | Reproduction | Limit |
 | :--- | :--- |
