@@ -56,38 +56,7 @@
 
 ### Exact source settings
 
-| Module | Line | Constructor / seed |
-| :--- | :--- | :--- |
-| **train_sharing.py** | L17 | SEED=20261208 |
-| **train_sharing.py** | L23–23 | DummyClassifier(strategy='prior') |
-| **train_sharing.py** | L24–24 | LogisticRegression(C=1,max_iter=1000) |
-| **train_sharing.py** | L24–24 | RandomForestClassifier(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2) |
-| **train_sharing.py** | L24–24 | MLPClassifier(hidden_layer_sizes=(32,16),alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
-
-<details>
-<summary><strong>Complete fixed-design fields</strong></summary>
-
-| File | Field | Exact value |
-| :---: | :--- | :--- |
-| **결과/固定設定.json** | seed | 20261208 |
-| **결과/固定設定.json** | source_sha256 | "f8eb817eae4f7539b511fea6c59014387c0ad2861bd280aef8072b1300006b8c" |
-| **결과/固定設定.json** | raw_codes.0 | "unwilling" |
-| **결과/固定設定.json** | raw_codes.1 | "willing" |
-| **결과/固定設定.json** | raw_codes.2 | "does not use social media" |
-| **결과/固定設定.json** | primary_event | "Share == 1 among all respondents with known 0/1/2 category; 0 and 2 are distinct raw categories" |
-| **결과/固定設定.json** | protocols.all_binary | "P(willing) trained on known categories; nonuser is not relabeled refusal" |
-| **결과/固定設定.json** | protocols.joint_three_class | "P(willing) from 3-category model" |
-| **결과/固定設定.json** | protocols.hurdle | "P(user) × P(willing &#124; user)" |
-| **결과/固定設定.json** | protocols.conditional_stress | "P(willing &#124; user) intentionally applied to all for a labeled misuse stress test, not primary comparison" |
-| **결과/固定設定.json** | protocols.conditional_users | "correct users-only evaluation, different estimand/denominator" |
-| **결과/固定設定.json** | features | ["Age", "Gender", "Education.2", "condName"] |
-| **결과/固定設定.json** | excluded | "target countries in all fits; SystemJust globally; missing IDs/condition/Share; political orientation, income, SES, language, IDs, country, teams, timers, beliefs, task outcomes" |
-| **결과/固定設定.json** | weight | "same base weights for all tasks: each foreign country equal total weight on all known categories; users subset retains relative base weights" |
-| **결과/固定設定.json** | settings | "Mean prior; Logistic C1 max_iter1000; RF100 depth10 leaf100; MLP32,16 alpha1 lr.001 max_iter300 early_stopping20; seed fixed" |
-| **결과/固定設定.json** | scope | "exploratory follow-up after previous results, no preregistration or fresh blinded data; same source participants, not new people" |
-| **결과/固定設定.json** | stop_rule | "exactly 16 fitted models, fixed settings; no search on target results" |
-
-</details>
+See [Exact source settings at LEVEL 5](#exact-source-settings-1) for the constructor values, seeds, and recorded configuration.
 
 <div id="reading-level-4"></div>
 

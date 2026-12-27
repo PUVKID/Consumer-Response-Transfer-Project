@@ -56,29 +56,7 @@
 
 ### Exact source settings
 
-| Module | Line | Constructor / seed |
-| :---: | :--- | :--- |
-| **analyze.py** | L21 | SEED = 20261203 |
-| **analyze.py** | L34–34 | DummyRegressor(strategy='mean') |
-| **analyze.py** | L35–35 | Ridge(alpha=10.0) |
-| **analyze.py** | L36–36 | RandomForestRegressor(n_estimators=200,max_depth=4,min_samples_leaf=15,random_state=SEED,n_jobs=2) |
-| **analyze.py** | L37–37 | MLPRegressor(hidden_layer_sizes=(16,8),activation='relu',alpha=1.0,learning_rate_init=.01,max_iter=500,early_stopping=True,n_iter_no_change=30,validation_fraction=.2,random_state=SEED) |
-
-<details>
-<summary><strong>Complete fixed-design fields</strong></summary>
-
-| File | Field | Exact value |
-| :--- | :--- | :--- |
-| **결과/固定分析設定.json** | seed | 20261203 |
-| **결과/固定分析設定.json** | target | "purchase_intention" |
-| **결과/固定分析設定.json** | folds | 5 |
-| **결과/固定分析設定.json** | selection | "fixed settings; no hyperparameter search" |
-| **결과/固定分析設定.json** | features | "age,gender,photo_format,regulatory_focus; Dataset2 also assigned psr_condition" |
-| **결과/固定分析設定.json** | excluded | "participant IDs; all response/manipulation-check/attitude/familiarity scores" |
-| **결과/固定分析設定.json** | scope | "Exploratory, not preregistered; within-experiment prediction, no country comparison" |
-| **결과/固定分析設定.json** | stop_rule | "one prespecified benchmark run; no optimize-until-positive loop" |
-
-</details>
+See [Exact source settings at LEVEL 5](#exact-source-settings-1) for the constructor values, seeds, and recorded configuration.
 
 <div id="reading-level-4"></div>
 

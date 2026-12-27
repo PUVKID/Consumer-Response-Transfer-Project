@@ -56,30 +56,7 @@
 
 ### Exact source settings
 
-| Module | Line | Constructor / seed |
-| :---: | :--- | :--- |
-| **calibrate.py** | L9 | SEED=20261206 |
-
-<details>
-<summary><strong>Complete fixed-design fields</strong></summary>
-
-| File | Field | Exact value |
-| :---: | :--- | :--- |
-| **결과/固定設定.json** | seed | 20261206 |
-| **결과/固定設定.json** | base_models | "unchanged 5차 models; no model retraining or selection" |
-| **결과/固定設定.json** | base_training_rows | 51022 |
-| **결과/固定設定.json** | base_training_countries | 60 |
-| **결과/固定設定.json** | sample | "5차 existing condition-matched subset, 582 rows per country" |
-| **결과/固定設定.json** | split | "within country and condition: SHA256 rank of seed:country:row_index; round(0.20*n) calibration, remainder evaluation" |
-| **결과/固定設定.json** | adaptation | "one offset per model and country = calibration mean(observed - frozen_prediction); no clipping" |
-| **결과/固定設定.json** | bootstrap.draws | 2000 |
-| **결과/固定設定.json** | bootstrap.strata | "country × condition; calibration and test independently resampled" |
-| **결과/固定設定.json** | bootstrap.includes | "calibration offset and test-sample uncertainty" |
-| **결과/固定設定.json** | bootstrap.excludes | "global model refitting, new split or new country draws" |
-| **결과/固定設定.json** | scope | "exploratory follow-up designed after seeing 5차 results; not a newly blinded external test; no causal or country-market representativeness claim" |
-| **결과/固定設定.json** | stop_rule | "one fixed split and 12 mean offsets; no optimize-until-positive loop" |
-
-</details>
+See [Exact source settings at LEVEL 5](#exact-source-settings-1) for the constructor values, seeds, and recorded configuration.
 
 <div id="reading-level-4"></div>
 

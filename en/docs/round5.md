@@ -57,30 +57,7 @@
 
 ### Exact source settings
 
-| Module | Line | Constructor / seed |
-| :--- | :--- | :--- |
-| **transfer_analysis.py** | L18 | SEED=20261205 |
-| **transfer_analysis.py** | L24–24 | DummyRegressor(strategy='mean') |
-| **transfer_analysis.py** | L24–24 | Ridge(alpha=10) |
-| **transfer_analysis.py** | L24–24 | RandomForestRegressor(n_estimators=100,max_depth=10,min_samples_leaf=100,random_state=SEED,n_jobs=2) |
-| **transfer_analysis.py** | L24–24 | MLPRegressor(hidden_layer_sizes=(32,16),activation='relu',alpha=1,learning_rate_init=.001,max_iter=300,early_stopping=True,n_iter_no_change=20,random_state=SEED) |
-
-<details>
-<summary><strong>Complete fixed-design fields</strong></summary>
-
-| File | Field | Exact value |
-| :--- | :--- | :--- |
-| **전이분석/固定分析設定.json** | seed | 20261205 |
-| **전이분석/固定分析設定.json** | target | "WEPTcc, 0–8 completed effort-task pages, not purchase" |
-| **전이분석/固定分析設定.json** | features | ["Age", "Gender", "Edu", "condName"] |
-| **전이분석/固定分析設定.json** | excluded | ["all target countries from training", "SystemJust condition globally", "missing IDs", "missing condition", "invalid target", "political orientation", "income", "SES", "all attitude/outcome columns", "timers", "ResponseId as feature", "Country as feature"] |
-| **전이분석/固定分析設定.json** | weight | "training countries equal total weight; all training rows retained within country" |
-| **전이분석/固定分析設定.json** | models | "Mean; Ridge alpha10; RF100 max_depth10 min_leaf100; MLP32,16 alpha1 max_iter300 early_stopping20" |
-| **전이분석/固定分析設定.json** | evaluation | "all three country codes completely held out; full data and fixed condition-matched subsample; no tuning on these results" |
-| **전이분석/固定分析設定.json** | scope | "exploratory, already inspected outcome distributions; not preregistered or independent external study; Country provenance inconsistency remains" |
-| **전이분석/固定分析設定.json** | stop_rule | "one frozen run, no optimize-until-positive" |
-
-</details>
+See [Exact source settings at LEVEL 5](#exact-source-settings-1) for the constructor values, seeds, and recorded configuration.
 
 <div id="reading-level-4"></div>
 
